@@ -1,0 +1,489 @@
+{
+  "previous_mode": "hybrid_reranked_query_rewritten",
+  "current_mode": "hybrid_reranked_query_rewritten",
+  "question_count": 50,
+  "previous_summary": {
+    "question_count": 50,
+    "recall_at_5": 0.91,
+    "questions_with_any_gold_passage_in_top_5": 46,
+    "answer_correctness": 0.98,
+    "graded_answer_count": 50,
+    "incorrect_answer_count": 1,
+    "incorrect_answers_gold_passage_in_top_5": 1,
+    "incorrect_answers_gold_passage_missed": 0,
+    "incorrect_answers": [
+      {
+        "question_id": "py-contextmanager",
+        "question": "What does contextlib.contextmanager let a generator function do?",
+        "gold_passage_in_top_5": true,
+        "answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator function can be used in a `with` statement to manage resources effectively. Additionally, when the generator function is decorated, it keeps the context manager open for the duration of the iteration or await, rather than exiting immediately after the generator or coroutine object is created [80e87472f3a82b21b997902d][0b06a03b72b4764bca1f8979]."
+      }
+    ],
+    "latency_p50_seconds": 3.961622200033162,
+    "latency_p95_seconds": 6.375792355055453,
+    "average_cost_per_query_usd": 0.0023170568
+  },
+  "current_summary": {
+    "question_count": 50,
+    "recall_at_5": 0.9,
+    "questions_with_any_gold_passage_in_top_5": 46,
+    "answer_correctness": 0.96,
+    "graded_answer_count": 50,
+    "incorrect_answer_count": 2,
+    "incorrect_answers_gold_passage_in_top_5": 1,
+    "incorrect_answers_gold_passage_missed": 1,
+    "incorrect_answers": [
+      {
+        "question_id": "pg-explain-analyze-side-effects",
+        "question": "Is EXPLAIN ANALYZE safe for an UPDATE if I only want to inspect its plan?",
+        "gold_passage_in_top_5": true,
+        "answer": "Yes, using `EXPLAIN ANALYZE` for an `UPDATE` is safe if you only want to inspect its plan, but you need to be aware that the command will actually execute the `UPDATE`, which means any side effects will occur. To prevent changes to your data, you can wrap the command in a transaction and roll it back afterwards. For example, you can use:\n\n```sql\nBEGIN;\nEXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100;\nROLLBACK;\n```\n\nThis way, you can analyze the query without affecting your tables [1176a64dda65a12daa1c93be][10cc84c3cfb5da032ada0ac3]."
+      },
+      {
+        "question_id": "pg-explain-analyze-metrics",
+        "question": "What extra information does EXPLAIN ANALYZE report?",
+        "gold_passage_in_top_5": false,
+        "answer": "EXPLAIN ANALYZE reports additional execution statistics beyond the basic plan node execution times and row counts. Specifically, it can provide information such as:\n\n1. **Execution Times and Row Counts**: It shows actual time and rows values averaged per execution, which can be multiplied by the loops value to get the total time spent in the node [18112e92bd3c5028ec3c1abf].\n\n2. **Extra Information from Specific Nodes**: For nodes like Sort and Hash, it includes details such as the sort method used and memory consumption [18112e92bd3c5028ec3c1abf].\n\n3. **Rows Removed by Filter Conditions**: It indicates the number of rows that were removed by filter conditions, which can be particularly useful for understanding the impact of filters applied at join nodes [e075063b41eb8569bcf33e80].\n\n4. **Index Lookups**: It reports the number of index lookups used per index scan node [1839056f80e7e6f9496fbc68].\n\n5. **Buffers Usage**: It automatically includes buffers output, detailing shared hits and other buffer-related statistics [1839056f80e7e6f9496fbc68].\n\n6. **Memory and Disk Usage**: It adds memory and disk usage details for certain nodes, such as Material and Window Aggregate nodes [1839056f80e7e6f9496fbc68].\n\n7. **Parallel Bitmap Heap Scan Worker Cache Statistics**: It includes statistics related to parallel processing [1839056f80e7e6f9496fbc68].\n\nOverall, EXPLAIN ANALYZE provides a comprehensive view of query execution, helping to identify performance bottlenecks and optimize queries."
+      }
+    ],
+    "latency_p50_seconds": 4.136829250026494,
+    "latency_p95_seconds": 6.816393065004373,
+    "average_cost_per_query_usd": 0.002361757
+  },
+  "paired_metrics": {
+    "recall_at_5": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 49,
+      "mean_difference": -0.01,
+      "standard_error": 0.01
+    },
+    "latency_seconds": {
+      "wins": 18,
+      "losses": 32,
+      "ties": 0,
+      "mean_difference": 0.29628856195369735,
+      "standard_error": 0.1522946465657929
+    },
+    "cost_usd": {
+      "wins": 1,
+      "losses": 49,
+      "ties": 0,
+      "mean_difference": 4.470019999999992e-05,
+      "standard_error": 3.4571998400262593e-06
+    },
+    "correctness": {
+      "wins": 1,
+      "losses": 2,
+      "ties": 47,
+      "not_graded": 0,
+      "mean_difference": -0.02,
+      "standard_error": 0.03487587318781058
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "pg-brin",
+      "previous_answer": "A BRIN (Block Range Index) index summarizes a table by storing summary information about the values in consecutive physical block ranges of the table. Each block range consists of a group of physically adjacent pages, and for each of these ranges, the BRIN index keeps track of summary data, such as the minimum and maximum values of the indexed column within that range. This is particularly effective for columns where the values are correlated with the physical order of the rows in the table, allowing for efficient query processing using the stored summaries [1b2cd64cb867d4c11c7511d5][ed336c323150ff42f24761fd].",
+      "current_answer": "A BRIN index summarizes a table by storing summary information about the values in consecutive physical block ranges of the table. Each block range is a group of pages that are physically adjacent, and for each range, the BRIN index keeps track of summary data, such as the minimum and maximum values of the indexed column within that range. This design is particularly effective for columns where the values are correlated with the physical order of the rows in the table, allowing for efficient query processing using the stored summaries [1b2cd64cb867d4c11c7511d5][ed336c323150ff42f24761fd].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-btree",
+      "previous_answer": "The PostgreSQL index type that supports both equality and range searches is the B-tree index. B-trees can handle equality and range queries on data that can be sorted into some ordering, and they are used for comparisons involving operators such as <, <=, =, >=, and >, as well as constructs like BETWEEN and IN [ca6b241620ad770c187c7901].",
+      "current_answer": "The PostgreSQL index type that supports both equality and range searches is the B-tree index. B-trees can handle equality and range queries on data that can be sorted into some ordering, and they are used for comparisons involving operators such as <, <=, =, >=, and >, as well as constructs like BETWEEN and IN [ca6b241620ad770c187c7901].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-concurrent-index",
+      "previous_answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows normal database operations, such as inserts, updates, and deletes, to continue while the index is being built. This is particularly useful in a production environment where locking the table for a standard index build could severely disrupt ongoing transactions. Although building the index concurrently requires more total work and takes longer to complete due to the need for multiple scans and waiting for existing transactions to finish, it minimizes the impact on the database's availability and performance during the index creation process [ffbb50a23e201677fa442acc][862327d470774c2dd7fe1f8a].",
+      "current_answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows normal database operations, such as inserts, updates, and deletes, to continue while the index is being built. This is particularly useful in a production environment where locking the table for a standard index build could severely disrupt ongoing transactions. Although building the index concurrently requires more total work and takes longer to complete, it mitigates the impact on database performance by avoiding write locks during the index creation process [ffbb50a23e201677fa442acc][862327d470774c2dd7fe1f8a].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-create-unique-index",
+      "previous_answer": "An example of creating a unique B-tree index on the column `title` in the table `films` is as follows:\n\n```sql\nCREATE UNIQUE INDEX title_idx ON films (title);\n```\n\nThis command creates a unique index named `title_idx` on the `title` column of the `films` table, ensuring that all values in this column are distinct [d1c4a4118edbef1ad8e7b526].",
+      "current_answer": "An example of creating a unique B-tree index on the column `title` in the table `films` is as follows:\n\n```sql\nCREATE UNIQUE INDEX title_idx ON films (title);\n```\n\nThis command creates a unique index named `title_idx` on the `title` column of the `films` table, ensuring that all values in this column are distinct [d1c4a4118edbef1ad8e7b526].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-explain",
+      "previous_answer": "PostgreSQL EXPLAIN shows the query plan that the planner creates for a given SQL statement. This includes details about how the query will be executed, such as the type of scan (e.g., sequential or index scan), the estimated costs, the number of rows expected to be returned, and other relevant execution details. The output can be formatted in various ways, including a compact text format or machine-readable formats like JSON or YAML. The EXPLAIN command helps users understand the performance implications of their queries and the efficiency of the chosen execution plan [5641d33c5a718f0d651d8f72].",
+      "current_answer": "PostgreSQL EXPLAIN shows the execution plan of a statement. It provides a tree structure of plan nodes, where each node represents a step in the execution of the query. The output includes cost estimates for each node, with the first line indicating the estimated total execution cost for the entire plan. This allows users to understand how PostgreSQL intends to execute the query and to analyze the efficiency of the plan [a67006800377b5a352b4ac34][99b1fc7194369c2f1ac45da9].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-explain-analyze-metrics",
+      "previous_answer": "EXPLAIN ANALYZE reports several extra pieces of information beyond the basic execution times and row counts. Specifically, it includes:\n\n1. The total number of index searches performed by each index scan node [c0a4ba590b50f96abe3ac5e5].\n2. Memory and disk usage details for Material, Window Aggregate, and common table expression nodes [1839056f80e7e6f9496fbc68].\n3. Additional execution statistics for certain nodes, such as Sort and Hash nodes, which provide details like sort method and memory usage [18112e92bd3c5028ec3c1abf].\n4. The number of index lookups used per index scan node [1839056f80e7e6f9496fbc68].\n5. Parallel Bitmap Heap Scan worker cache statistics [1839056f80e7e6f9496fbc68].\n6. Indications of disabled nodes in the output [1839056f80e7e6f9496fbc68].\n\nThese enhancements help provide a more comprehensive view of the query execution process.",
+      "current_answer": "EXPLAIN ANALYZE reports additional execution statistics beyond the basic plan node execution times and row counts. Specifically, it can provide information such as:\n\n1. **Execution Times and Row Counts**: It shows actual time and rows values averaged per execution, which can be multiplied by the loops value to get the total time spent in the node [18112e92bd3c5028ec3c1abf].\n\n2. **Extra Information from Specific Nodes**: For nodes like Sort and Hash, it includes details such as the sort method used and memory consumption [18112e92bd3c5028ec3c1abf].\n\n3. **Rows Removed by Filter Conditions**: It indicates the number of rows that were removed by filter conditions, which can be particularly useful for understanding the impact of filters applied at join nodes [e075063b41eb8569bcf33e80].\n\n4. **Index Lookups**: It reports the number of index lookups used per index scan node [1839056f80e7e6f9496fbc68].\n\n5. **Buffers Usage**: It automatically includes buffers output, detailing shared hits and other buffer-related statistics [1839056f80e7e6f9496fbc68].\n\n6. **Memory and Disk Usage**: It adds memory and disk usage details for certain nodes, such as Material and Window Aggregate nodes [1839056f80e7e6f9496fbc68].\n\n7. **Parallel Bitmap Heap Scan Worker Cache Statistics**: It includes statistics related to parallel processing [1839056f80e7e6f9496fbc68].\n\nOverall, EXPLAIN ANALYZE provides a comprehensive view of query execution, helping to identify performance bottlenecks and optimize queries.",
+      "correctness_outcome": "loss",
+      "recall_outcome": "tie",
+      "correctness_difference": -1.0
+    },
+    {
+      "question_id": "pg-explain-analyze-side-effects",
+      "previous_answer": "Using `EXPLAIN ANALYZE` on an `UPDATE` statement is not safe if you want to inspect its plan without affecting your data, because `EXPLAIN ANALYZE` actually executes the query, which means any side effects will occur as usual. To analyze a data-modifying query without changing your tables, you should wrap the command in a transaction and roll it back afterwards, like this: `BEGIN; EXPLAIN ANALYZE UPDATE ...; ROLLBACK;` [10cc84c3cfb5da032ada0ac3][1176a64dda65a12daa1c93be].",
+      "current_answer": "Yes, using `EXPLAIN ANALYZE` for an `UPDATE` is safe if you only want to inspect its plan, but you need to be aware that the command will actually execute the `UPDATE`, which means any side effects will occur. To prevent changes to your data, you can wrap the command in a transaction and roll it back afterwards. For example, you can use:\n\n```sql\nBEGIN;\nEXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100;\nROLLBACK;\n```\n\nThis way, you can analyze the query without affecting your tables [1176a64dda65a12daa1c93be][10cc84c3cfb5da032ada0ac3].",
+      "correctness_outcome": "loss",
+      "recall_outcome": "tie",
+      "correctness_difference": -1.0
+    },
+    {
+      "question_id": "pg-gin",
+      "previous_answer": "GIN indexes are designed to index efficiently data values that contain multiple component values, such as arrays and composite values. They are particularly suitable for cases where the queries need to search for specific element values within these composite items, like searching for words in documents or keys in JSON documents [d9b151e38871670e9fa2f524][d95e90e00c12ca731fca6978][1117068b2a9758c48de788c6].",
+      "current_answer": "GIN indexes are designed to index efficiently data values that contain multiple component values, such as arrays and composite values. They are particularly suitable for scenarios where queries need to search for specific element values within these composite items, like documents containing specific words or keys within JSON documents [d9b151e38871670e9fa2f524][d95e90e00c12ca731fca6978][1117068b2a9758c48de788c6].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-hash",
+      "previous_answer": "No, a PostgreSQL hash index cannot serve a less-than range predicate. Hash indexes support only equality queries using the `=` operator, and do not allow for range operations such as less-than or greater-than [ee1deef14369cb4104291b87].",
+      "current_answer": "No, a PostgreSQL hash index cannot serve a less-than range predicate. Hash indexes in PostgreSQL support only equality queries using the `=` operator, and they do not allow for range operations such as less-than (`<`) or greater-than (`>`). Therefore, any WHERE clauses that specify range operations will not be able to take advantage of hash indexes [ee1deef14369cb4104291b87].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-index-type-compare",
+      "previous_answer": "The index type suitable for range searches is the **B-tree index**, as it can handle both equality and range queries. In contrast, the **hash index** is limited to equality searches only, as it supports only simple equality comparisons using the equal operator [ef9d69e48ea11c1b6c5083a2][991736d1482a07d3bad711d8].",
+      "current_answer": "The index type suitable for range searches is the **B-tree index**, as it can handle both equality and range queries. In contrast, the **hash index** is limited to equality searches only, as it supports only simple equality comparisons using the equal operator [ef9d69e48ea11c1b6c5083a2][991736d1482a07d3bad711d8].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-isolation-compare",
+      "previous_answer": "PostgreSQL's default Read Committed snapshot differs from Repeatable Read in the following ways:\n\n1. **Visibility of Data**:\n   - In **Read Committed**, a statement can only see rows that were committed before that specific statement began. This means that each statement within the same transaction can see changes made by other transactions that were committed after the previous statement was executed.\n   - In **Repeatable Read**, all statements within the transaction can only see rows that were committed before the first query or data-modification statement was executed in that transaction. This creates a stable view of the data throughout the entire transaction, meaning that subsequent queries will not see any changes made by other transactions after the first query was executed [ef3fa3f35350c3982460ad1d][a1a05b65068f85e9ea4ca228].\n\n2. **Snapshot Timing**:\n   - The snapshot in **Read Committed** is taken at the start of each statement, allowing for a potentially changing view of the data as the transaction progresses.\n   - In **Repeatable Read**, the snapshot is frozen at the start of the first non-transaction-control statement, ensuring that all queries within that transaction see the same data, regardless of any concurrent transactions that may commit changes afterward [a1a05b65068f85e9ea4ca228].\n\nThese differences lead to varying levels of consistency and isolation between the two transaction isolation levels.",
+      "current_answer": "PostgreSQL's default Read Committed isolation level differs from Repeatable Read in how they handle visibility of data during a transaction. In Read Committed, each statement can see rows that were committed before that specific statement began executing. This means that if other transactions commit changes while a transaction is running, those changes can be seen by subsequent statements within the same transaction [ef3fa3f35350c3982460ad1d].\n\nIn contrast, the Repeatable Read isolation level ensures that all statements within a transaction see a consistent snapshot of the data as it existed at the start of the first query or data-modification statement in that transaction. This means that once a transaction begins, it will not see any changes made by other transactions that commit after it has started, providing a stronger guarantee of consistency [a1a05b65068f85e9ea4ca228].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-on-conflict-do-nothing",
+      "previous_answer": "The `INSERT ... ON CONFLICT DO NOTHING` statement avoids inserting a row when a conflict occurs with a unique constraint. Instead of raising a unique violation error, it simply skips the insertion of that row [0e629eaf6697e3f9dfe8e292].",
+      "current_answer": "The `INSERT ... ON CONFLICT DO NOTHING` statement avoids inserting a row when a conflict occurs with a unique constraint. Instead of raising a unique violation error, it simply does nothing for that particular row that conflicts with the constraint [0e629eaf6697e3f9dfe8e292].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-partial-index",
+      "previous_answer": "A PostgreSQL index is considered a partial index when it is created with a WHERE clause that specifies a condition, meaning it only contains entries for a portion of the table that meets that condition. This allows the index to focus on the most useful subset of data, which can enhance performance for specific queries. For example, an index can be created on a table of orders to include only those that are unbilled by using a command like `CREATE INDEX orders_unbilled_index ON orders (order_nr) WHERE billed is not true;` [249763b8e59a0f9ecb94b8b5][197b03ddeb540f5eb72be531].",
+      "current_answer": "A PostgreSQL index is considered a partial index when it is created with a WHERE clause that specifies a condition, meaning it only contains entries for a portion of a table that meets that condition. This allows the index to be more efficient by focusing on the subset of data that is more useful for indexing, rather than indexing the entire table. For example, a partial index might be created to include only rows where a certain column meets a specific criterion, such as `WHERE billed is not true` [249763b8e59a0f9ecb94b8b5].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-read-committed",
+      "previous_answer": "PostgreSQL uses the \"Read Committed\" isolation level by default [f70aaefbd7c6d60b16c8acdd].",
+      "current_answer": "PostgreSQL uses the \"Read Committed\" isolation level by default [f70aaefbd7c6d60b16c8acdd].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-repeatable-read",
+      "previous_answer": "A PostgreSQL Repeatable Read transaction sees a snapshot of the data as it existed at the start of the first non-transaction-control statement in the transaction. This means it only sees data that was committed before the transaction began and does not see any uncommitted data or changes committed by concurrent transactions during its execution. Each query within the transaction will see the same data, unaffected by changes made by other transactions that committed after the transaction started [a1a05b65068f85e9ea4ca228].",
+      "current_answer": "A PostgreSQL Repeatable Read transaction sees a snapshot of data that includes only the data committed before the transaction began. It does not see uncommitted data or changes committed by concurrent transactions during its execution. Specifically, the snapshot is established at the start of the first non-transaction-control statement in the transaction, meaning that all successive queries within that transaction will see the same data, unaffected by any changes made by other transactions that committed after the transaction started [a1a05b65068f85e9ea4ca228].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-select-limit-offset",
+      "previous_answer": "In PostgreSQL, the `LIMIT` and `OFFSET` clauses are used to control the number of rows returned by a query. Specifically, `LIMIT` specifies the maximum number of rows to return, while `OFFSET` indicates how many rows to skip before starting to return rows. If both are used together, the query will skip the specified number of rows (OFFSET) and then return the specified number of rows (LIMIT) from the result set. This functionality allows for pagination of query results, enabling users to retrieve just a portion of the rows generated by the query [171155205ce84ea2ba79c150][7f16bd8976fd2e236fee6d06].",
+      "current_answer": "In PostgreSQL, the `LIMIT` and `OFFSET` clauses are used to control the number of rows returned by a query. Specifically, `LIMIT` specifies the maximum number of rows to return, while `OFFSET` indicates how many rows to skip before starting to return rows. When both are used together, the query will skip the specified number of rows (from `OFFSET`) and then return the specified number of rows (from `LIMIT`). If `LIMIT` is set to `ALL` or omitted, it means there is no limit on the number of rows returned. Similarly, if `OFFSET` is set to `0` or omitted, it means no rows are skipped. It is important to use an `ORDER BY` clause to ensure a predictable order of the results when using `LIMIT` and `OFFSET` [171155205ce84ea2ba79c150].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-select-where",
+      "previous_answer": "The WHERE clause in a SELECT statement decides which rows to keep by evaluating a specified condition for each row. Each row is checked against the condition, and if the condition evaluates to true, that row is included in the output. Conversely, if the condition evaluates to false or null, the row is discarded from the output [c9fcedef954047a200811020][86a4b8a59c026503fe6112f2].",
+      "current_answer": "The WHERE clause decides which rows to keep in a SELECT statement by evaluating a specified search condition against each row of the derived virtual table created from the FROM clause. If the search condition returns true for a row, that row is included in the output; if it returns false or null, the row is discarded. The search condition typically references at least one column from the table generated in the FROM clause, although this is not strictly required [86a4b8a59c026503fe6112f2].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-serializable",
+      "previous_answer": "The PostgreSQL isolation level that provides the strictest transaction isolation is the Serializable isolation level. This level ensures that concurrent transactions produce the same effect as if they were executed one after another, serially, rather than concurrently [99ea4e3ca6f92ee3f4bdf24c].",
+      "current_answer": "The PostgreSQL isolation level that provides the strictest transaction isolation is the Serializable isolation level. This level ensures that concurrent transactions behave as if they were executed one after another, serially, rather than concurrently, thereby preventing any phenomena caused by interactions between transactions [99ea4e3ca6f92ee3f4bdf24c].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-shared-buffers",
+      "previous_answer": "The PostgreSQL `shared_buffers` setting controls the amount of memory the database server uses for shared memory buffers. The default value is typically 128 megabytes (128MB), but it can be less depending on kernel settings. This setting must be at least 128 kilobytes, and higher values are usually needed for good performance. It is recommended that on a dedicated database server with 1GB or more of RAM, a reasonable starting value for `shared_buffers` is about 25% of the total memory in the system. However, allocating more than 40% of RAM to `shared_buffers` is generally not advisable, as PostgreSQL also relies on the operating system cache [50ee09867ce414bb97de9b98].",
+      "current_answer": "The PostgreSQL `shared_buffers` setting controls the amount of memory that the database server uses for shared memory buffers. The default value is typically 128 megabytes (128MB), but it can be less depending on kernel settings. This setting must be at least 128 kilobytes, and higher values are usually needed for good performance. It is important to note that this parameter can only be set at server start [50ee09867ce414bb97de9b98].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-temp-file-limit",
+      "previous_answer": "The `temp_file_limit` in PostgreSQL caps the maximum amount of disk space that a process can use for temporary files, such as sort and hash temporary files, or the storage file for a held cursor. If a transaction attempts to exceed this limit, it will be canceled. The value is specified in kilobytes, and a setting of -1 (the default) means there is no limit. This setting only applies to the total space used at any instant by all temporary files for a given PostgreSQL process, and it does not include disk space used for explicit temporary tables [dcc986e06e7b33b41709b8f2].",
+      "current_answer": "The `temp_file_limit` in PostgreSQL caps the maximum amount of disk space that a process can use for temporary files, such as those created for sorting, hashing, or for storage files of held cursors. If a transaction attempts to exceed this limit, it will be canceled. The value is specified in kilobytes, and a setting of -1 (the default) means there is no limit. This setting only applies to the total space used at any instant by all temporary files for a given PostgreSQL process, and it does not include disk space used for explicit temporary tables [dcc986e06e7b33b41709b8f2].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-upsert-atomic",
+      "previous_answer": "Yes, PostgreSQL guarantees that an `INSERT ... ON CONFLICT DO UPDATE` outcome is atomic. This means that provided there is no independent error, one of the two outcomes (either an INSERT or an UPDATE) is guaranteed, even under high concurrency [ec37f23d26db0f7f74d88680].",
+      "current_answer": "Yes, PostgreSQL guarantees that an `INSERT ... ON CONFLICT DO UPDATE` outcome is atomic. This means that provided there is no independent error, one of the two outcomes (either an INSERT or an UPDATE) is guaranteed, even under high concurrency [ec37f23d26db0f7f74d88680].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-work-mem-default",
+      "previous_answer": "The default value of `work_mem` in PostgreSQL is four megabytes (4MB) [66fb830e322c2f076c1de09e].",
+      "current_answer": "The default value of `work_mem` in PostgreSQL is four megabytes (4MB) [66fb830e322c2f076c1de09e].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-work-mem-multiplicity",
+      "previous_answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value for several reasons:\n\n1. **Concurrent Sessions**: Multiple running sessions can perform operations that each utilize the `work_mem` amount. Therefore, if several sessions are executing complex queries simultaneously, the total memory consumption can exceed the configured `work_mem` value significantly [66fb830e322c2f076c1de09e].\n\n2. **Multiple Operations**: A complex query may involve several sort and hash operations at the same time, with each operation allowed to use the `work_mem` specified before writing to temporary disk files. This means that the memory used can accumulate across different operations within a single query [66fb830e322c2f076c1de09e].\n\n3. **Hash Operations**: Hash-based operations can use more memory than the base `work_mem` amount due to the `hash_mem_multiplier`, which is a factor that multiplies the `work_mem` for hash tables. The default multiplier is 2.0, meaning hash-based operations can use up to twice the `work_mem` value [3d8ec96ac03b5630876eaea6].\n\n4. **Partitioned Queries**: When using partitioned tables, enabling partitionwise joins or aggregates can lead to an increase in memory usage, as the number of nodes whose memory usage is restricted by `work_mem` can increase with the number of partitions being scanned [2b7d406d8e67e07588b447a1].\n\nThese factors combined can lead to a situation where the total memory usage of a PostgreSQL server far exceeds the configured `work_mem` setting.",
+      "current_answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value for several reasons. First, a complex query may perform multiple sort and hash operations simultaneously, with each operation allowed to use up to the `work_mem` value before writing to temporary files. This means that if several operations are running at the same time, the total memory consumption can exceed the configured `work_mem` significantly [66fb830e322c2f076c1de09e].\n\nAdditionally, multiple sessions can be executing queries concurrently, each potentially using their own allocation of `work_mem`, which further increases the total memory usage [66fb830e322c2f076c1de09e]. \n\nMoreover, hash-based operations can utilize more memory than the standard `work_mem` due to the `hash_mem_multiplier`, which is applied to compute the maximum memory limit for these operations. The default multiplier is 2.0, meaning that hash-based operations can use up to twice the `work_mem` value [3d8ec96ac03b5630876eaea6]. \n\nLastly, if the query planner uses partitionwise joins or aggregates, the memory usage can increase linearly with the number of partitions being scanned, leading to even higher overall memory consumption during query execution [2b7d406d8e67e07588b447a1].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "pg-work-mem-units",
+      "previous_answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the value is in kilobytes [66fb830e322c2f076c1de09e].",
+      "current_answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the value is in kilobytes [66fb830e322c2f076c1de09e].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-asyncio-gather",
+      "previous_answer": "The `asyncio.gather` function runs the awaitable objects passed to it concurrently. If any of the awaitables is a coroutine, it is automatically scheduled as a Task. When all awaitables complete successfully, `gather` returns an aggregate list of their results, maintaining the order corresponding to the input awaitables. If `return_exceptions` is set to False (the default), the first exception raised is propagated immediately, while other awaitables continue to run. If `return_exceptions` is True, exceptions are treated like successful results and included in the result list. If `gather` is cancelled, all submitted awaitables that have not completed yet are also cancelled, but cancellation of one Task or Future does not affect others that are still running [ee0c65955f1ef3cb20ba2eb9].",
+      "current_answer": "The `asyncio.gather` function runs the awaitable objects passed to it concurrently. If any of the awaitables is a coroutine, it is automatically scheduled as a Task. When all awaitables are completed successfully, `gather` returns an aggregate list of their results, maintaining the order corresponding to the input awaitables. If `return_exceptions` is set to False (the default), the first exception raised is propagated immediately, while other awaitables continue to run. If `return_exceptions` is True, exceptions are treated like successful results and included in the result list. Additionally, if `gather` is cancelled, all submitted awaitables that have not completed yet are also cancelled, but cancellation of one Task or Future does not affect others in the sequence [ee0c65955f1ef3cb20ba2eb9].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-asyncio-semaphore",
+      "previous_answer": "An `asyncio.Semaphore` helps limit access to a shared resource by managing an internal counter that tracks how many tasks can access the resource concurrently. When a task calls `acquire()`, the semaphore decrements the counter. If the counter is greater than zero, the task can proceed immediately. If the counter is zero, the task blocks and waits until another task calls `release()`, which increments the counter. This mechanism ensures that only a specified number of tasks can access the shared resource at the same time, effectively controlling concurrency and preventing resource overuse [b0fd574bfecabe7f09577877].",
+      "current_answer": "An `asyncio.Semaphore` helps limit access to a shared resource by managing an internal counter that tracks how many tasks can concurrently access that resource. When a task calls `acquire()`, the semaphore decrements its counter. If the counter is greater than zero, the task can proceed immediately. If the counter is zero, the task will block and wait until another task calls `release()`, which increments the counter. This mechanism ensures that only a specified number of tasks can access the shared resource at the same time, thus preventing overuse and potential conflicts [b0fd574bfecabe7f09577877].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-asyncio-sleep",
+      "previous_answer": "No, `asyncio.sleep` does not block the entire event loop while waiting. Instead, it suspends the current task, allowing other tasks to run during the sleep period. This means that while one task is sleeping, other tasks can continue to execute, preventing the event loop from being blocked for the duration of the sleep [48992378fcfc3d5403981baa].",
+      "current_answer": "No, `asyncio.sleep` does not block the entire event loop while waiting. Instead, it suspends the current task, allowing other tasks to run during the sleep period. This means that while one task is sleeping, other tasks can continue to execute, preventing the event loop from being blocked [48992378fcfc3d5403981baa].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-asyncio-timeout",
+      "previous_answer": "To use `asyncio.timeout` to limit how long an async operation may wait, you can create an asynchronous context manager with a specified delay. Here's how it works:\n\n1. Use `async with asyncio.timeout(delay):` where `delay` is the maximum number of seconds you want to allow for the operation. If the operation exceeds this time, it will be canceled.\n2. If the operation takes longer than the specified delay, the context manager will raise a `TimeoutError`, which you can catch and handle.\n\nHere’s an example:\n\n```python\nasync def main():\n    try:\n        async with asyncio.timeout(10):  # Set a timeout of 10 seconds\n            await long_running_task()    # Replace with your async operation\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n```\n\nIn this example, if `long_running_task()` takes more than 10 seconds to complete, it will be canceled, and a `TimeoutError` will be raised, which can be caught in the `except` block [5cd0afd38103af5c3595693b].",
+      "current_answer": "To use `asyncio.timeout` to limit how long an async operation may wait, you can create an asynchronous context manager with a specified delay. Here's how you can do it:\n\n1. Use `asyncio.timeout(delay)` where `delay` is the maximum number of seconds you want to allow the operation to run. If the operation exceeds this time, it will be canceled, and a `TimeoutError` will be raised.\n\n2. You can implement it in your async function like this:\n\n```python\nasync def main():\n    try:\n        async with asyncio.timeout(10):  # Set a timeout of 10 seconds\n            await long_running_task()    # Replace with your async operation\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n```\n\nIn this example, if `long_running_task()` takes more than 10 seconds to complete, the context manager will cancel the task and raise a `TimeoutError`, which you can catch and handle appropriately [5cd0afd38103af5c3595693b].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-chainmap",
+      "previous_answer": "When a `collections.ChainMap` searches for a key, it searches its mappings in the order they are stored in the list, which is from first to last. The lookups search the underlying mappings successively until the key is found, starting with the first mapping in the chain and proceeding to the last one if necessary [0cfdb88c16995d9cc6609136].",
+      "current_answer": "When a `collections.ChainMap` searches for a key, it searches its mappings in the order they are stored in the list, starting from the first mapping and proceeding successively to the last mapping until the key is found. This means that lookups will search the full chain of mappings, while updates and deletions only operate on the first mapping in the chain [0cfdb88c16995d9cc6609136][cc198007c5b82db70214341f].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-contextmanager",
+      "previous_answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator function can be used in a `with` statement to manage resources effectively. Additionally, when the generator function is decorated, it keeps the context manager open for the duration of the iteration or await, rather than exiting immediately after the generator or coroutine object is created [80e87472f3a82b21b997902d][0b06a03b72b4764bca1f8979].",
+      "current_answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator can manage resources and handle setup and teardown code in a way that is compatible with the `with` statement. Specifically, the code before the `yield` statement acts as the `__enter__()` method, and the code after the `yield` acts as the `__exit__()` method. This allows for cleaner and more concise context management without the need to define a separate class for the context manager [57079fd6f8b0e154f80dee25].",
+      "correctness_outcome": "win",
+      "recall_outcome": "tie",
+      "correctness_difference": 1.0
+    },
+    {
+      "question_id": "py-counter",
+      "previous_answer": "The `collections.Counter` class solves the problem of counting hashable objects efficiently. It provides a convenient way to tally occurrences of elements in an iterable, allowing users to easily count and retrieve the frequency of items. For example, it can be used to count the occurrences of words in a list or to find the most common elements in a dataset. The Counter behaves like a dictionary but returns zero for missing keys instead of raising a KeyError, making it user-friendly for counting tasks [debf650ca9eed462708f5bd0][439dcfdaac49b35f9bdf0ad2].",
+      "current_answer": "The `collections.Counter` class solves the problem of counting hashable objects efficiently. It provides a convenient way to tally occurrences of elements in an iterable, storing elements as dictionary keys and their counts as dictionary values. This allows for rapid and easy counting, as well as additional functionalities like retrieving the most common elements and handling missing keys gracefully by returning zero instead of raising an error [debf650ca9eed462708f5bd0][439dcfdaac49b35f9bdf0ad2].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-create-task",
+      "previous_answer": "The `asyncio.create_task` function wraps a coroutine into a Task and schedules its execution. It returns the Task object, allowing the coroutine to run concurrently with other tasks. This function is used to run coroutines concurrently as asyncio Tasks, enabling cooperative scheduling within an event loop. When a coroutine is wrapped in a Task, it can be awaited, and if it awaits on a Future, the Task will suspend the coroutine's execution until the Future is completed, at which point the coroutine resumes execution [23003df895d95aff6e564699][a1370b4964f3b05489d0988f][e9f5025cb7011b3ff8b22ea3].",
+      "current_answer": "The function `asyncio.create_task` wraps a coroutine into a Task and schedules its execution. It returns a Task object, which allows the coroutine to run concurrently with other tasks. When you call `asyncio.create_task(coro)`, the coroutine `coro` is automatically scheduled to run soon, and you can use the returned Task object to manage the coroutine, such as cancelling it or awaiting its completion [23003df895d95aff6e564699][b7e5f292d3d826c855aefb7d].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-defaultdict",
+      "previous_answer": "When you access a missing key in a `collections.defaultdict`, the `default_factory` function is called to provide a default value for that key. This default value is then inserted into the dictionary for the requested key and returned. If the `default_factory` is `None`, a `KeyError` is raised instead. This behavior is implemented through the `__missing__()` method, which is invoked when a key is not found during a `__getitem__()` operation [9fe1265177dd01a921bfaefe][616b6fb5fc7d3ad870696794][6cf73b5148cfddd0cad35a68].",
+      "current_answer": "When you access a missing key in a `collections.defaultdict`, the `default_factory` function is called to provide a default value for that key. This default value is then inserted into the dictionary for the requested key and returned. If the `default_factory` is `None`, a `KeyError` is raised instead. This behavior is implemented through the `__missing__()` method, which is invoked when a key is not found during a `__getitem__()` operation [9fe1265177dd01a921bfaefe][616b6fb5fc7d3ad870696794][6cf73b5148cfddd0cad35a68].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-deque",
+      "previous_answer": "The Python container that supports efficient appends and pops at both ends is the `deque` (double-ended queue) from the `collections` module. Deques allow for thread-safe, memory-efficient operations with approximately O(1) performance for appends and pops from either side [87ed40b689b7e28b6cd47239].",
+      "current_answer": "The Python container that supports efficient appends and pops at both ends is `collections.deque`. This data structure is designed for fast appends and pops from either side, providing approximately O(1) performance in either direction [d4a928d58363ba209a401efe][87ed40b689b7e28b6cd47239].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-except",
+      "previous_answer": "An except clause handles an exception in a try statement when an exception occurs during the execution of the try clause. The search for an exception handler begins, inspecting the except clauses in turn until one is found that matches the exception. If no except clause matches the exception, the search continues in the surrounding code and on the invocation stack [f78a1cee31c1473b87d5af7a].",
+      "current_answer": "An except clause handles an exception in a try statement when an exception occurs during the execution of the try clause. The search for an exception handler begins, inspecting the except clauses in turn until one is found that matches the exception. If no except clause matches the exception, the exception is re-raised after any finally clause has been executed [f78a1cee31c1473b87d5af7a].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-exception-chain",
+      "previous_answer": "To preserve the original exception as the cause when raising a different exception, you can use the `from` clause in the `raise` statement. The syntax is as follows:\n\n```python\nraise new_exception from original_exception\n```\n\nIn this case, `original_exception` is the exception you want to preserve as the cause, and it will be set as the `__cause__` attribute of the new exception. This allows you to maintain the context of the original exception while raising a new one. If you want to suppress the original exception's context, you can specify `None` in the `from` clause, which will replace the old exception for display purposes but still keep it available for introspection in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "current_answer": "To preserve the original exception as the cause when raising a different exception, you can use the `from` clause in the `raise` statement. The syntax is as follows:\n\n```python\nraise new_exception from original_exception\n```\n\nIn this case, `original_exception` is the exception you want to preserve as the cause, and it will be attached to the raised exception as its `__cause__` attribute. This allows you to maintain the context of the original exception while raising a new one. If you want to suppress the original exception's context, you can specify `None` in the `from` clause, which will replace the old exception for display purposes but still keep it available for introspection in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-exitstack",
+      "previous_answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It supports a variable number of context managers and other cleanup operations in a single with statement, accommodating scenarios where the number of context managers may be driven by user input or where some context managers are optional [fa603585187c4b734835f531].",
+      "current_answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It supports a variable number of context managers and other cleanup operations in a single with statement, accommodating scenarios where the number of context managers may be driven by user input or where some context managers are optional [fa603585187c4b734835f531].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-finally-cleanup",
+      "previous_answer": "The try-statement clause intended for cleanup actions that must happen whether or not an exception occurred is the **finally** clause. This clause is executed as the last task before the try statement completes, regardless of whether an exception was raised or not [5fe9b6045f93b02e1fe8dce3].",
+      "current_answer": "The try-statement clause intended for cleanup actions that must happen whether or not an exception occurred is the **finally** clause. This clause is executed as the last task before the try statement completes, regardless of whether an exception was raised or not [5fe9b6045f93b02e1fe8dce3].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-gather-taskgroup-compare",
+      "previous_answer": "Both `asyncio.gather` and `TaskGroup` are used to run related work concurrently in Python's asyncio framework, but they have different characteristics and safety guarantees.\n\n1. **asyncio.gather**: This function allows you to run multiple awaitable objects concurrently. It schedules all the provided awaitables (which can be coroutines) as tasks and waits for their completion. If any of the awaitables raise an exception, `gather` will propagate the first raised exception to the caller, but it does not cancel the other tasks that are still running. This means that if one task fails, the others will continue executing, which can lead to situations where some tasks complete successfully while others fail without the caller being aware of it until later [ee0c65955f1ef3cb20ba2eb9].\n\n2. **TaskGroup**: This is a newer construct that provides stronger safety guarantees compared to `gather`. When using `TaskGroup`, if any task (or subtask) raises an exception, it will cancel all other scheduled tasks within that group. This ensures that related tasks are treated as a cohesive unit, and if one fails, the others are not allowed to continue running. This behavior helps prevent resource leaks and ensures that the program can handle errors more gracefully [da9d430e51b26b92fd74aef8].\n\nIn summary, while both `asyncio.gather` and `TaskGroup` facilitate concurrent execution of tasks, `TaskGroup` offers better error handling and cancellation behavior, making it a safer choice for managing groups of related tasks.",
+      "current_answer": "Both `asyncio.gather` and `TaskGroup` help run related work concurrently by allowing multiple asynchronous tasks to be scheduled and awaited together.\n\n1. **asyncio.gather**: This function takes a sequence of awaitable objects (like coroutines) and runs them concurrently. It returns an aggregate list of results once all tasks are completed. If any task raises an exception, it propagates that exception immediately, but other tasks continue to run unless `gather` itself is cancelled. This means that if one task fails, it does not affect the execution of the others that are still running [ee0c65955f1ef3cb20ba2eb9].\n\n2. **TaskGroup**: This is a newer construct that provides stronger safety guarantees compared to `gather`. When using `TaskGroup`, if any task (or subtask) raises an exception, it will cancel all remaining scheduled tasks. This makes it easier to manage related tasks and ensures that if one fails, the others do not continue running in an inconsistent state. TaskGroup also keeps strong references to tasks, ensuring they are not garbage collected before completion [da9d430e51b26b92fd74aef8][7bfd2dbec8fcfa94a7994767].\n\nIn summary, both tools facilitate concurrent execution of tasks, but `TaskGroup` offers enhanced safety and management features, particularly in handling exceptions and task cancellations.",
+      "correctness_outcome": "tie",
+      "recall_outcome": "loss",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-itertools-chain",
+      "previous_answer": "The `itertools.chain` function takes an arbitrary number of iterables as input and returns an iterator that yields elements from the first iterable until it is exhausted, then proceeds to the next iterable, and so on, until all of the iterables have been exhausted. This effectively combines multiple data sources into a single iterator. Additionally, there is an alternate constructor, `itertools.chain.from_iterable`, which takes a single iterable that yields other iterables and chains them together lazily [07bd48c8b5b6cc941827d57d][bb4aba62600a5e6ca366bc00][72a5b94c482e2d899863bfc6].",
+      "current_answer": "The `itertools.chain` function takes an arbitrary number of iterables as input and returns an iterator that yields all the elements from the first iterable, then all the elements from the second iterable, and so on, until all of the iterables have been exhausted. It effectively combines multiple data sources into a single iterator. Additionally, there is an alternate constructor `itertools.chain.from_iterable(iterable)` that takes a single iterable containing other iterables and returns a flattened iterator of all the elements from those iterables [72a5b94c482e2d899863bfc6][bb4aba62600a5e6ca366bc00].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-itertools-groupby",
+      "previous_answer": "The `itertools.groupby` function collects only adjacent runs of matching keys from the input iterable. It does not collect every matching key in an unsorted input; instead, it groups consecutive elements that have the same key value. This behavior is highlighted in the context, which states that `groupby()` collects all the consecutive elements from the underlying iterable that have the same key value [ae533ede2ac20e457aae36d2].",
+      "current_answer": "The `itertools.groupby` function collects only adjacent runs of matching keys from the input iterable. It does not gather all matching keys from an unsorted input; instead, it groups consecutive elements that have the same key value. This behavior is similar to the Unix `uniq` filter, which operates on sorted input to eliminate duplicates. Therefore, if the input is not sorted, `groupby` may not group all identical elements together, as it only considers those that are adjacent in the iterable [575463e50ae51614278e37bc][ae533ede2ac20e457aae36d2].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-newtype",
+      "previous_answer": "The `typing.NewType` is intended to create lightweight distinct types for annotations. It allows you to define a new type that is treated as a subclass of an existing type by static type checkers, which helps in catching logical errors in your code. For example, you can create a distinct type for user IDs that is based on an integer, ensuring that only valid user IDs are used in specific contexts, while still allowing all operations of the original type at runtime [6926ac9208ea7e35ec72a0e6][c4e9a22ec115473b7cc9da38].",
+      "current_answer": "The `typing.NewType` is intended to create lightweight distinct types for annotations. It allows you to define a new type that is treated as a subclass of an existing type by static type checkers, while at runtime, it simply returns the argument unchanged. This helps in catching logical errors by ensuring that the new type cannot be mistakenly used as its base type without proper conversion [6926ac9208ea7e35ec72a0e6][c4e9a22ec115473b7cc9da38].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-path-glob",
+      "previous_answer": "In pathlib glob patterns, the `**` wildcard matches any number of file or directory segments, including zero. This means it enables recursive globbing, allowing it to match paths at any depth in the directory structure. For example, the pattern `**/*` matches any path with at least one segment, while `**/*.py` matches any path with a final segment ending in `.py` [4736b23debd5169d85e12ebd].",
+      "current_answer": "In pathlib glob patterns, the `**` matches any number of file or directory segments, including zero. This wildcard enables recursive globbing, meaning it can match paths at any depth in the directory structure [4736b23debd5169d85e12ebd].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-path-iterdir",
+      "previous_answer": "To iterate over the immediate children of a directory using `pathlib`, you can use the `iterdir()` method of a `Path` object that points to the directory. Here is an example:\n\n```python\nfrom pathlib import Path\n\np = Path('your_directory_path')\nfor child in p.iterdir():\n    print(child)\n```\n\nThis will yield `Path` objects for each child in the directory, excluding the special entries `.` and `..` [b0fb2102567a71d1fac8e754].",
+      "current_answer": "To iterate over the immediate children of a directory using `pathlib`, you can use the `iterdir()` method of a `Path` object. This method yields path objects for the contents of the directory. Here is an example:\n\n```python\nfrom pathlib import Path\n\np = Path('docs')\nfor child in p.iterdir():\n    print(child)\n```\n\nThis will print the paths of the immediate children in the 'docs' directory. Note that the children are yielded in arbitrary order, and the special entries `.` and `..` are not included [b0fb2102567a71d1fac8e754].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-path-join",
+      "previous_answer": "Pathlib can combine a parent path with a child path using the slash operator (`/`). This operator allows you to create child paths in a manner similar to `os.path.join()`. For example, if you have a parent path and you want to add a child path, you can do it like this:\n\n```python\np = PurePath('/etc')\nchild_path = p / 'init.d' / 'apache2'\n```\n\nThis will result in `PurePosixPath('/etc/init.d/apache2')`. If the argument provided is an absolute path, the previous path is ignored, as shown in the example where combining with an absolute path resets the previous path [0c95ed06c654b5ea8d1f411b][f9706095c4060135dec6774b].",
+      "current_answer": "Pathlib can combine a parent path with a child path using the slash operator (`/`). This operator helps create child paths similarly to how `os.path.join()` works. If the argument provided is an absolute path, the previous path is ignored. For example, you can create a child path by doing something like `p / 'child_directory'`, where `p` is the parent path [f9706095c4060135dec6774b].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-path-parts",
+      "previous_answer": "The `name`, `stem`, and `suffix` properties of a `pathlib.Path` describe different parts of a file path:\n\n- **name**: This property returns the final component of the path, which includes the file name and its extension.\n- **stem**: This property returns the final path component without its suffix (file extension). For example, if the path is `/srv/holy/grail.tar.gz`, the stem would be `grail.tar` [ba7265ce68906e6c1e0d5f34].\n- **suffix**: This property returns the last dot-separated portion of the final component, commonly referred to as the file extension. For example, in the path `/srv/holy/grail.tar.gz`, the suffix would be `.gz` [9a8cca187f9f068f536425b5].",
+      "current_answer": "The `name`, `stem`, and `suffix` properties of a `pathlib.Path` describe different parts of a file path:\n\n- **name**: This property returns the final component of the path, which includes the file name and its extension.\n- **stem**: This property returns the final path component without its suffix (file extension). For example, if the path is `/srv/holy/grail.tar.gz`, the stem would be `grail.tar` [ba7265ce68906e6c1e0d5f34].\n- **suffix**: This property returns the last dot-separated portion of the final component, commonly referred to as the file extension. In the example `/srv/holy/grail.tar.gz`, the suffix would be `.gz` [9a8cca187f9f068f536425b5].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-raise",
+      "previous_answer": "The purpose of Python's raise statement is to force a specified exception to occur. This can be done by providing either an exception instance or an exception class (which derives from BaseException). If an exception class is provided, it is instantiated automatically. The raise statement can also be used to re-raise the currently handled exception without specifying a new one, which is useful for propagating exceptions up the call stack [75877d31d08d4f81e7dd6a6a][d52e3e851d675ecb20dd8162].",
+      "current_answer": "The purpose of Python's raise statement is to allow the programmer to force a specified exception to occur. This can be done by raising an exception instance or an exception class (which derives from BaseException). If an exception class is passed, it is instantiated automatically. Additionally, the raise statement can be used to re-raise the currently handled exception without specifying it again, which is useful for propagating exceptions up the call stack [75877d31d08d4f81e7dd6a6a][d52e3e851d675ecb20dd8162].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-taskgroup",
+      "previous_answer": "When the context of an `asyncio.TaskGroup` exits, it guarantees that all tasks in the group are awaited. This means that the context manager will ensure that all tasks have completed before it exits, providing a reliable way to manage the lifecycle of concurrent tasks. Additionally, if any task raises an exception, the `TaskGroup` will cancel the remaining scheduled tasks, which is a stronger safety guarantee compared to using `asyncio.gather` [73cd639f20e4e6bc67b65ba9][da9d430e51b26b92fd74aef8].",
+      "current_answer": "When the context of an `asyncio.TaskGroup` exits, it guarantees that all tasks in the group are awaited. This means that the context manager will ensure that all tasks have completed before it exits, providing a reliable way to manage the lifecycle of concurrent tasks. Additionally, if any task raises an exception, the `TaskGroup` will cancel the remaining scheduled tasks, which is a stronger safety guarantee compared to using `asyncio.gather` [73cd639f20e4e6bc67b65ba9][da9d430e51b26b92fd74aef8].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-typing-runtime",
+      "previous_answer": "No, Python does not enforce a function's type annotations when the function runs. The Python runtime does not perform any automatic type checking based on these annotations. Instead, type annotations can be utilized by third-party tools such as type checkers, IDEs, and linters for static analysis, but they do not affect the runtime behavior of the code [63b91e24f3f694cf621aa7f6][78621d161105d67fb853e14b][d403110ad99635424d30f0ae].",
+      "current_answer": "No, Python does not enforce a function's type annotations when the function runs. The Python runtime does not perform any automatic type checking based on these annotations. Instead, type annotations can be utilized by third-party tools such as type checkers, IDEs, and linters for static analysis, but they do not affect the runtime behavior of the code itself [63b91e24f3f694cf621aa7f6][d403110ad99635424d30f0ae].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    },
+    {
+      "question_id": "py-user-exceptions",
+      "previous_answer": "A custom application exception should typically inherit from the `Exception` class, either directly or indirectly. This is recommended to ensure proper handling of exceptions in Python [ae5277506d559050a5133915].",
+      "current_answer": "A custom application exception should typically inherit from the `Exception` class, either directly or indirectly [ae5277506d559050a5133915].",
+      "correctness_outcome": "tie",
+      "recall_outcome": "tie",
+      "correctness_difference": 0.0
+    }
+  ],
+  "created_at": "2026-11-29T21:12:28.080697+00:00",
+  "previous_run_path": "C:\\Users\\marin\\Documents\\ai-engineering\\learning-ai-engineering\\results\\query_rewrite_baseline.json",
+  "current_run_path": "C:\\Users\\marin\\Documents\\ai-engineering\\learning-ai-engineering\\results\\metadata_filter_baseline.json"
+}

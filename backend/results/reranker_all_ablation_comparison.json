@@ -1,0 +1,828 @@
+{
+  "previous_mode": "hybrid",
+  "current_mode": "hybrid_reranked",
+  "question_count": 100,
+  "previous_summary": {
+    "question_count": 100,
+    "recall_at_5": 0.845,
+    "questions_with_any_gold_passage_in_top_5": 85,
+    "answer_correctness": null,
+    "graded_answer_count": 0,
+    "judge_answer_correctness": null,
+    "judge_graded_answer_count": 0,
+    "judge_pass_agreement": {
+      "agreements": 0,
+      "total": 0,
+      "rate": null
+    },
+    "judge_fail_agreement": {
+      "agreements": 0,
+      "total": 0,
+      "rate": null
+    },
+    "citation_correctness": null,
+    "citation_checked_count": 0,
+    "incorrect_answer_count": 0,
+    "incorrect_answers_gold_passage_in_top_5": 0,
+    "incorrect_answers_gold_passage_missed": 0,
+    "incorrect_answers": [],
+    "latency_p50_seconds": 1.9069911502301693,
+    "latency_p95_seconds": 3.538247300044168,
+    "average_cost_per_query_usd": 0.0002748417,
+    "average_judge_cost_per_query_usd": null
+  },
+  "current_summary": {
+    "question_count": 100,
+    "recall_at_5": 0.95,
+    "questions_with_any_gold_passage_in_top_5": 96,
+    "answer_correctness": null,
+    "graded_answer_count": 0,
+    "judge_answer_correctness": null,
+    "judge_graded_answer_count": 0,
+    "judge_pass_agreement": {
+      "agreements": 0,
+      "total": 0,
+      "rate": null
+    },
+    "judge_fail_agreement": {
+      "agreements": 0,
+      "total": 0,
+      "rate": null
+    },
+    "citation_correctness": null,
+    "citation_checked_count": 0,
+    "incorrect_answer_count": 0,
+    "incorrect_answers_gold_passage_in_top_5": 0,
+    "incorrect_answers_gold_passage_missed": 0,
+    "incorrect_answers": [],
+    "latency_p50_seconds": 2.602150950115174,
+    "latency_p95_seconds": 4.377794084744528,
+    "average_cost_per_query_usd": 0.0022810832000000002,
+    "average_judge_cost_per_query_usd": null
+  },
+  "paired_metrics": {
+    "recall_at_5": {
+      "wins": 11,
+      "losses": 1,
+      "ties": 88,
+      "mean_difference": 0.105,
+      "standard_error": 0.032015621187164243
+    },
+    "latency_seconds": {
+      "wins": 9,
+      "losses": 91,
+      "ties": 0,
+      "mean_difference": 0.6003475249907934,
+      "standard_error": 0.04938759135231157
+    },
+    "cost_usd": {
+      "wins": 0,
+      "losses": 100,
+      "ties": 0,
+      "mean_difference": 0.0020062415,
+      "standard_error": 3.769160079453439e-06
+    },
+    "correctness": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "not_graded": 100,
+      "mean_difference": null,
+      "standard_error": null
+    }
+  },
+  "bootstrap": {
+    "metric": "recall_at_5",
+    "confidence_level": 0.95,
+    "resamples": 10000,
+    "seed": 2026,
+    "previous_score": {
+      "question_count": 100,
+      "mean": 0.845,
+      "ci_95": {
+        "lower": 0.77,
+        "upper": 0.91
+      }
+    },
+    "current_score": {
+      "question_count": 100,
+      "mean": 0.95,
+      "ci_95": {
+        "lower": 0.905,
+        "upper": 0.985
+      }
+    },
+    "difference_current_minus_previous": {
+      "question_count": 100,
+      "mean": 0.105,
+      "ci_95": {
+        "lower": 0.045,
+        "upper": 0.17
+      }
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "pg-brin",
+      "previous_answer": "A BRIN index summarizes a table by storing summaries about the values in consecutive physical block ranges of the table. Each block range contains a group of pages that are physically adjacent, and the index keeps summary information such as the minimum and maximum values of the indexed column for each block range. This is particularly effective for columns where the values are well-correlated with the physical order of the table rows. The BRIN index allows for efficient querying by enabling the database to skip large parts of the table that do not contain matching tuples based on the summary information, although it is considered lossy since it may return tuples that do not match the query conditions, requiring further checks by the query executor [1b2cd64cb867d4c11c7511d5][ed336c323150ff42f24761fd].",
+      "current_answer": "A BRIN index summarizes a table by storing summary information about the values in consecutive physical block ranges of the table. Each block range is a group of pages that are physically adjacent, and for each of these ranges, the BRIN index keeps track of summary data, such as the minimum and maximum values of the indexed column within that range. This design is particularly effective for columns where the values are correlated with the physical order of the rows in the table, allowing for efficient query processing using the stored summaries [1b2cd64cb867d4c11c7511d5][ed336c323150ff42f24761fd].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-btree",
+      "previous_answer": "The PostgreSQL index type that supports both equality and range searches is the B-tree index. B-trees can handle equality and range queries on data that can be sorted into some ordering, allowing for comparisons using operators such as <, <=, =, >=, and >, as well as constructs like BETWEEN and IN [ca6b241620ad770c187c7901].",
+      "current_answer": "The PostgreSQL index type that supports both equality and range searches is the B-tree index. B-trees can handle equality and range queries on data that can be sorted into some ordering, and they are used for comparisons involving operators such as <, <=, =, >=, and >, as well as constructs like BETWEEN and IN [ca6b241620ad770c187c7901].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-concurrent-index",
+      "previous_answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows for the creation of an index without blocking table updates for an extended period. This is particularly useful when adding a new constraint, as it enables the index to be created while allowing other transactions to continue modifying the table concurrently. This minimizes downtime and maintains the availability of the database during the index creation process [5b29d98658ef116e9d98e2a8].",
+      "current_answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows for the creation of an index without locking out writes to the table. This means that normal operations, such as inserts, updates, and deletes, can continue while the index is being built, which is particularly useful in a production environment where downtime or interruptions to regular database operations can be detrimental. Although this method requires more total work and takes longer to complete compared to a standard index build, it minimizes the impact on ongoing database transactions [ffbb50a23e201677fa442acc][862327d470774c2dd7fe1f8a].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-create-unique-index",
+      "previous_answer": "An example of creating a unique B-tree index on the column `title` in the table `films` is:\n\n```sql\nCREATE UNIQUE INDEX title_idx ON films (title);\n```\n\nThis command ensures that all values in the `title` column are unique across the `films` table [d1c4a4118edbef1ad8e7b526].",
+      "current_answer": "An example of creating a unique B-tree index on the column `title` in the table `films` is as follows:\n\n```sql\nCREATE UNIQUE INDEX title_idx ON films (title);\n```\n\nThis command creates a unique index named `title_idx` on the `title` column of the `films` table, ensuring that all values in this column are distinct [d1c4a4118edbef1ad8e7b526].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-explain",
+      "previous_answer": "PostgreSQL EXPLAIN shows the execution plan of a statement, which includes the query plan devised by the planner for the query. This plan is critical for performance as it reflects how the database intends to execute the query based on its structure and the properties of the data involved [a67006800377b5a352b4ac34][5641d33c5a718f0d651d8f72].",
+      "current_answer": "PostgreSQL EXPLAIN shows the execution plan of a statement. It provides a tree structure of plan nodes, where each node represents a step in the execution of the query. The output includes the basic node type and cost estimates for executing that node, with the first line indicating the estimated total execution cost for the entire plan. Additional lines may provide further properties of each node in the plan tree [a67006800377b5a352b4ac34][99b1fc7194369c2f1ac45da9].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-explain-analyze-metrics",
+      "previous_answer": "EXPLAIN ANALYZE reports several pieces of extra information, including:\n\n1. **Buffers Output**: It automatically includes BUFFERS output, which provides details about buffer usage during the execution of the query.\n2. **WAL Buffer Count**: It adds the full Write-Ahead Logging (WAL) buffer count to the output.\n3. **Index Lookups**: It reports the number of index lookups used per index scan node.\n4. **Fractional Row Counts**: It outputs fractional row counts for better accuracy in estimating the number of rows processed.\n5. **Memory and Disk Usage**: It includes details about memory and disk usage for Material, Window Aggregate, and common table expression nodes.\n6. **Window Function Arguments**: It adds details about the arguments used in window functions.\n7. **Parallel Bitmap Heap Scan Statistics**: It provides statistics related to worker cache for parallel bitmap heap scans.\n8. **Disabled Nodes**: It indicates any disabled nodes in the EXPLAIN ANALYZE output.\n\nThese enhancements help users better understand the performance characteristics and resource usage of their queries [1839056f80e7e6f9496fbc68].",
+      "current_answer": "EXPLAIN ANALYZE reports additional execution statistics beyond the basic plan node execution times and row counts. Specifically, it can provide information such as:\n\n1. **Execution Times and Row Counts**: It shows actual time and rows values averaged per execution, which can be multiplied by the loops value to get the total time spent in the node [18112e92bd3c5028ec3c1abf].\n\n2. **Extra Information from Specific Nodes**: For example, Sort and Hash nodes provide additional details like the sort method used and memory consumption [18112e92bd3c5028ec3c1abf].\n\n3. **Rows Removed by Filter Conditions**: It indicates the number of rows that were removed by filter conditions, which can be particularly useful for understanding filter conditions applied at join nodes [e075063b41eb8569bcf33e80].\n\n4. **Index Lookups**: It reports the number of index lookups used per index scan node [1839056f80e7e6f9496fbc68].\n\n5. **Buffers Usage**: It includes details about buffer usage, such as shared hits [1839056f80e7e6f9496fbc68].\n\n6. **Memory and Disk Usage**: It provides memory and disk usage details for certain nodes like Material and Window Aggregate [1839056f80e7e6f9496fbc68].\n\n7. **Parallel Bitmap Heap Scan Worker Cache Statistics**: It indicates statistics related to parallel processing [1839056f80e7e6f9496fbc68].\n\nOverall, EXPLAIN ANALYZE offers a comprehensive view of query execution, helping to identify performance bottlenecks and optimize queries.",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-explain-analyze-side-effects",
+      "previous_answer": "Yes, using `EXPLAIN ANALYZE` for an `UPDATE` is safe if you only want to inspect its plan, but you need to take precautions to avoid modifying your data. Since `EXPLAIN ANALYZE` actually executes the query, any side effects will occur as usual. To prevent changes to your tables, you can wrap the command in a transaction and roll it back afterwards. For example, you can use:\n\n```sql\nBEGIN; \nEXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100; \nROLLBACK;\n```\n\nThis way, you can analyze the query without affecting your data [1176a64dda65a12daa1c93be][10cc84c3cfb5da032ada0ac3].",
+      "current_answer": "Yes, using `EXPLAIN ANALYZE` for an `UPDATE` is safe if you want to inspect its plan, but you need to be aware that the command will actually execute the `UPDATE`, which means any side effects will occur. To avoid affecting your data, you can wrap the command in a transaction and roll it back afterwards. For example, you can use:\n\n```sql\nBEGIN;\nEXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100;\nROLLBACK;\n```\n\nThis way, you can analyze the query without making permanent changes to your tables [1176a64dda65a12daa1c93be][10cc84c3cfb5da032ada0ac3].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-gin",
+      "previous_answer": "GIN indexes are designed to index efficiently data values that contain multiple component values, such as arrays and composite values. They are particularly suitable for cases where the queries need to search for specific element values within these composite items, like searching for documents containing specific words or keys within JSON documents [d9b151e38871670e9fa2f524][d95e90e00c12ca731fca6978].",
+      "current_answer": "GIN indexes are designed to index efficiently data values that contain multiple component values, such as arrays and composite values. They are particularly suitable for scenarios where queries need to search for specific element values within these composite items, like documents containing specific words or keys within JSON documents [d9b151e38871670e9fa2f524][d95e90e00c12ca731fca6978][1117068b2a9758c48de788c6].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-hash",
+      "previous_answer": "No, a PostgreSQL hash index cannot serve a less-than range predicate. Hash indexes support only equality comparisons (the `=` operator) and do not allow for range operations, which means they cannot be used for predicates like less-than (`<`) or greater-than (`>`). This limitation is explicitly stated in the context: \"WHERE clauses that specify range operations will not be able to take advantage of hash indexes\" [ee1deef14369cb4104291b87].",
+      "current_answer": "No, a PostgreSQL hash index cannot serve a less-than range predicate. Hash indexes in PostgreSQL support only equality queries using the `=` operator, and they do not support range operations such as less-than (`<`) or greater-than (`>`). Therefore, any WHERE clauses that specify range operations will not be able to take advantage of hash indexes [ee1deef14369cb4104291b87].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-index-type-compare",
+      "previous_answer": "From the available context, it can be determined that B-tree indexes are suitable for range searches, as they can perform both equality and inequality searches. In contrast, bloom indexes are limited to equality queries only [ef9d69e48ea11c1b6c5083a2].",
+      "current_answer": "The index type suitable for range searches is the B-tree index, as it can handle both equality and range queries [ca6b241620ad770c187c7901]. In contrast, the Bloom index is limited to equality queries [ef9d69e48ea11c1b6c5083a2], and hash indexes also only support equality comparisons [991736d1482a07d3bad711d8].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pg-isolation-compare",
+      "previous_answer": "PostgreSQL's default Read Committed isolation level differs from the Repeatable Read isolation level in several key ways:\n\n1. **Snapshot Timing**: In Read Committed, each SELECT query sees a snapshot of the database as of the instant the query begins to run. This means that if multiple SELECT commands are executed within the same transaction, they can see different data if other transactions commit changes in between those commands. In contrast, Repeatable Read takes a snapshot at the start of the first non-transaction-control statement in the transaction, ensuring that all successive SELECT commands within that transaction see the same data, unaffected by changes made by other transactions that commit after the transaction has started [f70aaefbd7c6d60b16c8acdd][c52364e70da21814e49047d4].\n\n2. **Visibility of Changes**: Under Read Committed, a transaction can see changes made by other transactions that commit after the transaction has started, but before the current query executes. In Repeatable Read, a transaction does not see any changes made by other transactions that commit after it has started, thus providing a stronger consistency guarantee [f70aaefbd7c6d60b16c8acdd][c52364e70da21814e49047d4].\n\n3. **Phenomena Prevention**: Repeatable Read prevents phenomena such as non-repeatable reads and phantom reads, which can occur in Read Committed. This means that once a transaction reads a row, it will see the same data for that row throughout its execution, regardless of other transactions [c52364e70da21814e49047d4][9af3c4a0e261d69342058bff].\n\nIn summary, Read Committed allows for more flexibility and potential variability in data visibility during a transaction, while Repeatable Read provides a stricter consistency model by freezing the snapshot of data at the beginning of the transaction.",
+      "current_answer": "PostgreSQL's default Read Committed isolation level allows a statement to see only rows that were committed before that specific statement began executing. This means that each statement can see changes made by other transactions that were committed after the statement started, but before it executes [ef3fa3f35350c3982460ad1d].\n\nIn contrast, the Repeatable Read isolation level provides a stronger guarantee: all statements within a transaction see a consistent snapshot of the database as it was at the start of the first non-transaction-control statement in that transaction. This means that once a transaction begins, it will not see any changes made by other transactions that commit after the transaction has started, ensuring that successive SELECT commands within the same transaction see the same data [a1a05b65068f85e9ea4ca228].\n\nIn summary, the key difference is that Read Committed allows visibility of changes made by other transactions during the execution of a statement, while Repeatable Read maintains a consistent view of the data throughout the entire transaction.",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "loss"
+    },
+    {
+      "question_id": "pg-on-conflict-do-nothing",
+      "previous_answer": "The `INSERT ... ON CONFLICT DO NOTHING` statement avoids inserting a row when a conflict occurs with a unique constraint. Instead of raising a unique violation error, it simply does nothing for that particular row that conflicts with the existing unique constraint or index [0e629eaf6697e3f9dfe8e292].",
+      "current_answer": "The `INSERT ... ON CONFLICT DO NOTHING` statement avoids inserting a row when a conflict occurs with a unique constraint. Instead of raising a unique violation error, it simply does nothing for that particular row that conflicts with the constraint [0e629eaf6697e3f9dfe8e292].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-partial-index",
+      "previous_answer": "A PostgreSQL index is considered a partial index when it is built over a subset of a table, defined by a conditional expression known as the predicate of the partial index. This means that the index only contains entries for those rows in the table that satisfy the specified predicate. Partial indexes are useful for avoiding the indexing of common values, which can reduce the size of the index and improve the performance of queries that do utilize the index [bc03f0ff91c86a24913e9242].",
+      "current_answer": "A PostgreSQL index is considered a partial index when it is created with a WHERE clause that specifies a condition, meaning it only contains entries for a portion of the table that meets that condition. This allows the index to be more efficient by focusing on the subset of data that is more useful for indexing, rather than indexing the entire table. For example, a partial index might be created to include only rows where a certain column meets a specific criterion, such as `WHERE billed is not true` [249763b8e59a0f9ecb94b8b5].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-read-committed",
+      "previous_answer": "PostgreSQL uses the READ COMMITTED transaction isolation level by default [f3375ee113d43ab94b238358].",
+      "current_answer": "PostgreSQL uses the Read Committed isolation level by default [f70aaefbd7c6d60b16c8acdd].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pg-repeatable-read",
+      "previous_answer": "A PostgreSQL Repeatable Read transaction sees a snapshot of data that includes only the data committed before the transaction began. It does not see uncommitted data or changes made by concurrent transactions during its execution. Each query within the transaction sees the effects of updates executed within its own transaction, but it does not see changes made by other transactions that committed after the transaction started. Specifically, the snapshot is as of the start of the first non-transaction-control statement in the transaction, ensuring that successive SELECT commands within the same transaction see the same data [a1a05b65068f85e9ea4ca228].",
+      "current_answer": "A PostgreSQL Repeatable Read transaction sees a snapshot of the data that includes only the rows committed before the transaction began. Specifically, it sees the data as of the start of the first non-transaction-control statement in the transaction, and it does not see any uncommitted data or changes committed by concurrent transactions during its execution. This means that successive SELECT commands within the same transaction will see the same data, unaffected by changes made by other transactions that committed after the transaction started [a1a05b65068f85e9ea4ca228].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-select-limit-offset",
+      "previous_answer": "In PostgreSQL, the `LIMIT` and `OFFSET` clauses are used to control the number of rows returned by a query. Specifically, `LIMIT` specifies the maximum number of rows to return, while `OFFSET` indicates how many rows to skip before starting to return rows. For example, if you want to retrieve a specific subset of rows from a query result, you can use `LIMIT` to restrict the number of rows and `OFFSET` to skip a certain number of rows before returning the results. If both `LIMIT` and `OFFSET` are used together, the rows specified by `OFFSET` are skipped before counting the rows to be returned by `LIMIT` [171155205ce84ea2ba79c150][7f16bd8976fd2e236fee6d06].",
+      "current_answer": "In PostgreSQL, the `LIMIT` and `OFFSET` clauses are used to control the number of rows returned by a query. Specifically, `LIMIT` specifies the maximum number of rows to return, while `OFFSET` indicates how many rows to skip before starting to return rows. When both are used together, the query will skip the specified number of rows (from `OFFSET`) and then return the specified number of rows (from `LIMIT`). If `LIMIT` is set to `ALL` or omitted, it means there is no limit on the number of rows returned. Similarly, if `OFFSET` is set to `0` or omitted, it means no rows are skipped. It is important to use an `ORDER BY` clause to ensure a predictable order of the results when using these clauses, as the absence of an order can lead to unpredictable subsets of rows being returned [171155205ce84ea2ba79c150][332b7302bc8737c255c70f75].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-select-where",
+      "previous_answer": "The WHERE clause in a SELECT statement decides which rows to keep by eliminating all rows that do not satisfy the specified condition. Only the rows that meet the criteria defined in the WHERE clause are included in the output of the query [2e17744f17a77c45fa27cf85].",
+      "current_answer": "The WHERE clause decides which rows to keep in a SELECT statement by evaluating a specified search condition for each row of the derived virtual table created from the FROM clause. If the search condition returns true for a row, that row is included in the output; if it returns false or null, the row is discarded. The search condition typically references at least one column from the table generated in the FROM clause, although this is not strictly required [86a4b8a59c026503fe6112f2].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pg-serializable",
+      "previous_answer": "The PostgreSQL isolation level that provides the strictest transaction isolation is the Serializable isolation level. This level emulates serial transaction execution for all committed transactions, ensuring that transactions behave as if they were executed one after another, rather than concurrently [99ea4e3ca6f92ee3f4bdf24c].",
+      "current_answer": "The PostgreSQL isolation level that provides the strictest transaction isolation is the Serializable isolation level. This level ensures that concurrent transactions behave as if they were executed one after another, serially, rather than concurrently, thereby preventing any phenomena that could arise from concurrent execution [99ea4e3ca6f92ee3f4bdf24c].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-shared-buffers",
+      "previous_answer": "The PostgreSQL `shared_buffers` setting controls the amount of memory the database server uses for shared memory buffers. This setting is crucial for performance, as it determines how much memory is allocated for caching data that can be accessed by multiple processes. The default value is typically 128 megabytes, but it can be adjusted based on the system's RAM and workload requirements. A common recommendation is to set it to about 25% of the total RAM on a dedicated database server, although settings higher than 40% of RAM are generally not advisable due to diminishing returns from the operating system's cache [50ee09867ce414bb97de9b98].",
+      "current_answer": "The PostgreSQL `shared_buffers` setting controls the amount of memory the database server uses for shared memory buffers. The default value is typically 128 megabytes (128MB), but it can be less depending on kernel settings. This setting must be at least 128 kilobytes, and higher values are usually needed for good performance. It is important to note that this parameter can only be set at server start [50ee09867ce414bb97de9b98].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-temp-file-limit",
+      "previous_answer": "The `temp_file_limit` in PostgreSQL caps the maximum amount of disk space that a process can use for temporary files, such as sort and hash temporary files or the storage file for a held cursor. If a transaction attempts to exceed this limit, it will be canceled. The value is specified in kilobytes, and a setting of -1 (the default) means there is no limit. This setting constrains the total space used at any instant by all temporary files used by a given PostgreSQL process, but it does not count disk space used for explicit temporary tables [dcc986e06e7b33b41709b8f2].",
+      "current_answer": "The `temp_file_limit` in PostgreSQL caps the maximum amount of disk space that a process can use for temporary files, such as those created for sorting, hashing, or for storage files of held cursors. If a transaction attempts to exceed this limit, it will be canceled. The value is specified in kilobytes, and a setting of -1 (the default) means there is no limit. This setting only affects the total space used at any instant by all temporary files for a given PostgreSQL process, and it does not include disk space used for explicit temporary tables [dcc986e06e7b33b41709b8f2].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-upsert-atomic",
+      "previous_answer": "Yes, PostgreSQL guarantees that an `INSERT ... ON CONFLICT DO UPDATE` outcome is atomic. This means that provided there is no independent error, one of the two outcomes (either an insert or an update) is guaranteed to occur, even under high concurrency conditions [ec37f23d26db0f7f74d88680].",
+      "current_answer": "Yes, PostgreSQL guarantees that an `INSERT ... ON CONFLICT DO UPDATE` outcome is atomic. This means that provided there is no independent error, one of the two outcomes (either an INSERT or an UPDATE) is guaranteed, even under high concurrency [ec37f23d26db0f7f74d88680].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-work-mem-default",
+      "previous_answer": "The default value of `work_mem` in PostgreSQL is four megabytes (4MB) [66fb830e322c2f076c1de09e].",
+      "current_answer": "The default value of `work_mem` in PostgreSQL is four megabytes (4MB) [66fb830e322c2f076c1de09e].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-work-mem-multiplicity",
+      "previous_answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value due to several factors. First, a complex query may perform multiple sort and hash operations simultaneously, with each operation allowed to use up to the `work_mem` value before writing data to temporary files. Additionally, multiple sessions can be executing such operations concurrently, leading to a cumulative memory usage that can be many times the `work_mem` setting [66fb830e322c2f076c1de09e].\n\nMoreover, hash-based operations can utilize more memory than the standard `work_mem` amount because the memory limit for a hash table is calculated by multiplying `work_mem` by a `hash_mem_multiplier`, which defaults to 2.0. This means that hash-based operations can potentially use twice the `work_mem` value, and in some cases, this multiplier can be increased further, allowing for even greater memory usage [3d8ec96ac03b5630876eaea6].",
+      "current_answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value for several reasons:\n\n1. **Multiple Operations**: A complex query may perform several sort and hash operations simultaneously, with each operation allowed to use up to the `work_mem` value before writing to temporary files. This means that the total memory consumption can be the sum of the memory used by all these operations, potentially leading to much higher memory usage than the configured `work_mem` value [66fb830e322c2f076c1de09e].\n\n2. **Concurrent Sessions**: Multiple running sessions can be executing operations that utilize memory concurrently. Each session can use its own allocation of `work_mem`, which can significantly increase the total memory usage across the server [66fb830e322c2f076c1de09e].\n\n3. **Hash Operations**: Hash-based operations can use more memory than the base `work_mem` amount due to the `hash_mem_multiplier`. This multiplier, which defaults to 2.0, allows hash-based operations to use twice the `work_mem` value, and it can be configured to be even higher in certain environments [3d8ec96ac03b5630876eaea6].\n\n4. **Partitioned Queries**: When using partitioned tables, the query planner may generate plans that allow for multiple nodes to utilize memory restricted by `work_mem`. This can lead to a linear increase in overall memory consumption based on the number of partitions being scanned [2b7d406d8e67e07588b447a1].\n\nThese factors combined can lead to a situation where the total memory used by the PostgreSQL server far exceeds the configured `work_mem` value.",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pg-work-mem-units",
+      "previous_answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the unit is kilobytes [b5e5fb61f619440d6834191a].",
+      "current_answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the value is in kilobytes [66fb830e322c2f076c1de09e].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-alter-view-column-default",
+      "previous_answer": "To set a default expression for a column of a PostgreSQL view, you can use the `ALTER VIEW` command with the `ALTER COLUMN` clause followed by `SET DEFAULT expression`. For example, you can execute the following command:\n\n```sql\nALTER VIEW view_name ALTER COLUMN column_name SET DEFAULT expression;\n```\n\nThis will set the specified default value for the column in the view, which will be used in any `INSERT` or `UPDATE` commands targeting the view before applying any rules or triggers associated with it [fea015007fe8dd49caa9b9c9].",
+      "current_answer": "To set a default expression for a column of a PostgreSQL view, you can use the `ALTER VIEW` command with the `ALTER COLUMN` clause followed by `SET DEFAULT expression`. The syntax is as follows:\n\n```sql\nALTER VIEW view_name ALTER COLUMN column_name SET DEFAULT expression;\n```\n\nThis command allows you to specify a default value that will be used when inserting or updating rows in the view, taking precedence over any default values from underlying relations [fea015007fe8dd49caa9b9c9][c1da05235e9f8c6199e6256b].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-backup-methods",
+      "previous_answer": "The three backup approaches covered in the PostgreSQL backup chapter are:\n\n1. SQL dump\n2. File system level backup\n3. Continuous archiving [230fe3afecdd2637048aad60].",
+      "current_answer": "The three backup approaches covered in the PostgreSQL backup chapter are:\n\n1. SQL dump\n2. File system level backup\n3. Continuous archiving [230fe3afecdd2637048aad60].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-boolean-unknown",
+      "previous_answer": "PostgreSQL represents the unknown state of a boolean value using the SQL null value. This null value indicates the third state of a boolean, which is distinct from the true and false states [87e1029d8b9a967ee2623c62].",
+      "current_answer": "PostgreSQL represents the unknown state of a boolean value using the SQL null value. This null value signifies the \"unknown\" state in addition to the standard boolean states of \"true\" and \"false\" [87e1029d8b9a967ee2623c62].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-client-interfaces",
+      "previous_answer": "The base PostgreSQL distribution includes two client interfaces: **libpq**, which is the primary C language interface, and **ECPG**, which depends on the server-side SQL grammar and is sensitive to changes in PostgreSQL itself. All other language interfaces are external projects and are distributed separately [793b540658f3419d9fa65c7a].",
+      "current_answer": "The base PostgreSQL distribution includes two client interfaces: **libpq**, which is the primary C language interface, and **ECPG**, which is an embedded SQL C preprocessor that depends on the server-side SQL grammar [793b540658f3419d9fa65c7a].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-do-default-language",
+      "previous_answer": "When the LANGUAGE is omitted in a DO block in PostgreSQL, the default procedural language used is PL/pgSQL [d72084a91602da5aecd92773].",
+      "current_answer": "When the LANGUAGE is omitted in a DO block in PostgreSQL, the default procedural language used is `plpgsql` [d72084a91602da5aecd92773].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-drop-user-mapping-if-exists",
+      "previous_answer": "When the command `DROP USER MAPPING IF EXISTS` names a mapping that is absent, it does not throw an error. Instead, a notice is issued indicating that the mapping does not exist. This behavior allows for a smoother execution of the command without interruption due to the absence of the specified mapping [741a7fa20667d42e551ab9b3].",
+      "current_answer": "When `DROP USER MAPPING IF EXISTS` names a mapping that is absent, it does not throw an error. Instead, a notice is issued indicating that the user mapping does not exist [d48a29980dd3a5f5f66459ac].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pgh-enable-gathermerge-default",
+      "previous_answer": "The default value of PostgreSQL's `enable_gathermerge` setting is on [545d24b8116c2f7a4ecedde9].",
+      "current_answer": "The default value of PostgreSQL's `enable_gathermerge` setting is on [545d24b8116c2f7a4ecedde9].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-errhint",
+      "previous_answer": "The purpose of the PostgreSQL server function `errhint()` is to supply an optional \"hint\" message that offers suggestions about how to fix a problem, as opposed to providing factual details about what went wrong. The message string for `errhint()` is processed in the same way as for `errmsg()` [00d2692a4920a17cb05c23dc].",
+      "current_answer": "The purpose of the PostgreSQL server function `errhint()` is to supply an optional \"hint\" message that offers suggestions about how to fix a problem, as opposed to providing factual details about what went wrong. The message string is processed in the same way as for `errmsg()` [00d2692a4920a17cb05c23dc].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-event-trigger-events",
+      "previous_answer": "The event-trigger events listed for login, DDL commands, dropped objects, and table rewrites are as follows:\n\n1. **Login**: The event trigger for login is simply referred to as `login` [0d496e61885059fd4c4ab511].\n2. **DDL Commands**: The event triggers for DDL commands include:\n   - `ddl_command_start`: This event occurs just before the execution of a DDL command [f454e5c711cce183c84de84a].\n   - `ddl_command_end`: This event occurs at the end of a DDL command [0d496e61885059fd4c4ab511].\n3. **Dropped Objects**: The event trigger for dropped objects is referred to as `sql_drop`, which occurs just before the `ddl_command_end` event trigger for any operation that drops database objects [7c558369cf2983f9bce6ceda].\n4. **Table Rewrites**: The event trigger for table rewrites is referred to as `table_rewrite` [0d496e61885059fd4c4ab511]. \n\nThese events are part of the supported event triggers in PostgreSQL [0d496e61885059fd4c4ab511].",
+      "current_answer": "The event-trigger events listed for login, DDL commands, dropped objects, and table rewrites are as follows:\n\n- **Login**: login\n- **DDL Commands**: ddl_command_start, ddl_command_end\n- **Dropped Objects**: sql_drop\n- **Table Rewrites**: table_rewrite\n\nThese events are supported in PostgreSQL for event triggers [f0ee8790441d49a537f00b0d].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-information-schema-views",
+      "previous_answer": "The `information_schema.views` view in PostgreSQL contains all views defined in the current database that the current user has access to. The columns in this view include:\n\n- `table_catalog`: Name of the database that contains the view (always the current database).\n- `table_schema`: Name of the schema that contains the view.\n- `table_name`: Name of the view.\n- `view_definition`: Query expression defining the view (null if the view is not owned by a currently enabled role).\n- `check_option`: Indicates if the view has a CHECK OPTION defined on it (CASCADED or LOCAL), or NONE if not.\n- `is_updatable`: Indicates if the view is updatable (allows UPDATE and DELETE).\n- `is_insertable_into`: Indicates if the view is insertable into (allows INSERT).\n- `is_trigger_updatable`: Indicates if the view has an INSTEAD OF UPDATE trigger defined on it.\n- `is_trigger_deletable`: Indicates if the view has an INSTEAD OF DELETE trigger defined on it.\n- `is_trigger_insertable_into`: Indicates if the view has an INSTEAD OF INSERT trigger defined on it [4390d61b18cbe8f53644a074].",
+      "current_answer": "The `information_schema.views` view in PostgreSQL contains all views defined in the current database that the current user has access to. The columns in this view include:\n\n- `table_catalog`: Name of the database that contains the view (always the current database).\n- `table_schema`: Name of the schema that contains the view.\n- `table_name`: Name of the view.\n- `view_definition`: Query expression defining the view (null if the view is not owned by a currently enabled role).\n- `check_option`: Indicates if the view has a CHECK OPTION defined on it (CASCADED or LOCAL), or NONE if not.\n- `is_updatable`: Indicates if the view is updatable (allows UPDATE and DELETE).\n- `is_insertable_into`: Indicates if the view is insertable into (allows INSERT).\n- `is_trigger_updatable`: Indicates if the view has an INSTEAD OF UPDATE trigger defined on it.\n- `is_trigger_deletable`: Indicates if the view has an INSTEAD OF DELETE trigger defined on it.\n- `is_trigger_insertable_into`: Indicates if the view has an INSTEAD OF INSERT trigger defined on it [4390d61b18cbe8f53644a074].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-large-object-operations",
+      "previous_answer": "Besides creating a large object, the PostgreSQL large-object chapter covers the following operations:\n\n1. Importing a Large Object\n2. Exporting a Large Object\n3. Opening an Existing Large Object\n4. Writing Data to a Large Object\n5. Reading Data from a Large Object\n6. Seeking in a Large Object\n7. Obtaining the Seek Position of a Large Object\n8. Truncating a Large Object\n9. Closing a Large Object Descriptor\n10. Removing a Large Object [26021bd5436d724ce3a25e57].",
+      "current_answer": "Besides creating a large object, the PostgreSQL large-object chapter covers the following operations:\n\n1. Importing a Large Object\n2. Exporting a Large Object\n3. Opening an Existing Large Object\n4. Writing Data to a Large Object\n5. Reading Data from a Large Object\n6. Seeking in a Large Object\n7. Obtaining the Seek Position of a Large Object\n8. Truncating a Large Object\n9. Closing a Large Object Descriptor\n10. Removing a Large Object [26021bd5436d724ce3a25e57].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-logical-replication-column-list",
+      "previous_answer": "Defining a column list for a table in a PostgreSQL publication allows you to specify which columns of that table are replicated to subscribers. This can be beneficial for behavioral or performance reasons, as it reduces the number of columns that will be replicated. If no column list is specified, all columns on the publisher are replicated by default, including any columns added later. Additionally, specifying a column list can help manage the data that is shared with subscribers, although it should not be relied upon for security, as a malicious subscriber could still access data from columns not explicitly published [b1df23f5f06298c0da0ca545].",
+      "current_answer": "A column list for a table in a PostgreSQL publication is defined to reduce the number of columns that will be replicated to subscribers. By specifying a column list, only the named columns are replicated, which can be beneficial for behavioral or performance reasons. If no column list is specified, all non-generated columns are replicated by default, including any columns added in the future. However, it is important to note that specifying a column list does not enhance security, as a malicious subscriber could still access data from columns not included in the publication [9e0c85b83d53aa3ad6471f02][b1df23f5f06298c0da0ca545].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-mvcc-snapshot",
+      "previous_answer": "PostgreSQL's MVCC model allows each SQL statement to see a snapshot of data as it was at some point in the past, regardless of the current state of the underlying data. This mechanism ensures that statements do not view inconsistent data produced by concurrent transactions that are updating the same data rows, thereby providing transaction isolation for each database session [fe01266caf8bb1265e37ec78].",
+      "current_answer": "PostgreSQL's MVCC model allows each SQL statement to see a snapshot of the data as it was at some point in the past, regardless of the current state of the underlying data. This mechanism ensures that statements do not view inconsistent data produced by concurrent transactions that are performing updates on the same data rows, thereby providing transaction isolation for each database session [fe01266caf8bb1265e37ec78].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-planner-cheapest-plan",
+      "previous_answer": "The PostgreSQL planner chooses among the plans it considers by examining various possible execution plans for a given SQL query. It aims to create an optimal execution plan by evaluating the different ways the query can be executed, each of which can produce the same results. If it is computationally feasible, the planner will analyze each possible plan and select the one expected to run the fastest. However, in cases where the number of joins exceeds a certain threshold, the planner may use a Genetic Query Optimizer to determine a reasonable plan in a more efficient manner, rather than exhaustively examining all possibilities [beede4c505b68c427620fc60][a99658e9f831aea60d7211ef]. \n\nThe planner also considers the estimated execution costs associated with each plan, which includes both the start-up cost and the total cost to return all rows. Depending on the context of the query, such as the presence of a LIMIT clause, the planner may prioritize different cost metrics when making its decision [eba85a55da20049001d2dccb].",
+      "current_answer": "The PostgreSQL planner chooses among the plans it considers by generating possible plans for scanning each individual relation (table) used in the query, based on the available indexes and the query's restrictions. It creates plans for sequential scans and index scans, depending on whether the query matches the keys of the indexes. For queries involving multiple relations, the planner examines different possible join sequences to find the cheapest one. If the number of relations exceeds a certain threshold (geqo_threshold), it uses heuristics to determine the join sequences instead of an exhaustive search. Ultimately, the planner selects the plan that is estimated to be the cheapest based on these considerations, and constructs a plan tree that includes the necessary operations for executing the query, such as scans, joins, and any required auxiliary steps like sorting or aggregation [7dcf9ed6a01b2b6a09330bea][b602ae32eb31835d6a79d295][ad8d5e059b983d610dc80335].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pgh-plpython-spi-processed",
+      "previous_answer": "PL/Python's SPI_processed value might differ from the number of rows returned due to the nature of certain commands that do not return a row set. For example, utility commands like COPY or CREATE TABLE AS do not return any rows, resulting in SPI_tuptable being NULL, but they still update the SPI_processed value to reflect the number of rows processed. Therefore, even if no rows are returned in the result set, SPI_processed can still indicate a count of rows affected by the command executed [6e6c781b6779e65da8491a47][e66bbd55bf7207c0048bb300].",
+      "current_answer": "PL/Python's `SPI_processed` value might differ from the number of rows returned for several reasons. One key reason is that certain commands, such as `UPDATE`, do not return any rows unless the `RETURNING` clause is used. In such cases, `SPI_processed` will still reflect the number of rows that were affected by the command, but there will be no rows available in the result set. Additionally, utility commands like `COPY` or `CREATE TABLE AS` also do not return a row set, yet they still update `SPI_processed` with the number of rows processed [6e6c781b6779e65da8491a47][eddc90a8707d53aa8835b00f][e66bbd55bf7207c0048bb300].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pgh-rule-multiple-actions",
+      "previous_answer": "Yes, PostgreSQL rules on INSERT, UPDATE, or DELETE can have multiple actions. The CREATE RULE command allows for zero, one, or multiple actions, and these actions can be specified as INSTEAD or ALSO (the default) [c03ff4b74126128627037515].",
+      "current_answer": "Yes, PostgreSQL rules on INSERT, UPDATE, or DELETE can have multiple actions. The CREATE RULE command allows for zero, one, or multiple actions, and these actions can be specified as INSTEAD or ALSO (the default) [c03ff4b74126128627037515].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-sasl-message-flow",
+      "previous_answer": "The PostgreSQL protocol message that carries a client's response to a SASL challenge is the **SASLResponse** message. This message is sent by the client following a server challenge, which is communicated through an **AuthenticationSASLContinue** message from the server [4ac5799ace968eda4bf722d1][615c33d169f474939b0b9d94].",
+      "current_answer": "The PostgreSQL protocol message that carries a client's response to a SASL challenge is the **SASLResponse** message. This message is sent by the client following a server challenge, which is sent in an AuthenticationSASLContinue message [4ac5799ace968eda4bf722d1].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-schema-search-path",
+      "previous_answer": "PostgreSQL resolves a table name that is not schema-qualified by following a search path, which is a list of schemas to look in. When a query is executed, PostgreSQL traverses this search path until it finds the first matching table name. If a match is found, that table is used; if no match is found in the search path, an error is reported, even if tables with the same name exist in other schemas in the database [44329b47175ce0c39447bf25].",
+      "current_answer": "PostgreSQL resolves a table name that is not schema-qualified by following a search path, which is a list of schemas to look in. When an unqualified table name is used, PostgreSQL searches through the schemas in the search path in order, and the first matching table it finds is considered the intended table. If no match is found in the search path, an error is reported, even if tables with the same name exist in other schemas in the database [44329b47175ce0c39447bf25].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-separate-unrelated-databases",
+      "previous_answer": "To separate unrelated projects or users within one PostgreSQL cluster, it is recommended to place them into separate databases and adjust authorizations and access controls accordingly. This approach ensures that the projects or users remain mostly unaware of each other. If the projects or users are interrelated and need to access each other's resources, they should be placed in the same database but organized into separate schemas, which allows for modular structure with namespace isolation and authorization control [12162cc263c3bf69960be3aa].",
+      "current_answer": "To separate unrelated projects or users within one PostgreSQL cluster, it is recommended to place them into separate databases and adjust authorizations and access controls accordingly. This approach ensures that the projects or users remain mostly unaware of each other. If the projects or users are interrelated and need to access each other's resources, they should be placed in the same database but in separate schemas, which allows for modular structure with namespace isolation and authorization control [12162cc263c3bf69960be3aa].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-set-session-authorization",
+      "previous_answer": "The `SET SESSION AUTHORIZATION` command changes both the session user identifier and the current user identifier for the current SQL session to the specified user name. The session user identifier is initially set to the authenticated user name provided by the client, while the current user identifier is normally equal to the session user identifier but can change in certain contexts, such as when using `SET ROLE` or within `SECURITY DEFINER` functions. The command can only change the session user identifier if the initial session user has superuser privileges, otherwise, it can only specify the authenticated user name [08475505fb967f453c66810d][76024e21e0c354506ab6c52d].",
+      "current_answer": "The command `SET SESSION AUTHORIZATION` changes both the session user identifier and the current user identifier for the current SQL session. The session user identifier is initially set to the authenticated user name provided by the client, while the current user identifier is normally equal to the session user identifier but can change in certain contexts, such as during the execution of SECURITY DEFINER functions or through the use of `SET ROLE` [08475505fb967f453c66810d][76024e21e0c354506ab6c52d].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-tcn-notifications",
+      "previous_answer": "PostgreSQL's tcn trigger function sends notifications to listeners that include the following information: the table name, a letter indicating the type of operation performed (such as insert, update, or delete), and column name/value pairs for the primary key columns. Each part of the notification payload is separated by a comma, with table and column names wrapped in double quotes and data values wrapped in single quotes. Embedded quotes are doubled for proper formatting [42bed3c5757e0b889da9bf2e].",
+      "current_answer": "PostgreSQL's tcn trigger function sends notifications to listeners that include the following information: the table name, a letter indicating the type of operation performed (such as INSERT, UPDATE, or DELETE), and column name/value pairs for the primary key columns. Each part of the notification is separated by a comma, with table and column names wrapped in double quotes and data values wrapped in single quotes. Embedded quotes are doubled for proper formatting [42bed3c5757e0b889da9bf2e].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-timezone-abbreviations",
+      "previous_answer": "PostgreSQL allows administrators to customize accepted time-zone abbreviations because these abbreviations are not well standardized. This customization is facilitated through the `timezone_abbreviations` run-time parameter, which enables the server to recognize additional abbreviations for datetime input beyond those defined by the current TimeZone setting. This feature is particularly useful for accommodating time zones that may not be included in the IANA time zone database or for recognizing abbreviations that are specific to certain regions or contexts [d90a8e93f510c5f17d2aa03b].",
+      "current_answer": "PostgreSQL allows administrators to customize accepted time-zone abbreviations because these abbreviations are not well standardized. This customization is facilitated through the `timezone_abbreviations` run-time parameter, which enables the recognition of abbreviations for time zones other than the current zone. The administrator can control the possible values for this parameter by managing configuration files stored in the installation directory, allowing for local policy adjustments regarding time-zone abbreviations [d90a8e93f510c5f17d2aa03b][bcfd19791763b5508b8d83cc].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-transaction-visibility",
+      "previous_answer": "In PostgreSQL, the updates inside a transaction become visible together when the transaction is completed with a COMMIT command. Until the transaction is committed, the updates made by that transaction are invisible to other transactions. Once the transaction is committed, all the updates become visible simultaneously to other transactions [7c782114e4b9c4e2da3b3dd8].",
+      "current_answer": "The updates inside a PostgreSQL transaction become visible together when the transaction is committed. Until the transaction is completed with a COMMIT command, the updates made by that transaction are invisible to other transactions. Once the transaction is committed, all the updates become visible simultaneously to other sessions [7c782114e4b9c4e2da3b3dd8][88744f02ea09184ceb9ec52a][e9755a3aeb86dec84a844949].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-unique-check-recheck",
+      "previous_answer": "A PostgreSQL index uniqueness check can defer treating a possible conflict as an error because it allows for the insertion of an index entry for a new row while postponing the actual uniqueness violation check until later. This is particularly useful in scenarios where the unique constraint is deferrable. During the initial insertion, a preliminary uniqueness check is performed. If this check indicates a potential conflict (i.e., a duplicate key might exist), the system does not immediately treat this as an error. Instead, it schedules a recheck to occur later, allowing the transaction to proceed without waiting for other transactions to finish. This approach helps avoid unnecessary delays and allows for the possibility that the conflicting entry may no longer exist by the time the recheck occurs [ba2ab5c23ddb8fc2a6a6ffe6][58a4b9adeb988fc235692abe][4125c769fe15fddf04662304].",
+      "current_answer": "A PostgreSQL index uniqueness check can defer treating a possible conflict as an error because it allows for the insertion of index entries while scheduling a deferred recheck for potential duplicates. This is particularly applicable when the unique constraint is deferrable. During the initial insertion, the access method performs a preliminary uniqueness check. If it detects a potential conflict, it does not immediately report an error; instead, it schedules a recheck to occur later when the constraint is enforced. This approach enables the system to avoid waiting for other transactions to finish, as conflicts reported at this stage are not treated as errors but rather as potential issues to be verified later. By doing so, it allows for the possibility that the conflicting entries may no longer exist by the time the recheck occurs, thus avoiding unnecessary interruptions in transaction processing [58a4b9adeb988fc235692abe][4125c769fe15fddf04662304].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pgh-user-name-map",
+      "previous_answer": "A PostgreSQL user name map connects the operating system user name that initiated the connection to a database user (role) that is to be used in PostgreSQL. This mapping allows for the flexibility of using different database user names than the operating system user names when authenticating connections [13865bc30aae37b4c8aa19ed].",
+      "current_answer": "A PostgreSQL user name maps connect a system user name to a PostgreSQL user name. This mapping allows for specific operating system users to connect to the PostgreSQL database as designated database users, which can differ from their system user names [f8b75fb262a8c61f6b9a1d71].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-asyncio-gather",
+      "previous_answer": "The `asyncio.gather` function runs the awaitable objects passed to it concurrently. If any of the awaitables is a coroutine, it is automatically scheduled as a Task. When all awaitables complete successfully, `gather` returns an aggregate list of their results, maintaining the order corresponding to the input awaitables. If `return_exceptions` is set to False (the default), the first exception raised is propagated immediately, while other awaitables continue to run. If `return_exceptions` is True, exceptions are treated like successful results and included in the result list. If `gather` is cancelled, all submitted awaitables that have not completed yet are also cancelled, but cancellation of one Task or Future does not affect others that are still running [ee0c65955f1ef3cb20ba2eb9].",
+      "current_answer": "The `asyncio.gather` function runs the awaitable objects passed to it concurrently. If any of the awaitables is a coroutine, it is automatically scheduled as a Task. When all awaitables are completed successfully, `gather` returns an aggregate list of their results, maintaining the order corresponding to the input awaitables. If `return_exceptions` is set to False (the default), the first raised exception is propagated immediately, while other awaitables continue to run. If `return_exceptions` is True, exceptions are treated like successful results and included in the result list. If `gather` is cancelled, all submitted awaitables that have not completed yet are also cancelled, but cancellation of one Task or Future does not affect others that are still running [ee0c65955f1ef3cb20ba2eb9].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-asyncio-semaphore",
+      "previous_answer": "An `asyncio.Semaphore` helps limit access to a shared resource by managing an internal counter that tracks how many tasks can access the resource concurrently. When a task calls `acquire()`, the semaphore decrements the counter. If the counter is greater than zero, the task can proceed immediately. If the counter is zero, the task will block and wait until another task calls `release()`, which increments the counter. This mechanism ensures that only a specified number of tasks can access the shared resource at the same time, thus preventing overuse or contention for the resource [b0fd574bfecabe7f09577877].",
+      "current_answer": "An `asyncio.Semaphore` helps limit access to a shared resource by managing an internal counter that tracks how many tasks can concurrently access that resource. When a task calls `acquire()`, the semaphore decrements its counter. If the counter is greater than zero, the task can proceed immediately. If the counter is zero, the task blocks and waits until another task calls `release()`, which increments the counter. This mechanism ensures that only a specified number of tasks can access the shared resource at the same time, effectively controlling concurrency and preventing resource overuse [b0fd574bfecabe7f09577877].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-asyncio-sleep",
+      "previous_answer": "No, `asyncio.sleep` does not block the entire event loop while waiting. Instead, it allows other tasks to run concurrently during the sleep period. The event loop continues to cycle through its tasks, giving control back to the loop when a task pauses or finishes, which means that other tasks can execute while one task is waiting for the sleep duration to complete [78e8a20b2cbc080e185110fe].",
+      "current_answer": "No, `asyncio.sleep` does not block the entire event loop while waiting. Instead, it suspends the current task, allowing other tasks to run during the sleep period. This means that while one task is sleeping, other tasks can continue to execute, preventing the event loop from being blocked [48992378fcfc3d5403981baa].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "py-asyncio-timeout",
+      "previous_answer": "To use `asyncio.timeout` to limit how long an async operation may wait, you can create an asynchronous context manager with a specified delay. Here’s how you can do it:\n\n1. Use `asyncio.timeout(delay)` where `delay` is the maximum number of seconds you want to allow for the operation. If the operation exceeds this time, it will be canceled.\n2. Inside the context manager, you can await your long-running task.\n3. If the task takes longer than the specified delay, a `TimeoutError` will be raised, which you can catch and handle outside the context manager.\n\nHere’s an example:\n\n```python\nasync def main():\n    try:\n        async with asyncio.timeout(10):  # Set a timeout of 10 seconds\n            await long_running_task()    # Replace with your async operation\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n```\n\nIn this example, if `long_running_task()` takes more than 10 seconds to complete, the context manager will cancel the task and raise a `TimeoutError` that you can catch and handle appropriately [5cd0afd38103af5c3595693b].",
+      "current_answer": "To use `asyncio.timeout` to limit how long an async operation may wait, you can create an asynchronous context manager with a specified delay. Here's how you can do it:\n\n1. Use `asyncio.timeout(delay)` where `delay` is the maximum number of seconds you want to allow for the operation. If the operation exceeds this time, it will be canceled.\n2. Inside the context manager, await the long-running task.\n3. If the task takes longer than the specified delay, a `TimeoutError` will be raised, which you can catch and handle.\n\nHere is an example:\n\n```python\nasync def main():\n    try:\n        async with asyncio.timeout(10):  # Set a timeout of 10 seconds\n            await long_running_task()    # Replace with your async operation\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n```\n\nIn this example, if `long_running_task()` takes more than 10 seconds to complete, the context manager will cancel the task and raise a `TimeoutError`, which can be caught in the `except` block [5cd0afd38103af5c3595693b].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-chainmap",
+      "previous_answer": "When a `collections.ChainMap` searches for a key, it searches its mappings in the order they are stored in a list, starting from the first mapping and proceeding successively to the last mapping until the key is found. This means that the search is conducted from the first mapping to the last mapping in the list of mappings [0cfdb88c16995d9cc6609136].",
+      "current_answer": "When a `collections.ChainMap` searches for a key, it searches its mappings in the order they are stored in the list, starting from the first mapping and proceeding to the last. This means that lookups search the underlying mappings successively until the key is found, while updates and deletions only operate on the first mapping in the chain [0cfdb88c16995d9cc6609136][cc198007c5b82db70214341f].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-contextmanager",
+      "previous_answer": "The `contextlib.contextmanager` decorator allows a generator function to be used as a context manager by automatically implementing the necessary `__enter__()` and `__exit__()` methods. This means that when the generator is called within a `with` statement, it can manage resources effectively without needing to create a separate class or define these methods manually. The generator can yield control back to the block of code within the `with` statement and then resume execution after the block is exited, handling any exceptions that may occur during that block [80e87472f3a82b21b997902d].",
+      "current_answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator can manage resources and handle setup and teardown code in a way that is compatible with the `with` statement. Specifically, the code before the `yield` statement acts as the `__enter__()` method, and the code after the `yield` acts as the `__exit__()` method. This allows for cleaner and more concise context management without the need to define a separate class for the context manager [57079fd6f8b0e154f80dee25].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-counter",
+      "previous_answer": "The `collections.Counter` class solves the problem of counting hashable objects efficiently. It provides a convenient way to tally occurrences of elements in an iterable, allowing users to easily count and retrieve the frequency of items. For example, it can be used to count the occurrences of words in a list or to find the most common elements in a dataset. The Counter class behaves like a dictionary where elements are stored as keys and their counts as values, and it allows for operations such as addition, subtraction, and intersection of counts [debf650ca9eed462708f5bd0].",
+      "current_answer": "The `collections.Counter` class solves the problem of counting hashable objects efficiently. It provides a convenient way to tally occurrences of elements in an iterable, storing elements as dictionary keys and their counts as dictionary values. This allows for rapid counting and retrieval of counts, including handling missing keys by returning zero instead of raising an error. Additionally, it supports methods for finding the most common elements and performing mathematical operations on counts, making it useful for various data analysis tasks [debf650ca9eed462708f5bd0][439dcfdaac49b35f9bdf0ad2].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-create-task",
+      "previous_answer": "The function `asyncio.create_task()` wraps a coroutine into a Task and schedules its execution within the event loop. This means that when you create a task using `asyncio.create_task(coro)`, it automatically adds the task to the event loop's to-do list, allowing it to run concurrently with other tasks. The task can then be awaited or canceled as needed [d35c30180c81c07693c7ad27][23003df895d95aff6e564699].",
+      "current_answer": "The function `asyncio.create_task` wraps a coroutine into a Task and schedules its execution. It returns the Task object, which allows the coroutine to run concurrently with other tasks. When you call `asyncio.create_task(coro)`, the coroutine `coro` is automatically scheduled to run soon, and you can use the returned Task object to cancel the coroutine or await its completion later [23003df895d95aff6e564699][b7e5f292d3d826c855aefb7d].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-defaultdict",
+      "previous_answer": "When you access a missing key in a `collections.defaultdict`, the behavior depends on whether the `default_factory` attribute is set. If `default_factory` is `None`, accessing a missing key raises a `KeyError` exception with the key as the argument. However, if `default_factory` is not `None`, it is called without arguments to provide a default value for the missing key, which is then inserted into the dictionary and returned. If calling `default_factory` raises an exception, that exception is propagated unchanged [616b6fb5fc7d3ad870696794][6cf73b5148cfddd0cad35a68].",
+      "current_answer": "When you access a missing key in a `collections.defaultdict`, the `default_factory` function is called to provide a default value for that key. This default value is then inserted into the dictionary for the requested key and returned. If the `default_factory` is `None`, a `KeyError` is raised instead. This behavior is implemented through the `__missing__()` method, which is invoked when a key is not found during a `__getitem__()` operation [9fe1265177dd01a921bfaefe][616b6fb5fc7d3ad870696794][6cf73b5148cfddd0cad35a68].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-deque",
+      "previous_answer": "The Python container that supports efficient appends and pops at both ends is the `deque` (double-ended queue) from the `collections` module. Deques allow for thread-safe, memory-efficient operations with approximately O(1) performance for appends and pops from either side [87ed40b689b7e28b6cd47239].",
+      "current_answer": "The Python container that supports efficient appends and pops at both ends is `collections.deque`. This data structure is designed for fast appends and pops from either side, providing approximately O(1) performance in either direction [d4a928d58363ba209a401efe][87ed40b689b7e28b6cd47239].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-except",
+      "previous_answer": "An except clause handles an exception in a try statement when an exception occurs in the try suite that matches the exception specified in the except clause. The search for a matching handler begins when an exception is raised, and it inspects the except clauses in order until it finds one that matches the exception. If a matching except clause is found, its associated block of code is executed. If no matching except clause is found, the exception is passed on to outer try statements, and if no handler is found at any level, it becomes an unhandled exception, stopping execution with an error message [aab0695803932bf33ddbb5be][f78a1cee31c1473b87d5af7a].",
+      "current_answer": "An except clause handles an exception in a try statement when an exception occurs during the execution of the try clause. The search for an exception handler begins, inspecting the except clauses in turn until one is found that matches the exception. If no except clause matches the exception, the exception is re-raised after any finally clause has been executed [f78a1cee31c1473b87d5af7a].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-exception-chain",
+      "previous_answer": "To preserve the original exception as the cause when raising a different exception in Python, you can use the `from` clause with the `raise` statement. Specifically, you would write:\n\n```python\nraise new_exc from original_exc\n```\n\nIn this syntax, `new_exc` is the new exception you want to raise, and `original_exc` is the exception you want to preserve as the cause. This will set the `__cause__` attribute of the new exception to the original exception, allowing you to maintain the context of the original error while raising a new one. The `__suppress_context__` attribute is also implicitly set to `True`, which means that if you raise a new exception with `from None`, it will replace the old exception for display purposes but still keep it available for debugging in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "current_answer": "To preserve the original exception as the cause when raising a different exception, you can use the `from` clause in the `raise` statement. The syntax is as follows:\n\n```python\nraise NewException(\"Error message\") from OriginalException\n```\n\nIn this case, `OriginalException` is the exception you want to preserve as the cause. This will set the `__cause__` attribute of the new exception to the original exception, allowing you to maintain the context of the original error while raising a new one. The `__suppress_context__` attribute is also implicitly set to `True`, which means that if you raise the new exception with `from None`, it will replace the old exception for display purposes, while still keeping the original exception available for debugging in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-exitstack",
+      "previous_answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It allows you to dynamically manage a variable number of context managers by registering them at runtime and ensuring they are properly cleaned up when exiting the context. This is highlighted in the context provided: \"Another example of a reusable, but not reentrant, context manager is ExitStack\" [06b1d5348805a38f79cf558e].",
+      "current_answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It supports a variable number of context managers and other cleanup operations in a single with statement, accommodating scenarios where the number of context managers may be driven by user input or where some context managers are optional [fa603585187c4b734835f531].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "py-finally-cleanup",
+      "previous_answer": "The try-statement clause intended for cleanup actions that must happen whether or not an exception occurred is the **finally clause**. This clause is executed as the last task before the try statement completes, regardless of whether an exception was raised or not [5fe9b6045f93b02e1fe8dce3].",
+      "current_answer": "The try-statement clause intended for cleanup actions that must happen whether or not an exception occurred is the **finally** clause. This clause is executed as the last task before the try statement completes, regardless of whether an exception was raised or not [5fe9b6045f93b02e1fe8dce3].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-gather-taskgroup-compare",
+      "previous_answer": "Both `asyncio.gather` and `TaskGroup` help run related work concurrently by allowing multiple asynchronous tasks to be scheduled and awaited together.\n\n1. **asyncio.gather**: This function takes a sequence of awaitable objects (like coroutines) and runs them concurrently. It returns an aggregate list of results once all tasks are completed. If any task raises an exception, it propagates that exception immediately, but does not cancel the other tasks that are still running. This means that if one task fails, the others continue executing [ee0c65955f1ef3cb20ba2eb9].\n\n2. **TaskGroup**: This is a newer alternative that provides stronger safety guarantees. When using `TaskGroup`, if any task (or subtask) raises an exception, it cancels all remaining scheduled tasks. This ensures that related tasks are managed more safely, as it prevents the situation where some tasks continue running even after a critical failure occurs in one of them [da9d430e51b26b92fd74aef8].\n\nIn summary, both `asyncio.gather` and `TaskGroup` facilitate concurrent execution of tasks, but `TaskGroup` offers enhanced safety by cancelling other tasks if one fails, while `gather` allows all tasks to continue running regardless of individual failures.",
+      "current_answer": "Both `asyncio.gather` and `TaskGroup` are used to run related work concurrently in Python's asyncio framework, but they have different characteristics and safety guarantees.\n\n1. **asyncio.gather**: This function allows you to run multiple awaitable objects concurrently. It schedules all the provided awaitables (which can be coroutines) as tasks and waits for their completion. If any of the awaitables raise an exception, `gather` will propagate the first raised exception to the caller, but it will not cancel the other tasks that are still running. This means that if one task fails, the others will continue executing, which can lead to unhandled exceptions if not managed properly [da9d430e51b26b92fd74aef8][ee0c65955f1ef3cb20ba2eb9].\n\n2. **TaskGroup**: This is a newer construct that provides stronger safety guarantees compared to `gather`. When using `TaskGroup`, if any task (or subtask) raises an exception, it will cancel all remaining scheduled tasks. This ensures that related tasks are managed together, and if one fails, the others are not left running, which helps in maintaining a clean state and avoiding resource leaks [da9d430e51b26b92fd74aef8][7bfd2dbec8fcfa94a7994767].\n\nIn summary, while both `asyncio.gather` and `TaskGroup` facilitate concurrent execution of tasks, `TaskGroup` offers better safety and management of task failures by cancelling related tasks when one fails, whereas `gather` allows other tasks to continue running even if one fails.",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-itertools-chain",
+      "previous_answer": "The `itertools.chain` function takes an arbitrary number of iterables as input and returns an iterator that produces elements from the first iterable until it is exhausted, then proceeds to the next iterable, and so on, until all of the iterables have been exhausted. This effectively combines multiple data sources into a single iterator. For example, `itertools.chain('ABC', 'DEF')` would yield the elements A, B, C, D, E, F in that order [bb4aba62600a5e6ca366bc00][72a5b94c482e2d899863bfc6].",
+      "current_answer": "The `itertools.chain` function takes an arbitrary number of iterables as input and returns an iterator that yields all the elements from the first iterable, then all the elements from the second iterable, and so on, until all of the iterables have been exhausted. It effectively combines multiple data sources into a single iterator. Additionally, there is an alternate constructor `itertools.chain.from_iterable(iterable)` that takes a single iterable of iterables and yields elements from each of those iterables in sequence [72a5b94c482e2d899863bfc6][bb4aba62600a5e6ca366bc00].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-itertools-groupby",
+      "previous_answer": "The `itertools.groupby` function only collects adjacent runs of matching keys from the input iterable. It groups consecutive elements that have the same key value and does not collect all matching keys throughout the entire iterable if they are not adjacent. This behavior is why it is typically necessary to sort the data before using `groupby`, as it generates a new group every time the key value changes [ae533ede2ac20e457aae36d2][6f0cf9a7f0d91cbae2ab391e].",
+      "current_answer": "itertools.groupby only collects consecutive elements from the underlying iterable that have the same key value. It does not collect every matching key in an unsorted input; instead, it operates on adjacent runs of elements that share the same key. This behavior is similar to the Unix uniq filter and assumes that the input is sorted based on the key for optimal use [575463e50ae51614278e37bc][ae533ede2ac20e457aae36d2][27d62f79cbc5173c5ca40070].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-newtype",
+      "previous_answer": "`typing.NewType` is intended to create distinct types that are treated as subclasses of an original type by static type checkers. This helps in catching logical errors by preventing the use of a value of the original type in places where a value of the new type is expected. For example, you can create a new type `UserId` based on `int`, and the static type checker will enforce that only `UserId` values are passed to functions expecting a `UserId`, while still allowing all operations of the original type at runtime [c4e9a22ec115473b7cc9da38].",
+      "current_answer": "The `typing.NewType` is intended to create lightweight distinct types for annotations. It allows you to define a new type that is treated as a subclass of an existing type by static type checkers, while at runtime, it simply returns the original type unchanged. This helps in catching logical errors by ensuring that the new type cannot be mistakenly used where the original type is expected [6926ac9208ea7e35ec72a0e6][c4e9a22ec115473b7cc9da38].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-path-glob",
+      "previous_answer": "In pathlib glob patterns, the `**` matches any number of file or directory segments, including zero. This wildcard enables recursive globbing, meaning it can match paths at any depth within the directory structure [4736b23debd5169d85e12ebd].",
+      "current_answer": "In pathlib glob patterns, the `**` matches any number of file or directory segments, including zero. This wildcard enables recursive globbing, meaning it can match paths at any depth in the directory structure [4736b23debd5169d85e12ebd].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-path-iterdir",
+      "previous_answer": "To iterate over the immediate children of a directory using `pathlib`, you can use the `iterdir()` method of a `Path` object that points to the directory. Here’s an example:\n\n```python\nfrom pathlib import Path\n\np = Path('your_directory')  # Replace 'your_directory' with your actual directory path\nfor child in p.iterdir():\n    print(child)\n```\n\nThis will yield `Path` objects for each child in the directory, excluding the special entries `.` and `..`, and the order of the children is arbitrary [b0fb2102567a71d1fac8e754].",
+      "current_answer": "To iterate over the immediate children of a directory using `pathlib`, you can use the `iterdir()` method of a `Path` object that points to the directory. Here is an example:\n\n```python\nfrom pathlib import Path\n\np = Path('your_directory')  # Replace 'your_directory' with your directory path\nfor child in p.iterdir():\n    print(child)\n```\n\nThis will yield `Path` objects for each child in the directory, excluding the special entries `.` and `..` [b0fb2102567a71d1fac8e754].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-path-join",
+      "previous_answer": "The retrieved context does not provide specific information on how to combine a parent path with a child path using pathlib. Therefore, I cannot determine it from the available context.",
+      "current_answer": "Pathlib can combine a parent path with a child path using the slash operator (`/`). This operator helps create child paths similarly to how `os.path.join()` works. If the argument provided is an absolute path, the previous path is ignored. For example, you can create a child path by doing something like `p / 'child_directory'`, where `p` is the parent path [f9706095c4060135dec6774b].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "py-path-parts",
+      "previous_answer": "In the context of `pathlib.Path`, the properties `name`, `stem`, and `suffix` describe the following:\n\n- **name**: This property returns the final component of the path, which includes the file name and its extension if present. For example, for the path `/srv/holy/grail.tar.gz`, the name would be `grail.tar.gz` [ba7265ce68906e6c1e0d5f34].\n\n- **stem**: This property returns the final path component without its suffix. For the same example, the stem would be `grail.tar`, which excludes only the final suffix [e94877346d1dbaa1bb5545e9].\n\n- **suffix**: This property returns the last dot-separated portion of the final component, commonly referred to as the file extension. In the example of `/srv/holy/grail.tar.gz`, the suffix would be `.gz` [e94877346d1dbaa1bb5545e9].\n\nThese properties help in manipulating and understanding file paths in a structured manner.",
+      "current_answer": "The `name`, `stem`, and `suffix` properties of a `pathlib.Path` describe different components of a file path:\n\n- **name**: This property returns the final component of the path, which includes the file name and its extension.\n- **stem**: This property returns the final path component without its suffix (file extension). For example, if the path is `/srv/holy/grail.tar.gz`, the stem would be `grail.tar`.\n- **suffix**: This property returns the last dot-separated portion of the final component, commonly referred to as the file extension. In the example `/srv/holy/grail.tar.gz`, the suffix would be `.gz` [ba7265ce68906e6c1e0d5f34][9a8cca187f9f068f536425b5].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-raise",
+      "previous_answer": "The purpose of Python's `raise` statement is to allow the programmer to force a specified exception to occur. This can be done by raising either an exception instance or an exception class (which derives from `BaseException`). If an exception class is passed, it is instantiated automatically. Additionally, the `raise` statement can be used to re-raise the currently handled exception without specifying it again, which is useful in exception handling scenarios [75877d31d08d4f81e7dd6a6a].",
+      "current_answer": "The purpose of Python's raise statement is to force a specified exception to occur. It allows the programmer to explicitly raise an exception, which can be either an instance of an exception or an exception class that derives from BaseException. If an exception class is provided, it is instantiated automatically. Additionally, the raise statement can be used to re-raise the currently handled exception without specifying it again, which is useful for propagating exceptions up the call stack [75877d31d08d4f81e7dd6a6a][d52e3e851d675ecb20dd8162].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-taskgroup",
+      "previous_answer": "When the context of `asyncio.TaskGroup` exits, it guarantees that all tasks within the group are awaited. This means that the context manager will wait for all tasks to complete before exiting, and it will also propagate any exceptions raised by those tasks. This behavior ensures that you can handle task results and exceptions reliably when using `asyncio.TaskGroup` [9733d6ff935c066fc988e4a1][73cd639f20e4e6bc67b65ba9].",
+      "current_answer": "When the context of an `asyncio.TaskGroup` exits, it guarantees that all tasks in the group are awaited. This means that the context manager will ensure that all tasks have completed before it exits, providing a reliable way to manage the lifecycle of concurrent tasks. Additionally, if any task raises an exception, the `TaskGroup` will cancel the remaining scheduled tasks, which is a stronger safety guarantee compared to using `asyncio.gather` [73cd639f20e4e6bc67b65ba9][da9d430e51b26b92fd74aef8].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "py-typing-runtime",
+      "previous_answer": "Python does not enforce a function's type annotations when the function runs. Annotations are optional metadata about the types used by user-defined functions and have no effect on the function's execution or behavior. They are stored in the `__annotations__` attribute of the function as a dictionary and do not influence any other part of the function [1da737e4035898b399c0ebd6].",
+      "current_answer": "No, Python does not enforce a function's type annotations when the function runs. The Python runtime does not perform any automatic type checking based on these annotations; they are primarily intended for use by third-party tools such as type checkers and IDEs [63b91e24f3f694cf621aa7f6][d403110ad99635424d30f0ae].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "py-user-exceptions",
+      "previous_answer": "A custom application exception should inherit from the `BaseException` class or one of its subclasses, typically from the `Exception` class, which is the most commonly used base class for user-defined exceptions in Python. This is implied in the context that mentions creating custom exception objects by inheriting from `PyExc_BaseException` [3728d07d5fb32e4c65bd9e44].",
+      "current_answer": "A custom application exception should typically inherit from the `Exception` class, either directly or indirectly [ae5277506d559050a5133915].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "win"
+    },
+    {
+      "question_id": "pyh-array-purpose",
+      "previous_answer": "The array module is intended to store homogeneous data efficiently, specifically basic values such as characters, integers, floating-point numbers, and complex numbers. It allows for a more compact representation compared to standard lists in Python, which typically store objects of varying types and sizes [73639d877c3378bd20342609][e8e66503086cb1542e18d893].",
+      "current_answer": "The array module is intended to store efficiently arrays of basic values such as characters, integers, floating-point numbers, and complex numbers. It allows for the compact representation of these values, which can lead to more efficient memory usage compared to standard lists in Python, especially when storing homogeneous data types [e8e66503086cb1542e18d893][6e263c80c7660f5263ec8da1].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-calendar-locale",
+      "previous_answer": "The concurrency caveat that applies to calendar methods that accept a locale is that these methods temporarily change the LC_TIME locale to the specified locale. Since the current locale is a process-wide setting, this makes them not thread-safe [e02d2cc21dfcf61722abd13d].",
+      "current_answer": "The concurrency caveat that applies to calendar methods that accept a locale is that these methods temporarily change the LC_TIME locale to the given locale. Since the current locale is a process-wide setting, this makes them not thread-safe [e02d2cc21dfcf61722abd13d].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-context-run-restore",
+      "previous_answer": "After `Context.run()` finishes its callback, exiting from the current context restores the context to what it was before the context was entered. This is done by popping the context off the top of the context stack. Any changes made to `ContextVar` values during the execution of the callback are reverted, and the previous context state is restored. If needed, the context can be re-entered later to access the changes made during the previous execution [3844d7a9dce65e20ccc0e506].",
+      "current_answer": "After `Context.run()` finishes its callback, it exits the current context, which restores the context to what it was before the context was entered. This is done by popping the context off the top of the context stack. Any changes made to `ContextVar` values during the execution of the callback are reverted, and the previous context becomes the current context again. If needed, the context can be re-entered later to restore those values [3844d7a9dce65e20ccc0e506].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-dict-from-pairs",
+      "previous_answer": "The `dict()` constructor can accept an iterator that returns a finite stream of (key, value) tuples to construct a mapping. For example, you can pass a list of tuples like `[( 'Italy', 'Rome' ), ( 'France', 'Paris' ), ( 'US', 'Washington DC' )]` to create a dictionary from it [e625257a074a2e1545cc3ca6].",
+      "current_answer": "The `dict()` constructor can accept an iterator that returns a finite stream of (key, value) tuples. For example, you can pass an iterator created from a list of tuples, where each tuple contains a key and a corresponding value, to construct a mapping [e625257a074a2e1545cc3ca6].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-email-policy-headers",
+      "previous_answer": "An email policy parses a header value that spans multiple source lines by implementing the RFC folding algorithms. This includes recognizing where encoded words are required and allowed. When a header is obtained through the `EmailMessage`, it is represented as a header object with additional attributes, and its string value is the fully decoded version of the header. The policy takes care of converting any new header values or newly created headers into the correct RFC encoded form, ensuring that the header is properly parsed and represented, even if it spans multiple lines [dc4e7b79d8487ea1e4bc8d39].",
+      "current_answer": "An email policy parses a header value that spans multiple source lines by first stripping leading whitespace from the remainder of the first line and then joining all subsequent lines together. After this, it strips any trailing carriage return or linefeed characters from the combined value. This process ensures that the header value is unfolded correctly while preserving the necessary whitespace [ccbef3849cf3edf8bfe4c185].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-free-threaded-allocation-domain",
+      "previous_answer": "In a free-threaded Python build, a C extension should use the \"object\" allocation domain for allocating Python objects. This is a requirement for thread-safety, as all Python objects must be allocated using the object domain, which differs from prior versions where it was only a best practice [296715babe87d983ed3f1725][47417a545d7db8a8c4e71972].",
+      "current_answer": "In a free-threaded Python build, a C extension should use the \"object\" allocation domain for allocating Python objects. This is a requirement for thread-safety, as all Python objects must be allocated using the object domain, which differs from prior versions where it was only a best practice [296715babe87d983ed3f1725].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-howto-purpose",
+      "previous_answer": "Python HOWTO documents differ from the Library Reference in that HOWTOs cover specific topics in-depth and are designed to provide more detailed documentation than the Python Library Reference. The HOWTOs are modeled after the Linux Documentation Project’s HOWTO collection, aiming to foster a deeper understanding of particular subjects within Python, whereas the Library Reference offers a more general overview and terse reference material about types, functions, and modules in the standard library [0b8219019e1c16d23457e166].",
+      "current_answer": "Python HOWTO documents differ from the Library Reference in that they cover specific topics in-depth and are designed to provide more detailed explanations than the Library Reference. The HOWTOs are modeled after the Linux Documentation Project’s HOWTO collection and aim to foster documentation that is more accessible and practical for users. In contrast, the Library Reference serves as a more formal and precise manual that describes the standard library and the exact syntax and semantics of the Python language, but is not intended as a tutorial [0b8219019e1c16d23457e166][831a4c7a312c7e17a8c1ec69][5a32b14963016939683773dc].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-mimetypes-purpose",
+      "previous_answer": "Python's `mimetypes` module provides conversions between a filename or URL and the MIME type associated with the filename extension. Specifically, it allows for:\n\n1. **Conversion from filename to MIME type**: This is done using functions like `mimetypes.guess_type()`, which guesses the type of a file based on its filename, path, or URL, returning a tuple of (type, encoding) [c876cea3c5bd2bcf31246f36].\n\n2. **Conversion from MIME type to filename extension**: The module can also convert a MIME type back to a file extension, although it does not support encodings for this conversion [c876cea3c5bd2bcf31246f36].\n\nIn summary, the `mimetypes` module provides functionality for both directions of conversion: from filename to MIME type and from MIME type to filename extension.",
+      "current_answer": "Python's `mimetypes` module provides conversions between a filename or URL and the MIME type associated with the filename extension. Specifically, it allows for:\n\n1. **Conversion from filename to MIME type**: This is done using functions like `mimetypes.guess_type()`, which guesses the type of a file based on its filename, path, or URL.\n2. **Conversion from MIME type to filename extension**: The module can also convert MIME types back to file extensions, although it does not support encodings for this conversion [c876cea3c5bd2bcf31246f36].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-mock-assert-called",
+      "previous_answer": "Yes, `unittest.mock.Mock.assert_called()` requires that the mock's most recent call matches a particular call. Specifically, both `assert_called_with()` and `assert_called_once_with()` make assertions about the most recent call made to the mock object [00541d04c59d24b5372884ff].",
+      "current_answer": "The method `unittest.mock.Mock.assert_called()` does not require that the mock's most recent call match a particular call. Instead, it simply asserts that the mock has been called at least once, regardless of the arguments used in those calls. This is different from `assert_called_with()` and `assert_called_once_with()`, which do require that the most recent call matches specific arguments [c65a058f199d57766d983c6f].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-mock-custom-matcher",
+      "previous_answer": "To compare a mock argument using custom equality logic, you can create a matcher class that utilizes a comparison function. Here's how you can do it:\n\n1. Define a comparison function that specifies the equality logic for the objects you want to compare. For example, if you have a class `Foo`, your comparison function might check if the attributes of two `Foo` instances are equal.\n\n   ```python\n   def compare(self, other):\n       if not type(self) == type(other):\n           return False\n       if self.a != other.a:\n           return False\n       if self.b != other.b:\n           return False\n       return True\n   ```\n\n2. Create a matcher class that uses this comparison function. The matcher class should implement the `__eq__` method to use the comparison function when comparing itself to another object.\n\n   ```python\n   class Matcher:\n       def __init__(self, compare, some_obj):\n           self.compare = compare\n           self.some_obj = some_obj\n\n       def __eq__(self, other):\n           return self.compare(self.some_obj, other)\n   ```\n\n3. Instantiate the matcher with your comparison function and the object you want to compare against. Then, use this matcher in your mock's `assert_called_with` method.\n\n   ```python\n   match_foo = Matcher(compare, Foo(1, 2))\n   mock.assert_called_with(match_foo)\n   ```\n\nIf the objects match according to your custom equality logic, the assertion will pass; otherwise, it will raise an `AssertionError` [6c7c81ef4001af722bef5644].",
+      "current_answer": "To compare a mock argument using custom equality logic, you can create a matcher class that defines a custom comparison function. This matcher class should implement the `__eq__` method to use the comparison function for equality checks. Here's how you can do it:\n\n1. Define a comparison function that checks the attributes of the objects you want to compare. For example:\n\n   ```python\n   def compare(self, other):\n       if not type(self) == type(other):\n           return False\n       if self.a != other.a:\n           return False\n       if self.b != other.b:\n           return False\n       return True\n   ```\n\n2. Create a matcher class that uses this comparison function:\n\n   ```python\n   class Matcher:\n       def __init__(self, compare, some_obj):\n           self.compare = compare\n           self.some_obj = some_obj\n\n       def __eq__(self, other):\n           return self.compare(self.some_obj, other)\n   ```\n\n3. Instantiate the matcher with your comparison function and the object you want to compare against:\n\n   ```python\n   match_foo = Matcher(compare, Foo(1, 2))\n   ```\n\n4. Use this matcher in your assertions with the mock:\n\n   ```python\n   mock.assert_called_with(match_foo)\n   ```\n\nIf the objects match according to your custom logic, the assertion will pass; otherwise, it will raise an `AssertionError` [83d3fb5a6676afdb0496a831][6c7c81ef4001af722bef5644][195daed68badfa58df3f419f].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-monitoring-code-events",
+      "previous_answer": "Yes, sys.monitoring events can be controlled for an individual code object. The functions provided in the sys.monitoring module allow for the activation and management of events on a per code object basis. Specifically, you can use `sys.monitoring.get_local_events` to retrieve local events for a specific code object and `sys.monitoring.set_local_events` to activate events for that code object as specified in an event set [cc2b7d526ede90ab88e6441d]. Additionally, events can be disabled for an entire code object by returning `sys.monitoring.DISABLE` from a callback function [d5c8b6c5f0d2bf602b9188d8].",
+      "current_answer": "Yes, sys.monitoring events can be controlled for an individual code object. Events can be turned on and disabled on a per code object basis, allowing for specific control over monitoring for that code object [9d8f48d84c4fa0697fec3d9f].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-multiprocessing-start-method",
+      "previous_answer": "A script should call `multiprocessing.set_start_method()` within the `if __name__ == '__main__':` clause of the main module. This is important to ensure that the method is set before any child processes are started. For example:\n\n```python\nimport multiprocessing as mp\n\ndef foo(q):\n    q.put('hello')\n\nif __name__ == '__main__':\n    mp.set_start_method('spawn')\n    q = mp.Queue()\n    p = mp.Process(target=foo, args=(q,))\n    p.start()\n    print(q.get())\n    p.join()\n```\n\nAdditionally, `set_start_method()` should not be used more than once in the program [9d958466740ffda51daf7099][41145e071a9dc584f8d77b1c].",
+      "current_answer": "A script should call `multiprocessing.set_start_method()` within the `if __name__ == '__main__':` clause of the main module. This ensures that the method is set before any child processes are created. For example:\n\n```python\nimport multiprocessing as mp\n\ndef foo(q):\n    q.put('hello')\n\nif __name__ == '__main__':\n    mp.set_start_method('spawn')\n    q = mp.Queue()\n    p = mp.Process(target=foo, args=(q,))\n    p.start()\n    print(q.get())\n    p.join()\n```\n\nThis structure protects the entry point of the program and allows the newly spawned Python interpreter to safely import the module and execute the function [9d958466740ffda51daf7099].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-original-standard-streams",
+      "previous_answer": "The objects `sys.__stdin__`, `sys.__stdout__`, and `sys.__stderr__` contain the original values of `stdin`, `stdout`, and `stderr` at the start of the program. They are useful for printing to the actual standard stream regardless of whether the `sys.std*` objects have been redirected. Additionally, they can be used to restore the original file objects in case they have been overwritten with broken objects. However, it is generally preferred to explicitly save the previous stream before replacing it and then restore the saved object if needed [651f9a56567aa1cfc7da3da4][9bd142dd745a2840176b20b1].",
+      "current_answer": "The objects `sys.__stdin__`, `sys.__stdout__`, and `sys.__stderr__` contain the original values of standard input, output, and error streams at the start of the program. They are useful for ensuring that output can be printed to the actual standard streams even if the `sys.stdin`, `sys.stdout`, or `sys.stderr` objects have been redirected. Additionally, these objects can be used to restore the original streams to known working file objects in case they have been overwritten or replaced with broken objects [651f9a56567aa1cfc7da3da4][9bd142dd745a2840176b20b1].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-pickle-marshal",
+      "previous_answer": "The `pickle` and `marshal` modules in Python support data persistence by allowing the serialization and deserialization of Python objects into a stream of bytes, which can then be stored on disk and later reconstructed.\n\n1. **Pickle**: The `pickle` module is designed for general object serialization and can handle a wide range of Python data types, including user-defined classes and their instances. It supports the notion of persistent IDs for objects that exist outside the pickled data stream, allowing for more complex data persistence scenarios. The pickled data can be stored and later unpickled, maintaining compatibility across Python versions if the correct protocol is used [e0952a7fb768a3291bebf08d][4649cb8f8f7ed613f531188f].\n\n2. **Marshal**: The `marshal` module is more primitive and primarily used for internal purposes, such as supporting Python's `.pyc` files. It can read and write Python values in a binary format, but it is not intended for general data persistence. The format used by `marshal` is not guaranteed to be portable across Python versions, and it is limited to certain built-in types [a31eb5817a7463dc570e1691][6601fd25df97be56c3cfaa33][beb77105447fa1c5119d6872].\n\nIn summary, while both modules facilitate data persistence, `pickle` is the preferred choice for general-purpose serialization due to its flexibility and compatibility, whereas `marshal` is more limited and primarily serves specific internal functions.",
+      "current_answer": "The `pickle` and `marshal` modules in Python support data persistence by allowing the serialization of Python objects into a stream of bytes, which can then be stored on disk and later reconstructed back into the original objects.\n\n1. **Pickle**: This module is designed for general-purpose serialization of Python objects. It can serialize a wide range of Python data types, including user-defined classes and their instances, as long as the class definition is importable and resides in the same module during both pickling and unpickling. The `pickle` format is also guaranteed to be backwards compatible across Python releases, provided a compatible pickle protocol is used, making it suitable for long-term data persistence [e0952a7fb768a3291bebf08d][a31eb5817a7463dc570e1691].\n\n2. **Marshal**: This module is more primitive and primarily supports the serialization of Python values in a binary format. However, it is not intended for general data persistence and is mainly used to read and write the \"pseudo-compiled\" code for Python modules (.pyc files). The `marshal` format is not guaranteed to be portable across different Python versions and may change in non-backwards compatible ways. It supports a limited set of data types and is not suitable for user-defined classes [6601fd25df97be56c3cfaa33][beb77105447fa1c5119d6872].\n\nIn summary, while both modules facilitate data persistence, `pickle` is the preferred choice for serializing a broader range of Python objects, ensuring compatibility and ease of use across different Python versions.",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-pip-freeze",
+      "previous_answer": "The useful distinction between the output of `pip list` and `pip freeze` is that `pip list` displays all of the packages installed in the virtual environment in a simple list format, while `pip freeze` produces a list of installed packages in a format that is suitable for use with `pip install`, typically used for creating a `requirements.txt` file. The output of `pip freeze` includes the package names along with their specific versions, which allows for easy installation of those exact versions later on [bfe20e925db02d8fcfbba2d0].",
+      "current_answer": "The useful distinction between the output of `pip list` and `pip freeze` is that `pip list` displays all of the packages installed in the virtual environment in a human-readable format, while `pip freeze` produces a list of installed packages in a format that `pip install` expects. This format is commonly used to create a `requirements.txt` file, which can be used to replicate the environment by installing all necessary packages with `pip install -r requirements.txt` [bfe20e925db02d8fcfbba2d0].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-pipes-removed",
+      "previous_answer": "No, applications cannot import the pipes module in Python 3.13, as it was removed in that version after being deprecated in Python 3.11. The last version that included the pipes module was Python 3.12 [0342e50b24b0258f5fa9c153].",
+      "current_answer": "No, applications cannot import the pipes module in Python 3.13, as it was removed in that version after being deprecated in Python 3.11. The last version that included the pipes module was Python 3.12 [0342e50b24b0258f5fa9c153].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-property-access",
+      "previous_answer": "When an attribute is accessed using `property()`, it triggers the `__get__` method of the property descriptor. This method is called to retrieve the attribute value, and it can compute the value or return it directly. If the property is defined with a getter function, that function will be executed to obtain the value. If the getter function is not defined, an `AttributeError` will be raised. This behavior allows for controlled access to the attribute, enabling additional logic (like recalculating a value) to be executed when the attribute is accessed [a9b9e8d89e7e77d68be11d96].",
+      "current_answer": "When an attribute is accessed using `property()`, it triggers a function call defined by the getter method (`fget`). Specifically, the `__get__` method of the property descriptor is invoked, which checks if the object is `None` (indicating that the property is being accessed from the class rather than an instance) and then calls the getter function to retrieve the value. If the getter function is not defined, it raises an `AttributeError` [a9b9e8d89e7e77d68be11d96].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-socket-sendfile-requirement",
+      "previous_answer": "The `socket.sendfile()` method requires a regular file object that is opened in binary mode [bf6b88f74e93f7ebffbe1d3c].",
+      "current_answer": "The `socket.sendfile()` method requires a regular file object that is open in binary mode [c6dd99039d09520355e61b2c].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-stream-readexactly",
+      "previous_answer": "The `asyncio.StreamReader.readexactly(n)` method is designed to read exactly `n` bytes from the stream. If EOF (End of File) is reached before `n` bytes can be read, it raises an `IncompleteReadError`. This exception includes a `partial` attribute that contains any bytes that were read before EOF was encountered [f447e5f661908afca4137984].",
+      "current_answer": "The `asyncio.StreamReader.readexactly(n)` method reads exactly `n` bytes from the stream. If EOF (End of File) is reached before `n` bytes can be read, it raises an `IncompleteReadError`. This exception includes a `partial` attribute that contains any bytes that were read before EOF was encountered [f447e5f661908afca4137984].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-telnetlib-removed",
+      "previous_answer": "No, telnetlib is not part of the Python standard library starting with Python 3.13. It was deprecated in version 3.11 and removed in version 3.13 [97d8b35b2b783c5d06232335].",
+      "current_answer": "No, telnetlib is not part of the Python standard library starting with Python 3.13. It was deprecated in Python 3.11 and removed in Python 3.13, as stated in the context [97d8b35b2b783c5d06232335].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-url2pathname",
+      "previous_answer": "The function `urllib.request.url2pathname()` converts a given file URL to a local path. It uses the `unquote()` function to decode the URL and can handle various conditions regarding the URL scheme and authority [79a32834b10b01422c9c3921].",
+      "current_answer": "The function `urllib.request.url2pathname()` converts a given file URL to a local path. It uses the `unquote()` function to decode the URL and can handle various conditions regarding the URL scheme and authority [79a32834b10b01422c9c3921].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-winreg-existing-key",
+      "previous_answer": "When the requested key already exists, the winreg key-creation function opens the existing key instead of creating a new one. The return value is the handle of the opened key. If the function fails, it raises an OSError exception [8c9e048df311afa35ec30c59][25b200c6b45a5a5b2162e9a3].",
+      "current_answer": "When the requested key already exists, the winreg key-creation function opens the existing key instead of creating a new one. The return value is the handle of the opened key. If the function fails, an OSError exception is raised [25b200c6b45a5a5b2162e9a3].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-xmlrpc-transport",
+      "previous_answer": "Python's XML-RPC implementation uses XML passed via HTTP(S) as a transport method [874e25a96c024343a5a1c758].",
+      "current_answer": "Python's XML-RPC implementation uses XML passed via HTTP(S) as a transport method [874e25a96c024343a5a1c758].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-zipapp-purpose",
+      "previous_answer": "Python's zipapp module helps you create self-contained executable Python programs, which can be distributed to end users who only need to have a suitable version of Python installed on their system. It allows you to bundle all of the application’s dependencies into an archive along with the application code, resulting in a standalone executable that can be run on any machine with the appropriate interpreter available [32ee8e15b81040101e3537bc].",
+      "current_answer": "Python's zipapp module helps you create executable Python Zip Applications. It provides an API and command line tool for bundling your application, including all necessary files and dependencies, into a single archive that can be executed directly by the Python interpreter [1d1787cdc9ec6e29c1b12a7b][20e82363a1c0ecf92b45d8f6].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    },
+    {
+      "question_id": "pyh-zipimport",
+      "previous_answer": "The module that can import Python modules directly from ZIP archives is the `zipimport` module. It allows the importation of Python modules (*.py, *.pyc) and packages from ZIP-format archives and is automatically used by the built-in import mechanism for sys.path items that are paths to ZIP archives [1f4196ecf1544dbe5d155cce].",
+      "current_answer": "The module that can import Python modules directly from ZIP archives is the `zipimport` module. It allows the importation of Python modules (*.py, *.pyc) and packages from ZIP-format archives, and it is automatically used by the built-in import mechanism when a ZIP archive is included in `sys.path` [1f4196ecf1544dbe5d155cce].",
+      "correctness_outcome": "not_graded",
+      "recall_outcome": "tie"
+    }
+  ],
+  "created_at": "2026-12-05T20:30:57.696228+00:00",
+  "run_path": "C:\\Users\\marin\\Documents\\ai-engineering\\learning-ai-engineering\\results\\reranker_all_baseline.json"
+}

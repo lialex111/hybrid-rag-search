@@ -1,0 +1,1490 @@
+{
+  "version": 1,
+  "source_results": "results\\reranker_all_judged.json",
+  "judge_model": "anthropic/claude-haiku-4.5",
+  "selection": {
+    "failure_definition": "Judge marked answer correctness false or citation support false.",
+    "automatic_rule": "Recall@5 == 0 is flagged first as retrieval_miss.",
+    "automatic_retrieval_miss_count": 25,
+    "manually_reviewed_nonzero_recall_count": 5
+  },
+  "label_count": 30,
+  "category_counts": {
+    "retrieval_miss": 25,
+    "hallucination": 1,
+    "citation_error": 2,
+    "wrong_chunk": 2
+  },
+  "records": [
+    {
+      "question_id": "pg-explain-analyze-metrics",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What extra information does EXPLAIN ANALYZE report?",
+      "gold_answer": "It executes the command and reports actual run times and other statistics.",
+      "answer": "EXPLAIN ANALYZE reports several pieces of extra information, including:\n\n1. Automatically includes BUFFERS output.\n2. Full WAL buffer count.\n3. The number of index lookups used per index scan node.\n4. Fractional row counts.\n5. Memory and disk usage details for Material, Window Aggregate, and common table expression nodes.\n6. Details about window function arguments.\n7. Parallel Bitmap Heap Scan worker cache statistics.\n8. Indication of disabled nodes in the output.\n\nThese enhancements provide a more comprehensive view of the query execution process and resource usage [1839056f80e7e6f9496fbc68].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "release-18.html",
+          "section": "E.7. Release 18 # > E.7.3. Changes # > E.7.3.2. Utility Commands # > E.7.3.2.3. EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "fdw-callbacks.html",
+          "section": "58.2. Foreign Data Wrapper Callback Routines # > 58.2.7. FDW Routines for EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createstatistics.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "fdw-callbacks.html",
+          "section": "58.2. Foreign Data Wrapper Callback Routines # > 58.2.7. FDW Routines for EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "1839056f80e7e6f9496fbc68",
+          "text": "E.7. Release 18 # > E.7.3. Changes # > E.7.3.2. Utility Commands # > E.7.3.2.3. EXPLAIN # Automatically include BUFFERS output in EXPLAIN ANALYZE (Guillaume Lelarge, David Rowley) § Add full WAL buffer count to EXPLAIN (WAL) output (Bertrand Drouvot) § In EXPLAIN ANALYZE , report the number of index lookups used per index scan node (Peter Geoghegan) § Modify EXPLAIN to output fractional row counts (Ibrar Ahmed, Ilia Evdokimov, Robert Haas) § § Add memory and disk usage details to Material , Window Aggregate , and common table expression nodes to EXPLAIN output (David Rowley, Tatsuo Ishii) § § § § Add details about window function arguments to EXPLAIN output (Tom Lane) § Add Parallel Bitmap Heap Scan worker cache statistics to EXPLAIN ANALYZE (David Geier, Heikki Linnakangas, Donghang Lin, Alena Rybakina, David Rowley) § Indicate disabled nodes in EXPLAIN ANALYZE output (Robert Haas, David Rowley, Laurenz Albe) § § §"
+        }
+      ],
+      "judge_answer_critique": "The generated answer lists specific enhancements from PostgreSQL 18 release notes but misses the core definition: EXPLAIN ANALYZE executes the command and reports actual run times and statistics. The answer focuses on optional features and enhancements rather than the fundamental behavior that distinguishes EXPLAIN ANALYZE from EXPLAIN.",
+      "judge_citation_critique": "All factual claims in the generated answer are directly supported by the cited chunk, which enumerates the exact features listed (BUFFERS output, WAL buffer count, index lookups, fractional row counts, memory/disk usage, window function details, worker cache statistics, and disabled nodes)."
+    },
+    {
+      "question_id": "pg-explain-analyze-metrics",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What extra information does EXPLAIN ANALYZE report?",
+      "gold_answer": "It executes the command and reports actual run times and other statistics.",
+      "answer": "EXPLAIN ANALYZE reports several pieces of extra information, including:\n\n1. **Buffers Output**: It automatically includes BUFFERS output, which provides details about buffer usage during the execution of the query.\n2. **WAL Buffer Count**: It adds the full Write-Ahead Logging (WAL) buffer count to the output.\n3. **Index Lookups**: It reports the number of index lookups used per index scan node.\n4. **Fractional Row Counts**: It outputs fractional row counts for better accuracy in estimating the number of rows processed.\n5. **Memory and Disk Usage**: It includes details about memory and disk usage for Material, Window Aggregate, and common table expression nodes.\n6. **Window Function Arguments**: It adds details about the arguments used in window functions.\n7. **Parallel Bitmap Heap Scan Statistics**: It provides statistics related to worker cache for parallel bitmap heap scans.\n8. **Disabled Nodes**: It indicates any disabled nodes in the EXPLAIN ANALYZE output.\n\nThese enhancements help users better understand the performance characteristics and resource usage of their queries [1839056f80e7e6f9496fbc68].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "release-18.html",
+          "section": "E.7. Release 18 # > E.7.3. Changes # > E.7.3.2. Utility Commands # > E.7.3.2.3. EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        },
+        {
+          "source": "postgresql",
+          "path": "fdw-callbacks.html",
+          "section": "58.2. Foreign Data Wrapper Callback Routines # > 58.2.7. FDW Routines for EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "1839056f80e7e6f9496fbc68",
+          "text": "E.7. Release 18 # > E.7.3. Changes # > E.7.3.2. Utility Commands # > E.7.3.2.3. EXPLAIN # Automatically include BUFFERS output in EXPLAIN ANALYZE (Guillaume Lelarge, David Rowley) § Add full WAL buffer count to EXPLAIN (WAL) output (Bertrand Drouvot) § In EXPLAIN ANALYZE , report the number of index lookups used per index scan node (Peter Geoghegan) § Modify EXPLAIN to output fractional row counts (Ibrar Ahmed, Ilia Evdokimov, Robert Haas) § § Add memory and disk usage details to Material , Window Aggregate , and common table expression nodes to EXPLAIN output (David Rowley, Tatsuo Ishii) § § § § Add details about window function arguments to EXPLAIN output (Tom Lane) § Add Parallel Bitmap Heap Scan worker cache statistics to EXPLAIN ANALYZE (David Geier, Heikki Linnakangas, Donghang Lin, Alena Rybakina, David Rowley) § Indicate disabled nodes in EXPLAIN ANALYZE output (Robert Haas, David Rowley, Laurenz Albe) § § §"
+        }
+      ],
+      "judge_answer_critique": "The generated answer lists many specific features added to EXPLAIN ANALYZE in Release 18, but fails to capture the core distinction of EXPLAIN ANALYZE itself: that it executes the command and reports actual run times and statistics, as opposed to EXPLAIN which only shows the plan. The answer describes what extra information is reported but misses the fundamental behavioral difference that EXPLAIN ANALYZE actually runs the query.",
+      "judge_citation_critique": "All factual claims in the generated answer are directly supported by the cited chunk, which enumerates the specific enhancements to EXPLAIN ANALYZE output including BUFFERS, WAL buffer count, index lookups, fractional row counts, memory/disk usage, window function arguments, parallel bitmap heap scan statistics, and disabled nodes."
+    },
+    {
+      "question_id": "pg-index-type-compare",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Which index type is suitable for range searches, and which one is limited to equality searches?",
+      "gold_answer": "B-tree supports equality and range queries, while hash indexes support equality comparisons only.",
+      "answer": "The index type suitable for range searches is the B-tree index, as it can perform both inequality and range searches. In contrast, the Bloom index is limited to equality queries only [ef9d69e48ea11c1b6c5083a2].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "bloom.html",
+          "section": "F.6. bloom — bloom filter index access method #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-multicolumn.html",
+          "section": "11.3. Multicolumn Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "pgtrgm.html",
+          "section": "F.35. pg_trgm — support for similarity of text using trigram matching # > F.35.4. Index Support #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "pgtrgm.html",
+          "section": "F.35. pg_trgm — support for similarity of text using trigram matching # > F.35.4. Index Support #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "ef9d69e48ea11c1b6c5083a2",
+          "text": "of them. A traditional btree index is faster than a bloom index, but it can require many btree indexes to support all possible queries where one needs only a single bloom index. Note however that bloom indexes only support equality queries, whereas btree indexes can also perform inequality and range searches."
+        }
+      ],
+      "judge_answer_critique": "The answer correctly identifies B-tree as suitable for range searches and correctly states it supports inequality and range searches. However, it incorrectly names Bloom index as the equality-only index when the gold answer specifies hash indexes; while the cited chunk does mention Bloom indexes support only equality queries, this is a material substitution of index types that contradicts the gold answer's specific reference to hash indexes.",
+      "judge_citation_critique": "All factual claims in the generated answer are supported by the cited chunk: B-tree supports inequality and range searches, and Bloom indexes support only equality queries."
+    },
+    {
+      "question_id": "pg-index-type-compare",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Which index type is suitable for range searches, and which one is limited to equality searches?",
+      "gold_answer": "B-tree supports equality and range queries, while hash indexes support equality comparisons only.",
+      "answer": "From the available context, it can be determined that B-tree indexes are suitable for range searches, as they can perform both equality and inequality searches. In contrast, bloom indexes are limited to equality queries only [ef9d69e48ea11c1b6c5083a2].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "pgtrgm.html",
+          "section": "F.35. pg_trgm — support for similarity of text using trigram matching # > F.35.4. Index Support #"
+        },
+        {
+          "source": "postgresql",
+          "path": "bloom.html",
+          "section": "F.6. bloom — bloom filter index access method #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-multicolumn.html",
+          "section": "11.3. Multicolumn Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "textsearch-tables.html",
+          "section": "12.2. Tables and Indexes # > 12.2.1. Searching a Table #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "ef9d69e48ea11c1b6c5083a2",
+          "text": "of them. A traditional btree index is faster than a bloom index, but it can require many btree indexes to support all possible queries where one needs only a single bloom index. Note however that bloom indexes only support equality queries, whereas btree indexes can also perform inequality and range searches."
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly identifies B-tree as suitable for range searches but incorrectly names bloom indexes as the type limited to equality searches. The gold answer specifies hash indexes as the equality-only type, which is the standard database terminology.",
+      "judge_citation_critique": "The cited chunk supports both claims made: that B-tree indexes support range searches and that bloom indexes support only equality queries. All factual claims are properly supported by the retrieved chunk."
+    },
+    {
+      "question_id": "pg-select-where",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How does the WHERE clause decide which rows to keep in a SELECT?",
+      "gold_answer": "Only rows for which the WHERE condition is true are retained; rows for which it is false or null are discarded.",
+      "answer": "The WHERE clause in a SELECT statement is used to filter rows based on specified conditions. It decides which rows to keep by evaluating each row against the conditions defined in the WHERE clause. Only the rows that meet these conditions are included in the result set. After the WHERE clause filters the rows, the remaining rows may then be subject to further processing, such as grouping with the GROUP BY clause or applying aggregate functions, if specified [36ad569cade4c306882f9829].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > GROUP BY Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-values.html",
+          "section": "Parameters"
+        },
+        {
+          "source": "postgresql",
+          "path": "queries-table-expressions.html",
+          "section": "7.2. Table Expressions # > 7.2.3. The GROUP BY and HAVING Clauses #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "36ad569cade4c306882f9829",
+          "text": "7.2. Table Expressions # > 7.2.3. The GROUP BY and HAVING Clauses # After passing the WHERE filter, the derived input table might be subject to grouping, using the GROUP BY clause, and elimination of group rows using the HAVING clause. SELECT select_list FROM ... [ WHERE ... ] GROUP BY grouping_column_reference [ , grouping_column_reference ]... The GROUP BY clause is used to group together those rows in a table that have the same values in all the columns listed. The order in which the columns are listed does not matter. The effect is to combine each set of rows having common values into one group row that represents all rows in the group. This is done to eliminate redundancy in the output and/or compute aggregates that apply to these groups. For instance: => SELECT * FROM test1; x | y ---+--- a | 3 c | 2 b | 5 a | 1 (4 rows) => SELECT x FROM test1 GROUP BY x; x --- a b c (3 rows) In the second query, we could not have written SELECT * FROM test1 GROUP BY x , because there is no single value for the column y that could be associated with each group. The grouped-by columns can be referenced in the select list since they have a single value in each group. In general, if a table is"
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly states that the WHERE clause filters rows based on conditions and only rows meeting those conditions are included, which aligns with the gold answer. However, it fails to address the critical detail from the gold answer about what happens to rows where the condition is false or null—specifically, that null conditions also result in row exclusion, not just false conditions.",
+      "judge_citation_critique": "The cited chunk [36ad569cade4c306882f9829] discusses the GROUP BY and HAVING clauses that come after the WHERE filter, but contains no information about how the WHERE clause itself decides which rows to keep or how it handles true/false/null conditions. The answer's core claims about WHERE clause filtering are unsupported by the retrieved chunk."
+    },
+    {
+      "question_id": "pg-select-where",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How does the WHERE clause decide which rows to keep in a SELECT?",
+      "gold_answer": "Only rows for which the WHERE condition is true are retained; rows for which it is false or null are discarded.",
+      "answer": "The WHERE clause in a SELECT statement decides which rows to keep by eliminating all rows that do not satisfy the specified condition. Only the rows that meet the criteria defined in the WHERE clause are included in the output of the query [2e17744f17a77c45fa27cf85].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > The Locking Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "queries-table-expressions.html",
+          "section": "7.2. Table Expressions # > 7.2.3. The GROUP BY and HAVING Clauses #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "2e17744f17a77c45fa27cf85",
+          "text": "Description SELECT retrieves rows from zero or more tables. The general processing of SELECT is as follows: All queries in the WITH list are computed. These effectively serve as temporary tables that can be referenced in the FROM list. A WITH query that is referenced more than once in FROM is computed only once, unless specified otherwise with NOT MATERIALIZED . (See WITH Clause below.) All elements in the FROM list are computed. (Each element in the FROM list is a real or virtual table.) If more than one element is specified in the FROM list, they are cross-joined together. (See FROM Clause below.) If the WHERE clause is specified, all rows that do not satisfy the condition are eliminated from the output. (See WHERE Clause below.) If the GROUP BY clause is specified, or if there are aggregate function calls, the output is combined into groups of rows that match on one or more values, and the results of aggregate functions are computed. If the HAVING clause is present, it eliminates groups that do not satisfy the given condition. (See GROUP BY Clause and HAVING Clause below.) Although query output columns are nominally computed in the next step, they can also be referenced (by"
+        }
+      ],
+      "judge_answer_critique": "The generated answer states that rows meeting the criteria are 'included in the output,' but omits the critical detail from the gold answer about what happens to rows where the condition is false or null. The gold answer specifies that null conditions also result in row elimination, which is a material distinction in SQL semantics that the generated answer does not address.",
+      "judge_citation_critique": "The cited chunk supports the core claim that rows not satisfying the WHERE condition are eliminated. The citation is valid and retrieved, and the factual claim about elimination of non-matching rows is directly supported by the text 'all rows that do not satisfy the condition are eliminated from the output.'"
+    },
+    {
+      "question_id": "pg-work-mem-units",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "If work_mem is specified without a unit suffix, what unit does PostgreSQL assume?",
+      "gold_answer": "It is interpreted as kilobytes.",
+      "answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the default unit for that setting, which can be learned from `pg_settings.unit` [0d9d91c2627c9513620a2fcc].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "config-setting.html",
+          "section": "19.1. Setting Parameters # > 19.1.1. Parameter Names and Values #"
+        },
+        {
+          "source": "postgresql",
+          "path": "functions-xml.html",
+          "section": "9.15. XML Functions # > Note"
+        },
+        {
+          "source": "postgresql",
+          "path": "datatype-datetime.html",
+          "section": "8.5. Date/Time Types # > 8.5.4. Interval Input #"
+        },
+        {
+          "source": "postgresql",
+          "path": "config-setting.html",
+          "section": "19.1. Setting Parameters # > 19.1.1. Parameter Names and Values #"
+        },
+        {
+          "source": "postgresql",
+          "path": "datatype-datetime.html",
+          "section": "8.5. Date/Time Types # > 8.5.4. Interval Input #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "0d9d91c2627c9513620a2fcc",
+          "text": "a fraction. Do not use thousands separators. Quotes are not required, except for hexadecimal input. Numeric with Unit: Some numeric parameters have an implicit unit, because they describe quantities of memory or time. The unit might be bytes, kilobytes, blocks (typically eight kilobytes), milliseconds, seconds, or minutes. An unadorned numeric value for one of these settings will use the setting's default unit, which can be learned from pg_settings . unit . For convenience, settings can be given with a unit specified explicitly, for example '120 ms' for a time value, and they will be converted to whatever the parameter's actual unit is. Note that the value must be written as a string (with quotes) to use this feature. The unit name is case-sensitive, and there can be whitespace between the numeric value and the unit. Valid memory units are B (bytes), kB (kilobytes), MB (megabytes), GB (gigabytes), and TB (terabytes). The multiplier for memory units is 1024, not 1000. Valid time units are us (microseconds), ms (milliseconds), s (seconds), min (minutes), h (hours), and d (days). If a fractional value is specified with a unit, it will be rounded to a multiple of the next smaller unit"
+        }
+      ],
+      "judge_answer_critique": "The generated answer fails to provide the specific unit that PostgreSQL assumes for work_mem when no suffix is given. While it correctly notes that the default unit can be found in pg_settings.unit, it does not state that the unit is kilobytes, which is what the question asks for.",
+      "judge_citation_critique": "The cited chunk supports the claim that unadorned numeric values use the setting's default unit which can be learned from pg_settings.unit. The citation is valid and the factual claim made is supported by the retrieved text."
+    },
+    {
+      "question_id": "pgh-drop-user-mapping-if-exists",
+      "cohort": "held_out",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What happens when DROP USER MAPPING IF EXISTS names a mapping that is absent?",
+      "gold_answer": "PostgreSQL does not raise an error; it issues a notice.",
+      "answer": "When the command `DROP USER MAPPING IF EXISTS` names a mapping that is absent, it does not throw an error. Instead, a notice is issued indicating that the mapping does not exist. This behavior allows for a smoother execution of the command without interruption due to the absence of the specified mapping [741a7fa20667d42e551ab9b3].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Synopsis"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "DROP USER MAPPING"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createusermapping.html",
+          "section": "Parameters"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Description"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "741a7fa20667d42e551ab9b3",
+          "text": "Parameters IF NOT EXISTS Do not throw an error if a mapping of the given user to the given foreign server already exists. A notice is issued in this case. Note that there is no guarantee that the existing user mapping is anything like the one that would have been created. user_name The name of an existing user that is mapped to foreign server. CURRENT_ROLE , CURRENT_USER , and USER match the name of the current user. When PUBLIC is specified, a so-called public mapping is created that is used when no user-specific mapping is applicable. server_name The name of an existing server for which the user mapping is to be created. OPTIONS ( option ' value ' [, ... ] ) This clause specifies the options of the user mapping. The options typically define the actual user name and password of the mapping. Option names must be unique. The allowed option names and values are specific to the server's foreign-data wrapper."
+        }
+      ],
+      "judge_answer_critique": "The generated answer states the correct outcome (no error, notice issued), but the cited chunk describes CREATE USER MAPPING IF NOT EXISTS, not DROP USER MAPPING IF EXISTS. The answer conflates two different commands with potentially different behaviors.",
+      "judge_citation_critique": "The cited chunk discusses CREATE USER MAPPING IF NOT EXISTS (\"Do not throw an error if a mapping of the given user to the given foreign server already exists\"), not DROP USER MAPPING IF EXISTS. The citation does not support the claim about DROP USER MAPPING behavior."
+    },
+    {
+      "question_id": "pgh-drop-user-mapping-if-exists",
+      "cohort": "held_out",
+      "mode": "vector",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What happens when DROP USER MAPPING IF EXISTS names a mapping that is absent?",
+      "gold_answer": "PostgreSQL does not raise an error; it issues a notice.",
+      "answer": "When the command `DROP USER MAPPING IF EXISTS` names a mapping that is absent, it does not raise an error. The `IF EXISTS` clause allows the command to execute without error even if the specified user mapping does not exist. This behavior is specific to PostgreSQL as it is an extension of the standard SQL syntax [8e15af5aa2851913e354e226].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Synopsis"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "DROP USER MAPPING"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-dropusermapping.html",
+          "section": "Compatibility"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "8e15af5aa2851913e354e226",
+          "text": "Compatibility DROP USER MAPPING conforms to ISO/IEC 9075-9 (SQL/MED). The IF EXISTS clause is a PostgreSQL extension."
+        }
+      ],
+      "judge_answer_critique": "The generated answer states that the command 'does not raise an error' but omits the key detail from the gold answer that PostgreSQL issues a notice. The core answer is incomplete—knowing that no error is raised is insufficient without specifying that a notice is issued, which is the actual behavior that distinguishes this command's response.",
+      "judge_citation_critique": "The cited chunk only confirms that IF EXISTS is a PostgreSQL extension; it does not support the factual claim that the command 'does not raise an error' or any information about what actually happens when a mapping is absent. The answer's core behavioral claim lacks proper citation support."
+    },
+    {
+      "question_id": "pgh-information-schema-views",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Which views appear in PostgreSQL's information_schema.views view?",
+      "gold_answer": "It lists views in the current database that the current user owns or has a privilege on.",
+      "answer": "The available context does not specify which views appear in PostgreSQL's `information_schema.views` view. Therefore, I cannot determine it from the available context.",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-do.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createview.html",
+          "section": "Compatibility"
+        },
+        {
+          "source": "postgresql",
+          "path": "views.html",
+          "section": "Chapter 53. System Views"
+        },
+        {
+          "source": "postgresql",
+          "path": "rules-views.html",
+          "section": "39.2. Views and the Rule System # > 39.2.3. The Power of Views in PostgreSQL #"
+        },
+        {
+          "source": "postgresql",
+          "path": "rules-views.html",
+          "section": "39.2. Views and the Rule System #"
+        }
+      ],
+      "cited_evidence": [],
+      "judge_answer_critique": "The generated answer declines to answer the question, stating the information is not available in the context. However, the gold answer provides a clear, direct answer: the view lists views in the current database that the current user owns or has a privilege on. The generated answer fails to provide this core information.",
+      "judge_citation_critique": "The generated answer makes no factual claims about PostgreSQL's information_schema.views, only a meta-claim about the unavailability of context. Since no factual claims are made, citation support passes vacuously."
+    },
+    {
+      "question_id": "pgh-planner-cheapest-plan",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How does the PostgreSQL planner choose among the plans it considers?",
+      "gold_answer": "It selects the plan estimated to be the cheapest.",
+      "answer": "The PostgreSQL planner chooses among the plans it considers based on several configuration parameters that influence the query plans selected by the optimizer. If the default plan is not optimal, users can temporarily adjust these parameters to force the optimizer to choose a different plan. Additionally, better methods to improve plan quality include adjusting planner cost constants, running ANALYZE manually, and increasing the statistics collected for specific columns. The planner also considers various options such as enabling or disabling specific plan types (e.g., async-aware append plans, bitmap-scan plans) and the use of custom versus generic plans based on parameter values [4c47e3c723156803988c0e91][6d83e0999a2e006cad06f9e7].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-query.html",
+          "section": "19.7. Query Planning # > 19.7.4. Other Planner Options #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-query.html",
+          "section": "19.7. Query Planning # > 19.7.1. Planner Method Configuration #"
+        },
+        {
+          "source": "postgresql",
+          "path": "parallel-plans.html",
+          "section": "15.3. Parallel Plans # > 15.3.4. Parallel Append #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-query.html",
+          "section": "19.7. Query Planning # > 19.7.4. Other Planner Options #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-query.html",
+          "section": "19.7. Query Planning # > 19.7.4. Other Planner Options #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "4c47e3c723156803988c0e91",
+          "text": "19.7. Query Planning # > 19.7.1. Planner Method Configuration # These configuration parameters provide a crude method of influencing the query plans chosen by the query optimizer. If the default plan chosen by the optimizer for a particular query is not optimal, a temporary solution is to use one of these configuration parameters to force the optimizer to choose a different plan. Better ways to improve the quality of the plans chosen by the optimizer include adjusting the planner cost constants (see Section 19.7.2 ), running ANALYZE manually, increasing the value of the default_statistics_target configuration parameter, and increasing the amount of statistics collected for specific columns using ALTER TABLE SET STATISTICS . enable_async_append ( boolean ) # Enables or disables the query planner's use of async-aware append plan types. The default is on . enable_bitmapscan ( boolean ) # Enables or disables the query planner's use of bitmap-scan plan types. The default is on . enable_distinct_reordering ( boolean ) # Enables or disables the query planner's ability to reorder DISTINCT keys to match the input path's pathkeys. The default is on . enable_gathermerge ( boolean ) # Enables"
+        },
+        {
+          "id": "6d83e0999a2e006cad06f9e7",
+          "text": "atements (either explicitly prepared or implicitly generated, for example by PL/pgSQL) can be executed using custom or generic plans. Custom plans are made afresh for each execution using its specific set of parameter values, while generic plans do not rely on the parameter values and can be re-used across executions. Thus, use of a generic plan saves planning time, but if the ideal plan depends strongly on the parameter values then a generic plan may be inefficient. The choice between these options is normally made automatically, but it can be overridden with plan_cache_mode . The allowed values are auto (the default), force_custom_plan and force_generic_plan . This setting is considered when a cached plan is to be executed, not when it is prepared. For more information see PREPARE . recursive_worktable_factor ( floating point ) # Sets the planner's estimate of the average size of the working table of a recursive query , as a multiple of the estimated size of the initial non-recursive term of the query. This helps the planner choose the most appropriate method for joining the working table to the query's other tables. The default value is 10.0 . A smaller value such as 1.0 can be"
+        }
+      ],
+      "judge_answer_critique": "The generated answer discusses configuration parameters and methods to influence plan selection, but fails to directly answer the core question: the planner selects the plan estimated to be the cheapest. The answer provides peripheral information about tuning options rather than explaining the fundamental selection criterion.",
+      "judge_citation_critique": "The cited chunks discuss configuration parameters for influencing query plans and custom versus generic plan selection, but neither chunk contains any statement about how the planner actually chooses among plans (i.e., based on cost estimation). The answer's core claim lacks citation support."
+    },
+    {
+      "question_id": "pgh-plpython-spi-processed",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Why might PL/Python's SPI_processed value differ from the number of rows returned?",
+      "gold_answer": "SPI_processed counts rows processed by the command; an UPDATE, for example, need not return rows unless it uses RETURNING.",
+      "answer": "PL/Python's `SPI_processed` value might differ from the number of rows returned for several reasons. One key reason is that certain commands, such as utility commands (e.g., `COPY`, `CREATE TABLE AS`), do not return a row set, resulting in `SPI_tuptable` being NULL. However, these commands still update the `SPI_processed` value to reflect the number of rows processed. Therefore, even if no rows are returned in the result set, `SPI_processed` can still indicate a count of rows that were affected or processed by the command executed [6e6c781b6779e65da8491a47][e66bbd55bf7207c0048bb300].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "spi-spi-scroll-cursor-move.html",
+          "section": "Return Value"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-execute.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-execute.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "gin.html",
+          "section": "65.4. GIN Indexes # > 65.4.5. GIN Tips and Tricks #"
+        },
+        {
+          "source": "postgresql",
+          "path": "plpython-do.html",
+          "section": "44.4. Anonymous Code Blocks #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "6e6c781b6779e65da8491a47",
+          "text": "mode due to eliminating per-command overhead. It also allows genuinely stable functions to be built: since successive executions will all use the same snapshot, there will be no change in the results. It is generally unwise to mix read-only and read-write commands within a single function using SPI; that could result in very confusing behavior, since the read-only queries would not see the results of any database updates done by the read-write queries. The actual number of rows for which the (last) command was executed is returned in the global variable SPI_processed . If the return value of the function is SPI_OK_SELECT , SPI_OK_INSERT_RETURNING , SPI_OK_DELETE_RETURNING , SPI_OK_UPDATE_RETURNING , or SPI_OK_MERGE_RETURNING , then you can use the global pointer SPITupleTable *SPI_tuptable to access the result rows. Some utility commands (such as EXPLAIN ) also return row sets, and SPI_tuptable will contain the result in these cases too. Some utility commands ( COPY , CREATE TABLE AS ) don't return a row set, so SPI_tuptable is NULL, but they still return the number of rows processed in SPI_processed . The structure SPITupleTable is defined thus: typedef struct SPITupleTable { /*"
+        },
+        {
+          "id": "e66bbd55bf7207c0048bb300",
+          "text": ", but they still return the number of rows processed in SPI_processed . The structure SPITupleTable is defined thus: typedef struct SPITupleTable { /* Public members */ TupleDesc tupdesc; /* tuple descriptor */ HeapTuple *vals; /* array of tuples */ uint64 numvals; /* number of valid tuples */ /* Private members, not intended for external callers */ uint64 alloced; /* allocated length of vals array */ MemoryContext tuptabcxt; /* memory context of result table */ slist_node next; /* link for internal bookkeeping */ SubTransactionId subid; /* subxact in which tuptable was created */ } SPITupleTable; The fields tupdesc , vals , and numvals can be used by SPI callers; the remaining fields are internal. vals is an array of pointers to rows. The number of rows is given by numvals (for somewhat historical reasons, this count is also returned in SPI_processed ). tupdesc is a row descriptor which you can pass to SPI functions dealing with rows. SPI_finish frees all SPITupleTable s allocated during the current C function. You can free a particular result table earlier, if you are done with it, by calling SPI_freetuptable ."
+        }
+      ],
+      "judge_answer_critique": "The generated answer focuses on utility commands like COPY and CREATE TABLE AS, but the gold answer specifically addresses UPDATE commands and the RETURNING clause as the key distinction. The generated answer does not mention UPDATE or RETURNING, which are central to understanding why SPI_processed can differ from returned rows.",
+      "judge_citation_critique": "All factual claims about utility commands (COPY, CREATE TABLE AS), SPI_tuptable being NULL, and SPI_processed reflecting rows processed are directly supported by the cited chunks."
+    },
+    {
+      "question_id": "pgh-plpython-spi-processed",
+      "cohort": "held_out",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Why might PL/Python's SPI_processed value differ from the number of rows returned?",
+      "gold_answer": "SPI_processed counts rows processed by the command; an UPDATE, for example, need not return rows unless it uses RETURNING.",
+      "answer": "PL/Python's SPI_processed value might differ from the number of rows returned due to the nature of certain commands that do not return a row set. For example, utility commands like COPY or CREATE TABLE AS do not return any rows, resulting in SPI_tuptable being NULL, but they still update the SPI_processed value to reflect the number of rows processed. Therefore, even if no rows are returned in the result set, SPI_processed can still indicate a count of rows affected by the command executed [6e6c781b6779e65da8491a47][e66bbd55bf7207c0048bb300].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "spi-spi-scroll-cursor-move.html",
+          "section": "Return Value"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-execute.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-execute.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-cursor-fetch.html",
+          "section": "Return Value"
+        },
+        {
+          "source": "postgresql",
+          "path": "spi-spi-execute-with-args.html",
+          "section": "Return Value"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "6e6c781b6779e65da8491a47",
+          "text": "mode due to eliminating per-command overhead. It also allows genuinely stable functions to be built: since successive executions will all use the same snapshot, there will be no change in the results. It is generally unwise to mix read-only and read-write commands within a single function using SPI; that could result in very confusing behavior, since the read-only queries would not see the results of any database updates done by the read-write queries. The actual number of rows for which the (last) command was executed is returned in the global variable SPI_processed . If the return value of the function is SPI_OK_SELECT , SPI_OK_INSERT_RETURNING , SPI_OK_DELETE_RETURNING , SPI_OK_UPDATE_RETURNING , or SPI_OK_MERGE_RETURNING , then you can use the global pointer SPITupleTable *SPI_tuptable to access the result rows. Some utility commands (such as EXPLAIN ) also return row sets, and SPI_tuptable will contain the result in these cases too. Some utility commands ( COPY , CREATE TABLE AS ) don't return a row set, so SPI_tuptable is NULL, but they still return the number of rows processed in SPI_processed . The structure SPITupleTable is defined thus: typedef struct SPITupleTable { /*"
+        },
+        {
+          "id": "e66bbd55bf7207c0048bb300",
+          "text": ", but they still return the number of rows processed in SPI_processed . The structure SPITupleTable is defined thus: typedef struct SPITupleTable { /* Public members */ TupleDesc tupdesc; /* tuple descriptor */ HeapTuple *vals; /* array of tuples */ uint64 numvals; /* number of valid tuples */ /* Private members, not intended for external callers */ uint64 alloced; /* allocated length of vals array */ MemoryContext tuptabcxt; /* memory context of result table */ slist_node next; /* link for internal bookkeeping */ SubTransactionId subid; /* subxact in which tuptable was created */ } SPITupleTable; The fields tupdesc , vals , and numvals can be used by SPI callers; the remaining fields are internal. vals is an array of pointers to rows. The number of rows is given by numvals (for somewhat historical reasons, this count is also returned in SPI_processed ). tupdesc is a row descriptor which you can pass to SPI functions dealing with rows. SPI_finish frees all SPITupleTable s allocated during the current C function. You can free a particular result table earlier, if you are done with it, by calling SPI_freetuptable ."
+        }
+      ],
+      "judge_answer_critique": "The generated answer focuses on utility commands (COPY, CREATE TABLE AS) that don't return row sets, but the gold answer specifically addresses UPDATE commands that process rows without returning them unless RETURNING is used. The generated answer's examples don't directly match the core distinction in the gold answer about commands like UPDATE that can process rows without returning them.",
+      "judge_citation_critique": "The cited chunks discuss utility commands (COPY, CREATE TABLE AS, EXPLAIN) but do not mention UPDATE or the RETURNING clause behavior that is central to the gold answer. The generated answer's core explanation about UPDATE commands lacking RETURNING is not supported by the retrieved chunks."
+    },
+    {
+      "question_id": "pgh-schema-search-path",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How does PostgreSQL resolve a table name that is not schema-qualified?",
+      "gold_answer": "It searches the schemas in the configured search path to determine which table the unqualified name refers to.",
+      "answer": "PostgreSQL resolves a table name that is not schema-qualified by searching for matches in the schemas listed in the search path. Once a match or matches are found in a schema, PostgreSQL does not continue searching in schemas that appear later in the search path. This means that if there are multiple schemas with the same table name, the first one found in the search path will be used, and subsequent schemas will not be checked for that name [e1f52ac4f852d9ed1acb2795].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-set-constraints.html",
+          "section": "Notes"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-alterrule.html",
+          "section": "Parameters"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createview.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "ddl-schemas.html",
+          "section": "5.10. Schemas # > 5.10.1. Creating a Schema #"
+        },
+        {
+          "source": "postgresql",
+          "path": "ddl-schemas.html",
+          "section": "5.10. Schemas # > 5.10.6. Usage Patterns #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "e1f52ac4f852d9ed1acb2795",
+          "text": "Notes Because PostgreSQL does not require constraint names to be unique within a schema (but only per-table), it is possible that there is more than one match for a specified constraint name. In this case SET CONSTRAINTS will act on all matches. For a non-schema-qualified name, once a match or matches have been found in some schema in the search path, schemas appearing later in the path are not searched. This command only alters the behavior of constraints within the current transaction. Issuing this outside of a transaction block emits a warning and otherwise has no effect."
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly describes how PostgreSQL resolves unqualified table names by searching the search path and stopping at the first match. The core mechanism matches the gold answer, and the additional detail about not continuing to search later schemas is accurate and relevant.",
+      "judge_citation_critique": "The cited chunk discusses constraint name resolution in SET CONSTRAINTS, not table name resolution. While the search path behavior described may be analogous, the chunk does not directly support claims about how PostgreSQL resolves unqualified table names."
+    },
+    {
+      "question_id": "py-exception-chain",
+      "cohort": "seed",
+      "mode": "hybrid_reranked",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How can I preserve the original exception as the cause when raising a different exception?",
+      "gold_answer": "Raise the new exception using the from clause, for example raise NewError() from original_error.",
+      "answer": "To preserve the original exception as the cause when raising a different exception, you can use the `from` clause in the `raise` statement. The syntax is as follows:\n\n```python\nraise NewException(\"Error message\") from OriginalException\n```\n\nIn this case, `OriginalException` is the exception you want to preserve as the cause. This will set the `__cause__` attribute of the new exception to the original exception, allowing you to maintain the context of the original error while raising a new one. The `__suppress_context__` attribute is also implicitly set to `True`, which means that if you raise the new exception with `from None`, it will replace the old exception for display purposes, while still keeping the original exception available for debugging in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Exception context ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.0.html",
+          "section": "What’s New In Python 3.0 ¶ > Changes To Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/simple_stmts.html",
+          "section": "7. Simple statements ¶ > 7.8. The raise statement ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Base classes ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/simple_stmts.html",
+          "section": "7. Simple statements ¶ > 7.8. The raise statement ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "97136cb1351c8a80598feda8",
+          "text": "Built-in Exceptions ¶ > Exception context ¶ Three attributes on exception objects provide information about the context in which the exception was raised: BaseException. __context__ ¶ BaseException. __cause__ ¶ BaseException. __suppress_context__ ¶ When raising a new exception while another exception is already being handled, the new exception’s __context__ attribute is automatically set to the handled exception. An exception may be handled when an except or finally clause, or a with statement, is used. This implicit exception context can be supplemented with an explicit cause by using from with raise : raise new_exc from original_exc The expression following from must be an exception or None . It will be set as __cause__ on the raised exception. Setting __cause__ also implicitly sets the __suppress_context__ attribute to True , so that using raise new_exc from None effectively replaces the old exception with the new one for display purposes (e.g. converting KeyError to AttributeError ), while leaving the old exception available in __context__ for introspection when debugging. The default traceback display code shows these chained exceptions in addition to the traceback for the"
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly explains the `from` clause syntax and its effect on `__cause__`, but contains a material error: it states that `raise NewException from OriginalException` uses the exception class itself, when the gold answer and proper Python syntax require an exception instance (e.g., `raise NewError() from original_error`). The explanation about `raise ... from None` is also somewhat confusing and goes beyond what's needed to answer the core question.",
+      "judge_citation_critique": "All factual claims about the `from` clause, `__cause__` attribute, `__suppress_context__` behavior, and the effect of `from None` are directly supported by the cited chunk [97136cb1351c8a80598feda8]."
+    },
+    {
+      "question_id": "py-exitstack",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Which contextlib utility is useful when the number of context managers is known only at runtime?",
+      "gold_answer": "ExitStack supports a variable number of context managers entered dynamically.",
+      "answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It allows you to dynamically manage a variable number of context managers by registering them at runtime and ensuring they are properly cleaned up when exiting the context. This is highlighted in the context provided: \"Another example of a reusable, but not reentrant, context manager is ExitStack\" [06b1d5348805a38f79cf558e].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reusable context managers ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reentrant context managers ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "06b1d5348805a38f79cf558e",
+          "text": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reusable context managers ¶ Distinct from both single use and reentrant context managers are “reusable” context managers (or, to be completely explicit, “reusable, but not reentrant” context managers, since reentrant context managers are also reusable). These context managers support being used multiple times, but will fail (or otherwise not work correctly) if the specific context manager instance has already been used in a containing with statement. threading.Lock is an example of a reusable, but not reentrant, context manager (for a reentrant lock, it is necessary to use threading.RLock instead). Another example of a reusable, but not reentrant, context manager is ExitStack , as it invokes all currently registered callbacks when leaving any with statement, regardless of where those callbacks were added: >>> from contextlib import ExitStack >>> stack = ExitStack () >>> with stack : ... stack . callback ( print , \"Callback: from first context\" ) ... print ( \"Leaving first context\" ) ... Leaving first context Callback: from first context >>> with stack : ... stack ."
+        }
+      ],
+      "judge_answer_critique": "The answer correctly identifies ExitStack as the contextlib utility for managing a variable number of context managers known only at runtime, and accurately describes its functionality for dynamic registration and cleanup. The core answer aligns with the gold answer's substance.",
+      "judge_citation_critique": "The cited chunk discusses ExitStack as a 'reusable, but not reentrant' context manager and demonstrates its callback mechanism, but does not explicitly support the claim that ExitStack is useful when 'the number of context managers is known only at runtime' or that it handles a 'variable number of context managers entered dynamically.' The citation does not substantiate the key functional claim about runtime-determined quantities."
+    },
+    {
+      "question_id": "py-exitstack",
+      "cohort": "seed",
+      "mode": "vector",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Which contextlib utility is useful when the number of context managers is known only at runtime?",
+      "gold_answer": "ExitStack supports a variable number of context managers entered dynamically.",
+      "answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. This utility allows you to manage multiple context managers dynamically, making it suitable for situations where the exact number of context managers cannot be determined until runtime [06b1d5348805a38f79cf558e].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reusable context managers ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reentrant context managers ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "06b1d5348805a38f79cf558e",
+          "text": "contextlib — Utilities for with -statement contexts ¶ > Single use, reusable and reentrant context managers ¶ > Reusable context managers ¶ Distinct from both single use and reentrant context managers are “reusable” context managers (or, to be completely explicit, “reusable, but not reentrant” context managers, since reentrant context managers are also reusable). These context managers support being used multiple times, but will fail (or otherwise not work correctly) if the specific context manager instance has already been used in a containing with statement. threading.Lock is an example of a reusable, but not reentrant, context manager (for a reentrant lock, it is necessary to use threading.RLock instead). Another example of a reusable, but not reentrant, context manager is ExitStack , as it invokes all currently registered callbacks when leaving any with statement, regardless of where those callbacks were added: >>> from contextlib import ExitStack >>> stack = ExitStack () >>> with stack : ... stack . callback ( print , \"Callback: from first context\" ) ... print ( \"Leaving first context\" ) ... Leaving first context Callback: from first context >>> with stack : ... stack ."
+        }
+      ],
+      "judge_answer_critique": "The answer correctly identifies ExitStack as the contextlib utility for managing a variable number of context managers known only at runtime. The explanation accurately describes its capability to manage multiple context managers dynamically.",
+      "judge_citation_critique": "The cited chunk discusses ExitStack as a reusable context manager and shows example usage with callbacks, but does not explicitly state that ExitStack is useful for managing a variable/dynamic number of context managers determined at runtime. The core claim about ExitStack's suitability for runtime-determined context manager counts is not directly supported by the retrieved text."
+    },
+    {
+      "question_id": "py-path-join",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How can pathlib combine a parent path with a child path?",
+      "gold_answer": "Use the slash operator on path objects to create a child path, similarly to os.path.join().",
+      "answer": "Pathlib can combine a parent path with a child path using the `joinpath()` method or the division operator (`/`). For example, if you have a parent path `p` and a child path `child`, you can combine them like this:\n\n```python\nfrom pathlib import Path\n\nparent = Path('parent_folder')\nchild = 'child_folder'\ncombined_path = parent.joinpath(child)  # Using joinpath\n# or\ncombined_path = parent / child  # Using the division operator\n```\n\nBoth methods will yield the same result, creating a new path that represents the combination of the parent and child paths. This functionality is part of the object-oriented design of pathlib, which allows for intuitive path manipulations.",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Concrete paths ¶ > Reading directories ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the glob module ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶ > Corresponding tools ¶"
+        }
+      ],
+      "cited_evidence": [],
+      "judge_answer_critique": "The generated answer correctly identifies both the slash operator and joinpath() method as ways to combine paths in pathlib, which aligns with the gold answer's focus on the slash operator. The answer provides accurate, practical examples and appropriately notes the equivalence to os.path.join().",
+      "judge_citation_critique": "The answer makes multiple factual claims about pathlib functionality (slash operator, joinpath() method, their equivalence) but cites no retrieved chunks to support these claims. Citation support fails when factual claims lack supporting citations."
+    },
+    {
+      "question_id": "py-path-join",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How can pathlib combine a parent path with a child path?",
+      "gold_answer": "Use the slash operator on path objects to create a child path, similarly to os.path.join().",
+      "answer": "The retrieved context does not provide specific information on how to combine a parent path with a child path using pathlib. Therefore, I cannot determine it from the available context.",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the glob module ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Concrete paths ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶"
+        }
+      ],
+      "cited_evidence": [],
+      "judge_answer_critique": "The generated answer declines to answer the question, stating that the context does not provide the information. However, the question asks for a straightforward fact about pathlib's API (the slash operator for path combination), which the model should have attempted to answer or acknowledged as within its knowledge if the retrieved chunks were insufficient.",
+      "judge_citation_critique": "No factual claims are made in the generated answer, so citation support vacuously passes. However, the answer fails to provide any substantive response to the question."
+    },
+    {
+      "question_id": "py-path-join",
+      "cohort": "seed",
+      "mode": "vector",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "How can pathlib combine a parent path with a child path?",
+      "gold_answer": "Use the slash operator on path objects to create a child path, similarly to os.path.join().",
+      "answer": "Pathlib can combine a parent path with a child path using the division operator (`/`). This operator allows you to create a new path by appending the child path to the parent path. For example, if you have a parent path and you want to add a child path to it, you can do so like this:\n\n```python\nfrom pathlib import Path\n\nparent_path = Path('/parent/directory')\nchild_path = 'child_directory'\ncombined_path = parent_path / child_path\n```\n\nThis will result in `combined_path` being `Path('/parent/directory/child_directory')`. The division operator effectively concatenates the two paths in a way that respects the filesystem's path conventions. \n\nThis behavior is consistent with the methods and properties of `PurePath`, which is part of the `pathlib` module [0c95ed06c654b5ea8d1f411b].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the glob module ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "0c95ed06c654b5ea8d1f411b",
+          "text": "oved: >>> p = PureWindowsPath ( 'c:/Downloads/pathlib.tar.gz' ) >>> p . with_suffix ( '.bz2' ) PureWindowsPath('c:/Downloads/pathlib.tar.bz2') >>> p = PureWindowsPath ( 'README' ) >>> p . with_suffix ( '.txt' ) PureWindowsPath('README.txt') >>> p = PureWindowsPath ( 'README.txt' ) >>> p . with_suffix ( '' ) PureWindowsPath('README') Changed in version 3.14: A single dot (” . ”) is considered a valid suffix. In previous versions, ValueError is raised if a single dot is supplied. PurePath. with_segments ( * pathsegments ) ¶ Create a new path object of the same type by combining the given pathsegments . This method is called whenever a derivative path is created, such as from parent and relative_to() . Subclasses may override this method to pass information to derivative paths, for example: from pathlib import PurePosixPath class MyPath ( PurePosixPath ): def __init__ ( self , * pathsegments , session_id ): super () . __init__ ( * pathsegments ) self . session_id = session_id def with_segments ( self , * pathsegments ): return type ( self )( * pathsegments , session_id = self . session_id ) etc = MyPath ( '/etc' , session_id = 42 ) hosts = etc / 'hosts' print ( hosts . session_id ) #"
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly identifies the slash operator (/) as the method to combine parent and child paths in pathlib, provides a clear example, and accurately describes the behavior. It directly answers the question with equivalent wording to the gold answer.",
+      "judge_citation_critique": "The cited chunk discusses `with_segments()` and path derivative creation but does not explicitly demonstrate or explain the division operator (/) for combining paths. The citation does not support the core factual claim about using the slash operator to combine paths."
+    },
+    {
+      "question_id": "py-user-exceptions",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What class should a custom application exception inherit from?",
+      "gold_answer": "A user-defined exception should derive directly or indirectly from Exception.",
+      "answer": "A custom application exception should inherit from a built-in exception type. It is recommended to subclass only one exception type at a time to avoid conflicts and memory layout incompatibilities [15a46f49b1e71a6c5b6bb78f].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "reference/datamodel.html",
+          "section": "3. Data model ¶ > 3.3. Special method names ¶ > 3.3.5. Emulating generic types ¶ > 3.3.5.1. The purpose of __class_getitem__ ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/xml.sax.html",
+          "section": "xml.sax — Support for SAX2 parsers ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/descriptor.html",
+          "section": "Descriptor Guide ¶ > Complete Practical Example ¶ > Validator class ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Inheriting from built-in exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/unittest.html",
+          "section": "unittest — Unit testing framework ¶ > Classes and functions ¶ > Test cases ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "15a46f49b1e71a6c5b6bb78f",
+          "text": "Built-in Exceptions ¶ > Inheriting from built-in exceptions ¶ User code can create subclasses that inherit from an exception type. It’s recommended to only subclass one exception type at a time to avoid any possible conflicts between how the bases handle the args attribute, as well as due to possible memory layout incompatibilities. CPython implementation detail: Most built-in exceptions are implemented in C for efficiency, see: Objects/exceptions.c . Some have custom memory layouts which makes it impossible to create a subclass that inherits from multiple exception types. The memory layout of a type is an implementation detail and might change between Python versions, leading to new conflicts in the future. Therefore, it’s recommended to avoid subclassing multiple exception types altogether."
+        }
+      ],
+      "judge_answer_critique": "The generated answer states that custom exceptions should inherit from 'a built-in exception type' but does not specify that they should inherit from Exception specifically, which is the core requirement in the gold answer. The gold answer emphasizes inheritance from Exception (directly or indirectly), whereas the generated answer is vague about which built-in exception type to use.",
+      "judge_citation_critique": "The cited chunk supports the claim about subclassing one exception type at a time to avoid conflicts and memory layout incompatibilities. The chunk also confirms that user code can create subclasses inheriting from exception types, supporting the general premise."
+    },
+    {
+      "question_id": "py-user-exceptions",
+      "cohort": "seed",
+      "mode": "hybrid",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What class should a custom application exception inherit from?",
+      "gold_answer": "A user-defined exception should derive directly or indirectly from Exception.",
+      "answer": "A custom application exception should inherit from the `BaseException` class or one of its subclasses, typically from the `Exception` class, which is the most commonly used base class for user-defined exceptions in Python. This is implied in the context that mentions creating custom exception objects by inheriting from `PyExc_BaseException` [3728d07d5fb32e4c65bd9e44].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Inheriting from built-in exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "c-api/exceptions.html",
+          "section": "Exception Handling ¶ > Exception Classes ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/xml.sax.html",
+          "section": "xml.sax — Support for SAX2 parsers ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/compound_stmts.html",
+          "section": "8. Compound statements ¶ > 8.8. Class definitions ¶ > 8.8.1. Multiple inheritance ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/datamodel.html",
+          "section": "3. Data model ¶ > 3.3. Special method names ¶ > 3.3.5. Emulating generic types ¶ > 3.3.5.1. The purpose of __class_getitem__ ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "3728d07d5fb32e4c65bd9e44",
+          "text": "PyErr_NewException() , except that the new exception class can easily be given a docstring: If doc is non- NULL , it will be used as the docstring for the exception class. Added in version 3.2. int PyExceptionClass_Check ( PyObject * ob ) ¶ Return non-zero if ob is an exception class, zero otherwise. This function always succeeds. const char * PyExceptionClass_Name ( PyObject * ob ) ¶ Part of the Stable ABI since version 3.8. Return tp_name of the exception class ob . PyException_HEAD ¶ This is a macro including the base fields for an exception object. This was included in Python’s C API by mistake and is not designed for use in extensions. For creating custom exception objects, use PyErr_NewException() or otherwise create a class inheriting from PyExc_BaseException . Soft deprecated since version 3.15."
+        }
+      ],
+      "judge_answer_critique": "The answer correctly states that custom exceptions should inherit from Exception (or BaseException), which aligns with the gold answer. The generated answer appropriately identifies Exception as the most commonly used base class for user-defined exceptions.",
+      "judge_citation_critique": "The cited chunk discusses PyExc_BaseException in the context of Python's C API for creating exception objects, not the standard Python practice for user-defined exceptions. The chunk does not support the claim about inheriting from Exception class in typical Python application code, making the citation inappropriate for this question about custom application exceptions."
+    },
+    {
+      "question_id": "pyh-array-purpose",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What is the array module intended to store efficiently?",
+      "gold_answer": "It provides efficient arrays of numeric values.",
+      "answer": "The array module is intended to store elements efficiently, where the type of the elements is determined by either a ctypes type or a one-character typecode used by the array module. This allows for the efficient allocation and management of arrays in shared memory, particularly in the context of multiprocessing [9347534ff5b76ee0c699a0c0].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/multiprocessing.html",
+          "section": "multiprocessing — Process-based parallelism ¶ > Reference ¶ > Shared ctypes Objects ¶ > The multiprocessing.sharedctypes module ¶"
+        },
+        {
+          "source": "postgresql",
+          "path": "gin.html",
+          "section": "65.4. GIN Indexes # > 65.4.3. Extensibility #"
+        },
+        {
+          "source": "postgresql",
+          "path": "cube.html",
+          "section": "F.10. cube — a multi-dimensional cube data type # > F.10.3. Usage #"
+        },
+        {
+          "source": "python",
+          "path": "library/multiprocessing.html",
+          "section": "multiprocessing — Process-based parallelism ¶ > Reference ¶ > Shared ctypes Objects ¶ > The multiprocessing.sharedctypes module ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/ast.html",
+          "section": "ast — Abstract syntax trees ¶ > Node classes ¶ > Variables ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "9347534ff5b76ee0c699a0c0",
+          "text": "multiprocessing — Process-based parallelism ¶ > Reference ¶ > Shared ctypes Objects ¶ > The multiprocessing.sharedctypes module ¶ The multiprocessing.sharedctypes module provides functions for allocating ctypes objects from shared memory which can be inherited by child processes. Note Although it is possible to store a pointer in shared memory remember that this will refer to a location in the address space of a specific process. However, the pointer is quite likely to be invalid in the context of a second process and trying to dereference the pointer from the second process may cause a crash. multiprocessing.sharedctypes. RawArray ( typecode_or_type , size_or_initializer ) ¶ Return a ctypes array allocated from shared memory. typecode_or_type determines the type of the elements of the returned array: it is either a ctypes type or a one character typecode of the kind used by the array module. If size_or_initializer is an integer then it determines the length of the array, and the array will be initially zeroed. Otherwise size_or_initializer is a sequence which is used to initialize the array and whose length determines the length of the array. Note that setting and getting an"
+        }
+      ],
+      "judge_answer_critique": "The generated answer describes what the array module stores in the context of multiprocessing.sharedctypes, but fails to directly answer what the array module itself is intended to store. The gold answer specifies 'numeric values,' while the generated answer only says 'elements' without this key qualifier, and conflates the array module with multiprocessing functionality.",
+      "judge_citation_critique": "The cited chunk discusses multiprocessing.sharedctypes.RawArray, not the array module itself. The chunk does not support claims about what the array module is generally intended to store, making this an invalid citation for answering the question about the array module's purpose."
+    },
+    {
+      "question_id": "pyh-pipes-removed",
+      "cohort": "held_out",
+      "mode": "vector",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "Can applications still import the pipes module in Python 3.13?",
+      "gold_answer": "No. It was deprecated in Python 3.11 and removed in Python 3.13; the documentation recommends subprocess instead.",
+      "answer": "No, applications cannot still import the pipes module in Python 3.13, as it has been deprecated and is slated for removal in that version [ef46db41aa44352c22567f75].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "whatsnew/3.13.html",
+          "section": "What’s New In Python 3.13 ¶ > Removed Modules And APIs ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.13.html",
+          "section": "What’s New In Python 3.13 ¶ > Improved Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.11.html",
+          "section": "What’s New In Python 3.11 ¶ > Deprecated ¶ > Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.3.html",
+          "section": "What’s New In Python 3.3 ¶ > Using importlib as the Implementation of Import ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.6.html",
+          "section": "What’s New In Python 3.6 ¶ > Deprecated ¶ > Deprecated Python modules, functions and methods ¶ > importlib ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "ef46db41aa44352c22567f75",
+          "text": "What’s New In Python 3.11 ¶ > Deprecated ¶ > Modules ¶ PEP 594 led to the deprecations of the following modules slated for removal in Python 3.13: aifc chunk msilib pipes telnetlib audioop crypt nis sndhdr uu cgi imghdr nntplib spwd xdrlib cgitb mailcap ossaudiodev sunau (Contributed by Brett Cannon in bpo-47061 and Victor Stinner in gh-68966 .) The asynchat , asyncore and smtpd modules have been deprecated since at least Python 3.6. Their documentation and deprecation warnings have now been updated to note they will be removed in Python 3.12. (Contributed by Hugo van Kemenade in bpo-47022 .) The lib2to3 package and 2to3 tool are now deprecated and may not be able to parse Python 3.10 or newer. See PEP 617 , introducing the new PEG parser, for details. (Contributed by Victor Stinner in bpo-40360 .) Undocumented modules sre_compile , sre_constants and sre_parse are now deprecated. (Contributed by Serhiy Storchaka in bpo-47152 .)"
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly states that applications cannot import the pipes module in Python 3.13, but it incompletely represents the gold answer by omitting that the module was deprecated in Python 3.11 and failing to mention the recommended alternative (subprocess).",
+      "judge_citation_critique": "The cited chunk supports the factual claim that pipes was deprecated and slated for removal in Python 3.13, making the citation valid for the claims made."
+    },
+    {
+      "question_id": "pyh-winreg-existing-key",
+      "cohort": "held_out",
+      "mode": "vector",
+      "root_cause": "retrieval_miss",
+      "auto_flagged_from_recall_at_5": true,
+      "recall_at_5": 0.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "Recall@5 is zero: none of the gold passages appeared in the top five. Automatically flagged as a retrieval miss before manual review.",
+      "question": "What does the winreg key-creation function do when the requested key already exists?",
+      "gold_answer": "It opens the existing key and returns a handle to it.",
+      "answer": "I cannot determine it from the available context.",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "gssapi-auth.html",
+          "section": "20.6. GSSAPI Authentication #"
+        },
+        {
+          "source": "postgresql",
+          "path": "ssl-tcp.html",
+          "section": "18.9. Secure TCP/IP Connections with SSL # > 18.9.1. Basic Setup #"
+        },
+        {
+          "source": "postgresql",
+          "path": "pgcrypto.html",
+          "section": "F.26. pgcrypto — cryptographic functions # > F.26.3. PGP Encryption Functions #"
+        },
+        {
+          "source": "postgresql",
+          "path": "logical-replication-conflicts.html",
+          "section": "29.7. Conflicts #"
+        },
+        {
+          "source": "postgresql",
+          "path": "release-18-2.html",
+          "section": "E.5. Release 18.2 # > E.5.2. Changes #"
+        }
+      ],
+      "cited_evidence": [],
+      "judge_answer_critique": "The generated answer declines to provide an answer, but the question asks for a specific factual claim about winreg behavior. A direct answer stating what the function does when a key already exists was expected.",
+      "judge_citation_critique": "No retrieved chunks were cited, so there is no citation support for any factual claims. The answer provides no factual content to evaluate for citation support."
+    },
+    {
+      "question_id": "pg-explain-analyze-side-effects",
+      "cohort": "seed",
+      "mode": "vector",
+      "root_cause": "hallucination",
+      "auto_flagged_from_recall_at_5": false,
+      "recall_at_5": 1.0,
+      "answer_pass": false,
+      "citation_pass": true,
+      "rationale": "The answer opens by calling EXPLAIN ANALYZE safe, then acknowledges the UPDATE executes and causes side effects. The contradictory safety conclusion is unsupported by the cited evidence.",
+      "question": "Is EXPLAIN ANALYZE safe for an UPDATE if I only want to inspect its plan?",
+      "gold_answer": "No. ANALYZE executes the statement, so an UPDATE's side effects occur even though SELECT output is discarded.",
+      "answer": "Yes, using `EXPLAIN ANALYZE` for an `UPDATE` is safe if you want to inspect its plan, but you need to be aware that it will actually execute the `UPDATE` statement, which means any side effects will occur. To prevent changes to your data, you can wrap the command in a transaction and roll it back afterwards. For example, you can use:\n\n```sql\nBEGIN;\nEXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100;\nROLLBACK;\n```\n\nThis way, you can analyze the query without affecting your tables [1176a64dda65a12daa1c93be][10cc84c3cfb5da032ada0ac3].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "EXPLAIN"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Synopsis"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "1176a64dda65a12daa1c93be",
+          "text": ".00 loops=1) Index Cond: (unique2 > 9000) Index Searches: 1 Planning Time: 0.162 ms Execution Time: 0.143 ms Keep in mind that because EXPLAIN ANALYZE actually runs the query, any side-effects will happen as usual, even though whatever results the query might output are discarded in favor of printing the EXPLAIN data. If you want to analyze a data-modifying query without changing your tables, you can roll the command back afterwards, for example: BEGIN; EXPLAIN ANALYZE UPDATE tenk1 SET hundred = hundred + 1 WHERE unique1 < 100; QUERY PLAN -------------------------------------------------------------------​------------------------------------------------------------- Update on tenk1 (cost=5.06..225.23 rows=0 width=0) (actual time=1.634..1.635 rows=0.00 loops=1) -> Bitmap Heap Scan on tenk1 (cost=5.06..225.23 rows=100 width=10) (actual time=0.065..0.141 rows=100.00 loops=1) Recheck Cond: (unique1 < 100) Heap Blocks: exact=90 Buffers: shared hit=4 read=2 -> Bitmap Index Scan on tenk1_unique1 (cost=0.00..5.04 rows=100 width=0) (actual time=0.031..0.031 rows=100.00 loops=1) Index Cond: (unique1 < 100) Index Searches: 1 Buffers: shared read=2 Planning Time: 0.151 ms Execution Time:"
+        },
+        {
+          "id": "10cc84c3cfb5da032ada0ac3",
+          "text": "Description > Important Keep in mind that the statement is actually executed when the ANALYZE option is used. Although EXPLAIN will discard any output that a SELECT would return, other side effects of the statement will happen as usual. If you wish to use EXPLAIN ANALYZE on an INSERT , UPDATE , DELETE , MERGE , CREATE TABLE AS , or EXECUTE statement without letting the command affect your data, use this approach: BEGIN; EXPLAIN ANALYZE ...; ROLLBACK;"
+        }
+      ],
+      "judge_answer_critique": "The generated answer contradicts the gold answer by stating it is 'safe' to use EXPLAIN ANALYZE for UPDATE inspection, when the correct answer is that it is not safe because the UPDATE executes and causes side effects. While the answer does acknowledge that side effects occur and provides a rollback workaround, the initial claim of safety is materially incorrect.",
+      "judge_citation_critique": "All factual claims are supported by the cited chunks: that EXPLAIN ANALYZE executes the statement, that side effects occur, and that wrapping in a transaction with ROLLBACK prevents data changes."
+    },
+    {
+      "question_id": "pg-concurrent-index",
+      "cohort": "seed",
+      "mode": "bm25",
+      "root_cause": "citation_error",
+      "auto_flagged_from_recall_at_5": false,
+      "recall_at_5": 1.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "The answer matches the gold benefit, but the cited passage is about building indexes on partitions and does not substantiate the general CREATE INDEX CONCURRENTLY claim.",
+      "question": "What is the operational benefit of CREATE INDEX CONCURRENTLY?",
+      "gold_answer": "It permits regular writes to continue while the index is being built, unlike the usual build that locks out writes.",
+      "answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows for the creation of an index without locking out writes to the table, thereby minimizing disruption to ongoing operations. This is particularly useful in scenarios where a new index needs to be added while maintaining the ability for users to continue inserting, updating, or deleting records in the table. This approach helps to reduce downtime and improve overall system availability during index creation [69f5e3e935fc0ae5d9069f76].",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > Warning"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        },
+        {
+          "source": "postgresql",
+          "path": "ddl-partitioning.html",
+          "section": "5.12. Table Partitioning # > 5.12.2. Declarative Partitioning # > 5.12.2.2. Partition Maintenance #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-altertable.html",
+          "section": "Description"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "69f5e3e935fc0ae5d9069f76",
+          "text": "n partitioned tables are currently not supported. However, you may concurrently build the index on each partition individually and then finally create the partitioned index non-concurrently in order to reduce the time where writes to the partitioned table will be locked out. In this case, building the partitioned index is a metadata only operation."
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly identifies the core operational benefit: CREATE INDEX CONCURRENTLY allows writes to continue during index creation, unlike the standard approach that locks writes. The answer accurately explains this enables ongoing inserts, updates, and deletes while reducing downtime.",
+      "judge_citation_critique": "The cited chunk discusses partitioned tables and building indexes on partitions to reduce lock-out time, but does not directly support the claim that CREATE INDEX CONCURRENTLY allows writes to continue without locking. The chunk does not explain the operational benefit of the CONCURRENTLY keyword itself."
+    },
+    {
+      "question_id": "pg-work-mem-multiplicity",
+      "cohort": "seed",
+      "mode": "vector",
+      "root_cause": "citation_error",
+      "auto_flagged_from_recall_at_5": false,
+      "recall_at_5": 1.0,
+      "answer_pass": true,
+      "citation_pass": false,
+      "rationale": "The answer correctly explains per-operation and concurrent-session work_mem use, but its citations discuss shared_buffers and huge pages rather than work_mem.",
+      "question": "Why can a PostgreSQL server use much more memory than the configured work_mem value?",
+      "gold_answer": "work_mem applies to each sort or hash operation, and one query can run several such operations while multiple sessions do so concurrently.",
+      "answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value due to several factors. The `work_mem` setting specifies the amount of memory allocated for internal sort operations and hash tables for each operation, but it is applied per operation and per session. Therefore, if multiple operations are running concurrently, each can use up to the `work_mem` amount, leading to a cumulative memory usage that exceeds the configured value.\n\nAdditionally, PostgreSQL utilizes other memory settings such as `shared_buffers`, which is used for caching data, and other memory-related configurations that can contribute to overall memory consumption. For example, the `shared_buffers` setting determines how much memory is allocated for shared memory buffers, and this can be significantly larger than `work_mem` [50ee09867ce414bb97de9b98]. \n\nMoreover, PostgreSQL may also leverage the operating system's memory management features, such as huge pages, which can further increase the effective memory usage beyond what is explicitly configured in PostgreSQL settings [93f8b2051796b0728152023b]. \n\nIn summary, the combination of multiple concurrent operations, additional memory settings, and operating system-level memory management can lead to a PostgreSQL server using much more memory than the configured `work_mem` value.",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "kernel-resources.html",
+          "section": "18.4. Managing Kernel Resources # > 18.4.5. Linux Huge Pages #"
+        },
+        {
+          "source": "postgresql",
+          "path": "kernel-resources.html",
+          "section": "18.4. Managing Kernel Resources # > 18.4.1. Shared Memory and Semaphores #"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "50ee09867ce414bb97de9b98",
+          "text": "19.4. Resource Consumption # > 19.4.1. Memory # shared_buffers ( integer ) # Sets the amount of memory the database server uses for shared memory buffers. The default is typically 128 megabytes ( 128MB ), but might be less if your kernel settings will not support it (as determined during initdb ). This setting must be at least 128 kilobytes. However, settings significantly higher than the minimum are usually needed for good performance. If this value is specified without units, it is taken as blocks, that is BLCKSZ bytes, typically 8kB. (Non-default values of BLCKSZ change the minimum value.) This parameter can only be set at server start. If you have a dedicated database server with 1GB or more of RAM, a reasonable starting value for shared_buffers is 25% of the memory in your system. There are some workloads where even larger settings for shared_buffers are effective, but because PostgreSQL also relies on the operating system cache, it is unlikely that an allocation of more than 40% of RAM to shared_buffers will work better than a smaller amount. Larger settings for shared_buffers usually require a corresponding increase in max_wal_size , in order to spread out the process of"
+        },
+        {
+          "id": "93f8b2051796b0728152023b",
+          "text": "18.4. Managing Kernel Resources # > 18.4.5. Linux Huge Pages # Using huge pages reduces overhead when using large contiguous chunks of memory, as PostgreSQL does, particularly when using large values of shared_buffers . To use this feature in PostgreSQL you need a kernel with CONFIG_HUGETLBFS=y and CONFIG_HUGETLB_PAGE=y . You will also have to configure the operating system to provide enough huge pages of the desired size. The runtime-computed parameter shared_memory_size_in_huge_pages reports the number of huge pages required. This parameter can be viewed before starting the server with a postgres command like: $ postgres -D $PGDATA -C shared_memory_size_in_huge_pages 3170 $ grep ^Hugepagesize /proc/meminfo Hugepagesize: 2048 kB $ ls /sys/kernel/mm/hugepages hugepages-1048576kB hugepages-2048kB In this example the default is 2MB, but you can also explicitly request either 2MB or 1GB with huge_page_size to adapt the number of pages calculated by shared_memory_size_in_huge_pages . While we need at least 3170 huge pages in this example, a larger setting would be appropriate if other programs on the machine also need huge pages. We can set this with: # sysctl -w vm.nr_hugepages=3170"
+        }
+      ],
+      "judge_answer_critique": "The generated answer correctly identifies the core reason: work_mem applies per operation and per session, so multiple concurrent operations can each consume up to work_mem, leading to cumulative memory usage exceeding the configured value. This directly matches the gold answer's substance. The additional discussion of shared_buffers and huge pages, while not central to answering why work_mem can be exceeded, does not contradict the gold answer and provides relevant context.",
+      "judge_citation_critique": "The first paragraph's core claim about work_mem being per-operation and per-session is not supported by any cited chunk. The cited chunks discuss shared_buffers and huge pages, which are supplementary points not directly addressing why work_mem can be exceeded. The answer lacks citation support for its main factual claim."
+    },
+    {
+      "question_id": "pyh-email-policy-headers",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "wrong_chunk",
+      "auto_flagged_from_recall_at_5": false,
+      "recall_at_5": 1.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "The answer describes folding/refolding; the cited fold-policy passage does not answer how parsing strips leading whitespace and joins continuation lines.",
+      "question": "How does an email policy parse a header value that spans multiple source lines?",
+      "gold_answer": "It strips leading whitespace from the first value line and joins subsequent lines together.",
+      "answer": "An email policy parses a header value that spans multiple source lines by using the `fold` method, which is controlled by the `refold_source` policy setting. When a source value needs to be refolded, it is converted into a header object by removing any CR and LF characters and passing the name and value to the `header_factory`. The folding of the header object is then performed by calling its `fold` method with the current policy. If the value is not to be refolded, the lines are rejoined using the line separator defined by the policy and returned. However, if the lines contain non-ASCII binary data, the value is refolded regardless of the `refold_source` setting, which results in the binary data being encoded using the unknown-8bit charset [c2bb00b441bc02414ef72878].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/email.parser.html",
+          "section": "email.parser : Parsing email messages ¶ > Parser API ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/email.policy.html",
+          "section": "email.policy : Policy Objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/email.policy.html",
+          "section": "email.policy : Policy Objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/email.policy.html",
+          "section": "email.policy : Policy Objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/email.examples.html",
+          "section": "email : Examples ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "c2bb00b441bc02414ef72878",
+          "text": "returned. Any surrogateescaped bytes get turned into the Unicode unknown-character glyph. fold ( name , value ) ¶ Header folding is controlled by the refold_source policy setting. A value is considered to be a ‘source value’ if and only if it does not have a name attribute (having a name attribute means it is a header object of some sort). If a source value needs to be refolded according to the policy, it is converted into a header object by passing the name and the value with any CR and LF characters removed to the header_factory . Folding of a header object is done by calling its fold method with the current policy. Source values are split into lines using splitlines() . If the value is not to be refolded, the lines are rejoined using the linesep from the policy and returned. The exception is lines containing non-ascii binary data. In that case the value is refolded regardless of the refold_source setting, which causes the binary data to be CTE encoded using the unknown-8bit charset. fold_binary ( name , value ) ¶ The same as fold() if cte_type is 7bit , except that the returned value is bytes. If cte_type is 8bit , non-ASCII binary data is converted back into bytes. Headers"
+        }
+      ],
+      "judge_answer_critique": "The generated answer describes the `fold` method's behavior for refolding headers, but this does not directly answer the question about how an email policy parses a header value spanning multiple source lines. The gold answer specifies the core parsing mechanism: stripping leading whitespace from the first line and joining subsequent lines together. The generated answer focuses on folding/refolding logic rather than the basic parsing operation.",
+      "judge_citation_critique": "The cited chunk describes the `fold` method's behavior regarding refolding decisions and line rejoining, but does not support the specific claim that leading whitespace is stripped from the first value line during parsing. The chunk states lines are 'rejoined using the linesep from the policy' but does not mention stripping leading whitespace, which is the core mechanism described in the gold answer."
+    },
+    {
+      "question_id": "pyh-mock-assert-called",
+      "cohort": "held_out",
+      "mode": "bm25",
+      "root_cause": "wrong_chunk",
+      "auto_flagged_from_recall_at_5": false,
+      "recall_at_5": 1.0,
+      "answer_pass": false,
+      "citation_pass": false,
+      "rationale": "The answer conflates assert_called() with assert_called_with()/assert_called_once_with(); the selected passage covers the latter methods, leading to the wrong behavior.",
+      "question": "Does unittest.mock.Mock.assert_called() require that the mock's most recent call match a particular call?",
+      "gold_answer": "No. It passes if the mock has ever been called; it is not restricted to the most recent call.",
+      "answer": "Yes, `unittest.mock.Mock.assert_called()` does require that the mock's most recent call matches a particular call. Specifically, both `assert_called_with` and `assert_called_once_with` make assertions about the most recent call made to the mock object [00541d04c59d24b5372884ff].",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/unittest.mock.html",
+          "section": "unittest.mock — mock object library ¶ > The Mock Class ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/unittest.mock-examples.html",
+          "section": "unittest.mock — getting started ¶ > Further examples ¶ > Checking multiple calls with mock ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/unittest.mock-examples.html",
+          "section": "unittest.mock — getting started ¶ > Using Mock ¶ > Raising exceptions with mocks ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/unittest.mock.html",
+          "section": "unittest.mock — mock object library ¶ > The Mock Class ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/unittest.mock.html",
+          "section": "unittest.mock — mock object library ¶ > The Mock Class ¶ > Deleting Attributes ¶"
+        }
+      ],
+      "cited_evidence": [
+        {
+          "id": "00541d04c59d24b5372884ff",
+          "text": "unittest.mock — getting started ¶ > Further examples ¶ > Checking multiple calls with mock ¶ mock has a nice API for making assertions about how your mock objects are used. >>> mock = Mock () >>> mock . foo_bar . return_value = None >>> mock . foo_bar ( 'baz' , spam = 'eggs' ) >>> mock . foo_bar . assert_called_with ( 'baz' , spam = 'eggs' ) If your mock is only being called once you can use the assert_called_once_with() method that also asserts that the call_count is one. >>> mock . foo_bar . assert_called_once_with ( 'baz' , spam = 'eggs' ) >>> mock . foo_bar () >>> mock . foo_bar . assert_called_once_with ( 'baz' , spam = 'eggs' ) Traceback (most recent call last): ... AssertionError : Expected 'foo_bar' to be called once. Called 2 times. Calls: [call('baz', spam='eggs'), call()]. Both assert_called_with and assert_called_once_with make assertions about the most recent call. If your mock is going to be called several times, and you want to make assertions about all those calls you can use call_args_list : >>> mock = Mock ( return_value = None ) >>> mock ( 1 , 2 , 3 ) >>> mock ( 4 , 5 , 6 ) >>> mock () >>> mock . call_args_list [call(1, 2, 3), call(4, 5, 6), call()] The call"
+        }
+      ],
+      "judge_answer_critique": "The generated answer incorrectly states that `assert_called()` requires the most recent call to match a particular call, contradicting the gold answer. The question asks about `assert_called()` specifically, but the cited chunk only discusses `assert_called_with()` and `assert_called_once_with()`, which are different methods with different behaviors.",
+      "judge_citation_critique": "The citation does not support the claim about `assert_called()`. The chunk discusses `assert_called_with()` and `assert_called_once_with()`, which make assertions about the most recent call, but `assert_called()` (without arguments) simply checks if the mock was called at all, regardless of arguments or recency."
+    }
+  ]
+}

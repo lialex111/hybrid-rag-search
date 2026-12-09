@@ -1,0 +1,3326 @@
+{
+  "version": 1,
+  "run": {
+    "created_at": "2026-11-29T20:53:46.086101+00:00",
+    "git_commit": "0a70b869b75e2ac05de56bf75c33d68b3bb6767c",
+    "worktree_dirty": true,
+    "dataset": "data\\retrieval_eval.json",
+    "question_count": 50,
+    "model": "openai/gpt-4o-mini",
+    "embedding_model": "openai/text-embedding-3-small",
+    "embedding_price_per_million_tokens_usd": 0.02,
+    "confidence_note": "With 50 questions, percentage scores are only accurate to about +/-11 percentage points (Week 4).",
+    "grading_instructions": "Hand-grade each record's answer_correct as true or false. Then run python -m src.ingestion.baseline --summarize.",
+    "answer_grading": "Hand-graded for factual correctness against each gold answer."
+  },
+  "summary": {
+    "bm25": {
+      "question_count": 0,
+      "recall_at_5": null,
+      "questions_with_any_gold_passage_in_top_5": 0,
+      "answer_correctness": null,
+      "graded_answer_count": 0,
+      "incorrect_answer_count": 0,
+      "incorrect_answers_gold_passage_in_top_5": 0,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [],
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "average_cost_per_query_usd": null
+    },
+    "vector": {
+      "question_count": 0,
+      "recall_at_5": null,
+      "questions_with_any_gold_passage_in_top_5": 0,
+      "answer_correctness": null,
+      "graded_answer_count": 0,
+      "incorrect_answer_count": 0,
+      "incorrect_answers_gold_passage_in_top_5": 0,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [],
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "average_cost_per_query_usd": null
+    },
+    "hybrid": {
+      "question_count": 0,
+      "recall_at_5": null,
+      "questions_with_any_gold_passage_in_top_5": 0,
+      "answer_correctness": null,
+      "graded_answer_count": 0,
+      "incorrect_answer_count": 0,
+      "incorrect_answers_gold_passage_in_top_5": 0,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [],
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "average_cost_per_query_usd": null
+    },
+    "hybrid_reranked": {
+      "question_count": 0,
+      "recall_at_5": null,
+      "questions_with_any_gold_passage_in_top_5": 0,
+      "answer_correctness": null,
+      "graded_answer_count": 0,
+      "incorrect_answer_count": 0,
+      "incorrect_answers_gold_passage_in_top_5": 0,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [],
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "average_cost_per_query_usd": null
+    },
+    "hybrid_query_rewritten": {
+      "question_count": 0,
+      "recall_at_5": null,
+      "questions_with_any_gold_passage_in_top_5": 0,
+      "answer_correctness": null,
+      "graded_answer_count": 0,
+      "incorrect_answer_count": 0,
+      "incorrect_answers_gold_passage_in_top_5": 0,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [],
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "average_cost_per_query_usd": null
+    },
+    "hybrid_reranked_query_rewritten": {
+      "question_count": 50,
+      "recall_at_5": 0.91,
+      "questions_with_any_gold_passage_in_top_5": 46,
+      "answer_correctness": 0.98,
+      "graded_answer_count": 50,
+      "incorrect_answer_count": 1,
+      "incorrect_answers_gold_passage_in_top_5": 1,
+      "incorrect_answers_gold_passage_missed": 0,
+      "incorrect_answers": [
+        {
+          "question_id": "py-contextmanager",
+          "question": "What does contextlib.contextmanager let a generator function do?",
+          "gold_passage_in_top_5": true,
+          "answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator function can be used in a `with` statement to manage resources effectively. Additionally, when the generator function is decorated, it keeps the context manager open for the duration of the iteration or await, rather than exiting immediately after the generator or coroutine object is created [80e87472f3a82b21b997902d][0b06a03b72b4764bca1f8979]."
+        }
+      ],
+      "latency_p50_seconds": 3.961622200033162,
+      "latency_p95_seconds": 6.375792355055453,
+      "average_cost_per_query_usd": 0.0023170568
+    }
+  },
+  "records": [
+    {
+      "question_id": "pg-work-mem-default",
+      "question_type": "exact_identifier",
+      "question": "In PostgreSQL, what is the default value of work_mem?",
+      "rewritten_query": "What is the default value of `work_mem` in PostgreSQL?",
+      "gold_answer": "The documented default is 4 MB.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption > 19.4.1. Memory"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The default value of `work_mem` in PostgreSQL is four megabytes (4MB) [66fb830e322c2f076c1de09e].",
+      "answer_correct": true,
+      "latency_seconds": 3.4757735000457615,
+      "retrieval_latency_seconds": 0.6249238000018522,
+      "generation_latency_seconds": 1.0003068000078201,
+      "query_rewrite_latency_seconds": 1.507529400056228,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 14,
+      "query_rewrite_cost_usd": 2.445e-05,
+      "reranker_latency_seconds": 0.6072523000184447,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3430134999798611,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1525,
+      "generation_output_tokens": 35,
+      "cost_usd": 0.00227446,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00024975
+    },
+    {
+      "question_id": "pg-work-mem-multiplicity",
+      "question_type": "paraphrased",
+      "question": "Why can a PostgreSQL server use much more memory than the configured work_mem value?",
+      "rewritten_query": "Why does a PostgreSQL server use more memory than the configured `work_mem` value?",
+      "gold_answer": "work_mem applies to each sort or hash operation, and one query can run several such operations while multiple sessions do so concurrently.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption > 19.4.1. Memory"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-query.html",
+          "section": "19.7. Query Planning # > 19.7.1. Planner Method Configuration #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "A PostgreSQL server can use much more memory than the configured `work_mem` value for several reasons:\n\n1. **Concurrent Sessions**: Multiple running sessions can perform operations that each utilize the `work_mem` amount. Therefore, if several sessions are executing complex queries simultaneously, the total memory consumption can exceed the configured `work_mem` value significantly [66fb830e322c2f076c1de09e].\n\n2. **Multiple Operations**: A complex query may involve several sort and hash operations at the same time, with each operation allowed to use the `work_mem` specified before writing to temporary disk files. This means that the memory used can accumulate across different operations within a single query [66fb830e322c2f076c1de09e].\n\n3. **Hash Operations**: Hash-based operations can use more memory than the base `work_mem` amount due to the `hash_mem_multiplier`, which is a factor that multiplies the `work_mem` for hash tables. The default multiplier is 2.0, meaning hash-based operations can use up to twice the `work_mem` value [3d8ec96ac03b5630876eaea6].\n\n4. **Partitioned Queries**: When using partitioned tables, enabling partitionwise joins or aggregates can lead to an increase in memory usage, as the number of nodes whose memory usage is restricted by `work_mem` can increase with the number of partitions being scanned [2b7d406d8e67e07588b447a1].\n\nThese factors combined can lead to a situation where the total memory usage of a PostgreSQL server far exceeds the configured `work_mem` setting.",
+      "answer_correct": true,
+      "latency_seconds": 7.057286500115879,
+      "retrieval_latency_seconds": 0.6347592000383884,
+      "generation_latency_seconds": 5.163993200054392,
+      "query_rewrite_latency_seconds": 0.9337505999719724,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 111,
+      "query_rewrite_output_tokens": 18,
+      "query_rewrite_cost_usd": 2.7449999999999996e-05,
+      "reranker_latency_seconds": 0.6315821000607684,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3247835000511259,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1491,
+      "generation_output_tokens": 342,
+      "cost_usd": 0.0024566400000000004,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00042885000000000004
+    },
+    {
+      "question_id": "pg-shared-buffers",
+      "question_type": "exact_identifier",
+      "question": "What does the PostgreSQL shared_buffers setting control?",
+      "rewritten_query": "PostgreSQL shared_buffers setting control function and purpose.",
+      "gold_answer": "It sets the amount of memory the database server uses for shared memory buffers.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption > 19.4.1. Memory"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "app-postgres.html",
+          "section": "Options > General Purpose"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The PostgreSQL `shared_buffers` setting controls the amount of memory the database server uses for shared memory buffers. The default value is typically 128 megabytes (128MB), but it can be less depending on kernel settings. This setting must be at least 128 kilobytes, and higher values are usually needed for good performance. It is recommended that on a dedicated database server with 1GB or more of RAM, a reasonable starting value for `shared_buffers` is about 25% of the total memory in the system. However, allocating more than 40% of RAM to `shared_buffers` is generally not advisable, as PostgreSQL also relies on the operating system cache [50ee09867ce414bb97de9b98].",
+      "answer_correct": true,
+      "latency_seconds": 5.076643600012176,
+      "retrieval_latency_seconds": 0.7452252999646589,
+      "generation_latency_seconds": 3.3282565000699833,
+      "query_rewrite_latency_seconds": 0.6750103000085801,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 11,
+      "query_rewrite_cost_usd": 2.22e-05,
+      "reranker_latency_seconds": 0.7413042999105528,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.32815149996895343,
+      "embedding_input_tokens": 10,
+      "generation_input_tokens": 1550,
+      "generation_output_tokens": 151,
+      "cost_usd": 0.0023455000000000004,
+      "embedding_cost_usd": 2.0000000000000002e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032310000000000005
+    },
+    {
+      "question_id": "pg-temp-file-limit",
+      "question_type": "exact_identifier",
+      "question": "What does temp_file_limit cap in PostgreSQL?",
+      "rewritten_query": "What does the `temp_file_limit` setting cap in PostgreSQL?",
+      "gold_answer": "It limits the amount of disk space a process can use for temporary files.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption > 19.4.2. Disk"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.2. Disk #"
+        },
+        {
+          "source": "postgresql",
+          "path": "kernel-resources.html",
+          "section": "18.4. Managing Kernel Resources # > 18.4.3. Resource Limits #"
+        },
+        {
+          "source": "postgresql",
+          "path": "kernel-resources.html",
+          "section": "18.4. Managing Kernel Resources # > 18.4.3. Resource Limits #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-wal.html",
+          "section": "19.5. Write Ahead Log # > 19.5.2. Checkpoints #"
+        },
+        {
+          "source": "postgresql",
+          "path": "kernel-resources.html",
+          "section": "18.4. Managing Kernel Resources # > 18.4.3. Resource Limits #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `temp_file_limit` in PostgreSQL caps the maximum amount of disk space that a process can use for temporary files, such as sort and hash temporary files, or the storage file for a held cursor. If a transaction attempts to exceed this limit, it will be canceled. The value is specified in kilobytes, and a setting of -1 (the default) means there is no limit. This setting only applies to the total space used at any instant by all temporary files for a given PostgreSQL process, and it does not include disk space used for explicit temporary tables [dcc986e06e7b33b41709b8f2].",
+      "answer_correct": true,
+      "latency_seconds": 4.324008900090121,
+      "retrieval_latency_seconds": 1.1217621000250801,
+      "generation_latency_seconds": 2.1247924000490457,
+      "query_rewrite_latency_seconds": 0.7387755999807268,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 14,
+      "query_rewrite_cost_usd": 2.4e-05,
+      "reranker_latency_seconds": 1.1173550999956205,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.33867880003526807,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1581,
+      "generation_output_tokens": 133,
+      "cost_usd": 0.00234121,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00031695
+    },
+    {
+      "question_id": "pg-btree",
+      "question_type": "paraphrased",
+      "question": "Which PostgreSQL index type supports both equality and range searches?",
+      "rewritten_query": "PostgreSQL index type that supports both equality and range searches",
+      "gold_answer": "B-tree indexes support equality and range queries on values that can be sorted.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types > 11.2.1. B-Tree"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types # > 11.2.1. B-Tree #"
+        },
+        {
+          "source": "postgresql",
+          "path": "bloom.html",
+          "section": "F.6. bloom — bloom filter index access method #"
+        },
+        {
+          "source": "postgresql",
+          "path": "rangetypes.html",
+          "section": "8.17. Range Types # > 8.17.9. Indexing #"
+        },
+        {
+          "source": "postgresql",
+          "path": "gist.html",
+          "section": "65.2. GiST Indexes # > 65.2.3. Extensibility #"
+        },
+        {
+          "source": "postgresql",
+          "path": "hash-index.html",
+          "section": "65.6. Hash Indexes # > 65.6.1. Overview #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The PostgreSQL index type that supports both equality and range searches is the B-tree index. B-trees can handle equality and range queries on data that can be sorted into some ordering, and they are used for comparisons involving operators such as <, <=, =, >=, and >, as well as constructs like BETWEEN and IN [ca6b241620ad770c187c7901].",
+      "answer_correct": true,
+      "latency_seconds": 3.0497070000274107,
+      "retrieval_latency_seconds": 0.5301654000068083,
+      "generation_latency_seconds": 1.4587942999787629,
+      "query_rewrite_latency_seconds": 0.6974879000335932,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 12,
+      "query_rewrite_cost_usd": 2.31e-05,
+      "reranker_latency_seconds": 0.526103499927558,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3632594000082463,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1444,
+      "generation_output_tokens": 80,
+      "cost_usd": 0.0022879199999999997,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00026460000000000003
+    },
+    {
+      "question_id": "pg-hash",
+      "question_type": "paraphrased",
+      "question": "Can a PostgreSQL hash index serve a less-than range predicate?",
+      "rewritten_query": "Can a PostgreSQL hash index be used with a less-than range predicate?",
+      "gold_answer": "No. Hash indexes support simple equality comparisons only.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types > 11.2.2. Hash"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "gist.html",
+          "section": "65.2. GiST Indexes # > 65.2.3. Extensibility #"
+        },
+        {
+          "source": "postgresql",
+          "path": "hash-index.html",
+          "section": "65.6. Hash Indexes # > 65.6.1. Overview #"
+        },
+        {
+          "source": "postgresql",
+          "path": "xindex.html",
+          "section": "36.16. Interfacing Extensions to Indexes # > Note"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes #"
+        }
+      ],
+      "recall_at_5": 0.0,
+      "gold_passage_in_top_5": false,
+      "answer": "No, a PostgreSQL hash index cannot serve a less-than range predicate. Hash indexes support only equality queries using the `=` operator, and do not allow for range operations such as less-than or greater-than [ee1deef14369cb4104291b87].",
+      "answer_correct": true,
+      "latency_seconds": 3.2619158999295905,
+      "retrieval_latency_seconds": 0.6911412999033928,
+      "generation_latency_seconds": 1.3403903999133036,
+      "query_rewrite_latency_seconds": 0.8337002000771463,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 15,
+      "query_rewrite_cost_usd": 2.505e-05,
+      "reranker_latency_seconds": 0.687519499915652,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3966840000357479,
+      "embedding_input_tokens": 14,
+      "generation_input_tokens": 1577,
+      "generation_output_tokens": 55,
+      "cost_usd": 0.00229488,
+      "embedding_cost_usd": 2.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00026954999999999997
+    },
+    {
+      "question_id": "pg-gin",
+      "question_type": "paraphrased",
+      "question": "What kind of values are GIN indexes designed to index efficiently?",
+      "rewritten_query": "What types of values are GIN indexes designed to index efficiently?",
+      "gold_answer": "GIN is an inverted index suited to values containing multiple components, such as arrays.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types > 11.2.5. GIN"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types # > 11.2.5. GIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "gin.html",
+          "section": "65.4. GIN Indexes # > 65.4.1. Introduction #"
+        },
+        {
+          "source": "postgresql",
+          "path": "datatype-json.html",
+          "section": "8.14. JSON Types # > 8.14.4. jsonb Indexing #"
+        },
+        {
+          "source": "postgresql",
+          "path": "gin.html",
+          "section": "65.4. GIN Indexes # > 65.4.4. Implementation #"
+        },
+        {
+          "source": "postgresql",
+          "path": "textsearch-indexes.html",
+          "section": "12.9. Preferred Index Types for Text Search #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "GIN indexes are designed to index efficiently data values that contain multiple component values, such as arrays and composite values. They are particularly suitable for cases where the queries need to search for specific element values within these composite items, like searching for words in documents or keys in JSON documents [d9b151e38871670e9fa2f524][d95e90e00c12ca731fca6978][1117068b2a9758c48de788c6].",
+      "answer_correct": true,
+      "latency_seconds": 3.178594500059262,
+      "retrieval_latency_seconds": 0.6296419999562204,
+      "generation_latency_seconds": 1.629508399986662,
+      "query_rewrite_latency_seconds": 0.624463300104253,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.385e-05,
+      "reranker_latency_seconds": 0.6260434000287205,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.29498080001212656,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1594,
+      "generation_output_tokens": 100,
+      "cost_usd": 0.00232321,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002991
+    },
+    {
+      "question_id": "pg-brin",
+      "question_type": "paraphrased",
+      "question": "How does a BRIN index summarize a table?",
+      "rewritten_query": "How does a BRIN index summarize a table in PostgreSQL?",
+      "gold_answer": "A BRIN index stores summaries of values in consecutive physical block ranges.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types > 11.2.6. BRIN"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "brin.html",
+          "section": "65.5. BRIN Indexes # > 65.5.1. Introduction #"
+        },
+        {
+          "source": "postgresql",
+          "path": "brin.html",
+          "section": "65.5. BRIN Indexes # > 65.5.1. Introduction # > 65.5.1.1. Index Maintenance #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types # > 11.2.6. BRIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "functions-admin.html",
+          "section": "9.28. System Administration Functions # > 9.28.8. Index Maintenance Functions #"
+        },
+        {
+          "source": "postgresql",
+          "path": "brin.html",
+          "section": "65.5. BRIN Indexes # > 65.5.1. Introduction # > 65.5.1.1. Index Maintenance #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "A BRIN (Block Range Index) index summarizes a table by storing summary information about the values in consecutive physical block ranges of the table. Each block range consists of a group of physically adjacent pages, and for each of these ranges, the BRIN index keeps track of summary data, such as the minimum and maximum values of the indexed column within that range. This is particularly effective for columns where the values are correlated with the physical order of the rows in the table, allowing for efficient query processing using the stored summaries [1b2cd64cb867d4c11c7511d5][ed336c323150ff42f24761fd].",
+      "answer_correct": true,
+      "latency_seconds": 3.4275367001537234,
+      "retrieval_latency_seconds": 0.5685495000798255,
+      "generation_latency_seconds": 1.9705016000662,
+      "query_rewrite_latency_seconds": 0.5558902999619022,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.34e-05,
+      "reranker_latency_seconds": 0.5650403000181541,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.33259530004579574,
+      "embedding_input_tokens": 12,
+      "generation_input_tokens": 1535,
+      "generation_output_tokens": 133,
+      "cost_usd": 0.0023336900000000002,
+      "embedding_cost_usd": 2.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00031005000000000003
+    },
+    {
+      "question_id": "pg-explain",
+      "question_type": "paraphrased",
+      "question": "What does PostgreSQL EXPLAIN show for a statement?",
+      "rewritten_query": "What does PostgreSQL EXPLAIN output for a SQL statement?",
+      "gold_answer": "It displays the execution plan generated by the PostgreSQL planner.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Compatibility"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-prepare.html",
+          "section": "Notes"
+        }
+      ],
+      "recall_at_5": 0.0,
+      "gold_passage_in_top_5": false,
+      "answer": "PostgreSQL EXPLAIN shows the query plan that the planner creates for a given SQL statement. This includes details about how the query will be executed, such as the type of scan (e.g., sequential or index scan), the estimated costs, the number of rows expected to be returned, and other relevant execution details. The output can be formatted in various ways, including a compact text format or machine-readable formats like JSON or YAML. The EXPLAIN command helps users understand the performance implications of their queries and the efficiency of the chosen execution plan [5641d33c5a718f0d651d8f72].",
+      "answer_correct": true,
+      "latency_seconds": 3.6820761000271887,
+      "retrieval_latency_seconds": 0.5432088000234216,
+      "generation_latency_seconds": 2.0994427000405267,
+      "query_rewrite_latency_seconds": 0.7141600999748334,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.37e-05,
+      "reranker_latency_seconds": 0.5384642999852076,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3252644999884069,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1236,
+      "generation_output_tokens": 128,
+      "cost_usd": 0.00228612,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002622
+    },
+    {
+      "question_id": "pg-explain-analyze-side-effects",
+      "question_type": "paraphrased",
+      "question": "Is EXPLAIN ANALYZE safe for an UPDATE if I only want to inspect its plan?",
+      "rewritten_query": "Is EXPLAIN ANALYZE safe for an UPDATE statement when only inspecting its execution plan?",
+      "gold_answer": "No. ANALYZE executes the statement, so an UPDATE's side effects occur even though SELECT output is discarded.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Description > Important"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "auto-explain.html",
+          "section": "F.3. auto_explain — log execution plans of slow queries # > F.3.1. Configuration Parameters #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Notes"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "Using `EXPLAIN ANALYZE` on an `UPDATE` statement is not safe if you want to inspect its plan without affecting your data, because `EXPLAIN ANALYZE` actually executes the query, which means any side effects will occur as usual. To analyze a data-modifying query without changing your tables, you should wrap the command in a transaction and roll it back afterwards, like this: `BEGIN; EXPLAIN ANALYZE UPDATE ...; ROLLBACK;` [10cc84c3cfb5da032ada0ac3][1176a64dda65a12daa1c93be].",
+      "answer_correct": true,
+      "latency_seconds": 3.8662292001536116,
+      "retrieval_latency_seconds": 0.6199278000276536,
+      "generation_latency_seconds": 2.035832400084473,
+      "query_rewrite_latency_seconds": 0.887895500054583,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 114,
+      "query_rewrite_output_tokens": 19,
+      "query_rewrite_cost_usd": 2.85e-05,
+      "reranker_latency_seconds": 0.6152118999743834,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3225734999869019,
+      "embedding_input_tokens": 19,
+      "generation_input_tokens": 1404,
+      "generation_output_tokens": 131,
+      "cost_usd": 0.0023180799999999997,
+      "embedding_cost_usd": 3.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002892
+    },
+    {
+      "question_id": "pg-explain-analyze-metrics",
+      "question_type": "exact_identifier",
+      "question": "What extra information does EXPLAIN ANALYZE report?",
+      "rewritten_query": "What additional details does EXPLAIN ANALYZE provide in its output?",
+      "gold_answer": "It executes the command and reports actual run times and other statistics.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-explain.html",
+          "section": "Parameters"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "release-18.html",
+          "section": "E.7. Release 18 # > E.7.3. Changes # > E.7.3.2. Utility Commands # > E.7.3.2.3. EXPLAIN #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.2. EXPLAIN ANALYZE #"
+        },
+        {
+          "source": "postgresql",
+          "path": "using-explain.html",
+          "section": "14.1. Using EXPLAIN # > 14.1.3. Caveats #"
+        },
+        {
+          "source": "postgresql",
+          "path": "monitoring-stats.html",
+          "section": "27.2. The Cumulative Statistics System # > Tip"
+        },
+        {
+          "source": "postgresql",
+          "path": "fdw-callbacks.html",
+          "section": "58.2. Foreign Data Wrapper Callback Routines # > 58.2.7. FDW Routines for EXPLAIN #"
+        }
+      ],
+      "recall_at_5": 0.0,
+      "gold_passage_in_top_5": false,
+      "answer": "EXPLAIN ANALYZE reports several extra pieces of information beyond the basic execution times and row counts. Specifically, it includes:\n\n1. The total number of index searches performed by each index scan node [c0a4ba590b50f96abe3ac5e5].\n2. Memory and disk usage details for Material, Window Aggregate, and common table expression nodes [1839056f80e7e6f9496fbc68].\n3. Additional execution statistics for certain nodes, such as Sort and Hash nodes, which provide details like sort method and memory usage [18112e92bd3c5028ec3c1abf].\n4. The number of index lookups used per index scan node [1839056f80e7e6f9496fbc68].\n5. Parallel Bitmap Heap Scan worker cache statistics [1839056f80e7e6f9496fbc68].\n6. Indications of disabled nodes in the output [1839056f80e7e6f9496fbc68].\n\nThese enhancements help provide a more comprehensive view of the query execution process.",
+      "answer_correct": true,
+      "latency_seconds": 6.016778700170107,
+      "retrieval_latency_seconds": 0.6579954001354054,
+      "generation_latency_seconds": 4.204287000000477,
+      "query_rewrite_latency_seconds": 0.822813400067389,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 15,
+      "query_rewrite_cost_usd": 2.49e-05,
+      "reranker_latency_seconds": 0.6535827000625432,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.331682899966836,
+      "embedding_input_tokens": 14,
+      "generation_input_tokens": 1339,
+      "generation_output_tokens": 232,
+      "cost_usd": 0.0023652300000000003,
+      "embedding_cost_usd": 2.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00034004999999999994
+    },
+    {
+      "question_id": "pg-concurrent-index",
+      "question_type": "paraphrased",
+      "question": "What is the operational benefit of CREATE INDEX CONCURRENTLY?",
+      "rewritten_query": "Operational benefit of CREATE INDEX CONCURRENTLY in PostgreSQL?",
+      "gold_answer": "It permits regular writes to continue while the index is being built, unlike the usual build that locks out writes.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Notes > Tip"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Parameters > Building Indexes Concurrently"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The operational benefit of using `CREATE INDEX CONCURRENTLY` is that it allows normal database operations, such as inserts, updates, and deletes, to continue while the index is being built. This is particularly useful in a production environment where locking the table for a standard index build could severely disrupt ongoing transactions. Although building the index concurrently requires more total work and takes longer to complete due to the need for multiple scans and waiting for existing transactions to finish, it minimizes the impact on the database's availability and performance during the index creation process [ffbb50a23e201677fa442acc][862327d470774c2dd7fe1f8a].",
+      "answer_correct": true,
+      "latency_seconds": 4.242107200087048,
+      "retrieval_latency_seconds": 0.9679475000593811,
+      "generation_latency_seconds": 2.2989568000193685,
+      "query_rewrite_latency_seconds": 0.6671612000791356,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 12,
+      "query_rewrite_cost_usd": 2.31e-05,
+      "reranker_latency_seconds": 0.9609854000154883,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.30804169992916286,
+      "embedding_input_tokens": 12,
+      "generation_input_tokens": 1334,
+      "generation_output_tokens": 134,
+      "cost_usd": 0.00230384,
+      "embedding_cost_usd": 2.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002805
+    },
+    {
+      "question_id": "pg-partial-index",
+      "question_type": "paraphrased",
+      "question": "What makes a PostgreSQL index a partial index?",
+      "rewritten_query": "What are the characteristics of a PostgreSQL partial index?",
+      "gold_answer": "It is built over only a subset of a table, with the subset defined by a predicate.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-index-only-scans.html",
+          "section": "11.9. Index-Only Scans and Covering Indexes #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-partial.html",
+          "section": "11.8. Partial Indexes #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "A PostgreSQL index is considered a partial index when it is created with a WHERE clause that specifies a condition, meaning it only contains entries for a portion of the table that meets that condition. This allows the index to focus on the most useful subset of data, which can enhance performance for specific queries. For example, an index can be created on a table of orders to include only those that are unbilled by using a command like `CREATE INDEX orders_unbilled_index ON orders (order_nr) WHERE billed is not true;` [249763b8e59a0f9ecb94b8b5][197b03ddeb540f5eb72be531].",
+      "answer_correct": true,
+      "latency_seconds": 4.675328400102444,
+      "retrieval_latency_seconds": 0.6596140000037849,
+      "generation_latency_seconds": 3.012088500079699,
+      "query_rewrite_latency_seconds": 0.6907173999352381,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 11,
+      "query_rewrite_cost_usd": 2.22e-05,
+      "reranker_latency_seconds": 0.6560840000165626,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3129085000837222,
+      "embedding_input_tokens": 10,
+      "generation_input_tokens": 1482,
+      "generation_output_tokens": 140,
+      "cost_usd": 0.0023287,
+      "embedding_cost_usd": 2.0000000000000002e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00030629999999999996
+    },
+    {
+      "question_id": "pg-on-conflict-do-nothing",
+      "question_type": "exact_identifier",
+      "question": "What does INSERT ... ON CONFLICT DO NOTHING do when a row conflicts with a unique constraint?",
+      "rewritten_query": "What is the behavior of `INSERT ... ON CONFLICT DO NOTHING` when a row violates a unique constraint?",
+      "gold_answer": "It avoids raising the conflict error by taking the alternative action of doing nothing for that row.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > ON CONFLICT Clause"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > ON CONFLICT Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "logical-replication-conflicts.html",
+          "section": "29.7. Conflicts #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > Warning"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `INSERT ... ON CONFLICT DO NOTHING` statement avoids inserting a row when a conflict occurs with a unique constraint. Instead of raising a unique violation error, it simply skips the insertion of that row [0e629eaf6697e3f9dfe8e292].",
+      "answer_correct": true,
+      "latency_seconds": 3.373518099775538,
+      "retrieval_latency_seconds": 0.6942405998706818,
+      "generation_latency_seconds": 1.513011800008826,
+      "query_rewrite_latency_seconds": 0.77587319992017,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 113,
+      "query_rewrite_output_tokens": 22,
+      "query_rewrite_cost_usd": 3.0149999999999998e-05,
+      "reranker_latency_seconds": 0.6903757998952642,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3903924999758601,
+      "embedding_input_tokens": 22,
+      "generation_input_tokens": 1264,
+      "generation_output_tokens": 58,
+      "cost_usd": 0.00225499,
+      "embedding_cost_usd": 4.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00022439999999999998
+    },
+    {
+      "question_id": "pg-upsert-atomic",
+      "question_type": "paraphrased",
+      "question": "Does PostgreSQL guarantee an INSERT ... ON CONFLICT DO UPDATE outcome is atomic?",
+      "rewritten_query": "Is the outcome of an INSERT ... ON CONFLICT DO UPDATE operation in PostgreSQL atomic?",
+      "gold_answer": "Yes. PostgreSQL guarantees an atomic insert-or-update outcome, absent an independent error.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > ON CONFLICT Clause"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-insert.html",
+          "section": "Parameters > ON CONFLICT Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createpublication.html",
+          "section": "Notes"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.1. Read Committed Isolation Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-merge.html",
+          "section": "Notes"
+        },
+        {
+          "source": "postgresql",
+          "path": "fdw-planning.html",
+          "section": "58.4. Foreign Data Wrapper Query Planning #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "Yes, PostgreSQL guarantees that an `INSERT ... ON CONFLICT DO UPDATE` outcome is atomic. This means that provided there is no independent error, one of the two outcomes (either an INSERT or an UPDATE) is guaranteed, even under high concurrency [ec37f23d26db0f7f74d88680].",
+      "answer_correct": true,
+      "latency_seconds": 3.034572000033222,
+      "retrieval_latency_seconds": 0.5802111000521109,
+      "generation_latency_seconds": 1.3093620999716222,
+      "query_rewrite_latency_seconds": 0.765898699988611,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 110,
+      "query_rewrite_output_tokens": 18,
+      "query_rewrite_cost_usd": 2.7299999999999996e-05,
+      "reranker_latency_seconds": 0.57658240001183,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.379100100020878,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1051,
+      "generation_output_tokens": 67,
+      "cost_usd": 0.0022254899999999997,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00019784999999999998
+    },
+    {
+      "question_id": "pg-select-where",
+      "question_type": "paraphrased",
+      "question": "How does the WHERE clause decide which rows to keep in a SELECT?",
+      "rewritten_query": "What criteria does the WHERE clause use to filter rows in a SELECT statement?",
+      "gold_answer": "Only rows for which the WHERE condition is true are retained; rows for which it is false or null are discarded.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > WHERE Clause"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createpublication.html",
+          "section": "Notes"
+        },
+        {
+          "source": "postgresql",
+          "path": "logical-replication-row-filter.html",
+          "section": "29.4. Row Filters # > 29.4.2. Expression Restrictions #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > WHERE Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "logical-replication-row-filter.html",
+          "section": "29.4. Row Filters #"
+        },
+        {
+          "source": "postgresql",
+          "path": "queries-table-expressions.html",
+          "section": "7.2. Table Expressions # > 7.2.2. The WHERE Clause #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The WHERE clause in a SELECT statement decides which rows to keep by evaluating a specified condition for each row. Each row is checked against the condition, and if the condition evaluates to true, that row is included in the output. Conversely, if the condition evaluates to false or null, the row is discarded from the output [c9fcedef954047a200811020][86a4b8a59c026503fe6112f2].",
+      "answer_correct": true,
+      "latency_seconds": 3.978402200038545,
+      "retrieval_latency_seconds": 0.7156710000708699,
+      "generation_latency_seconds": 2.1980966000119224,
+      "query_rewrite_latency_seconds": 0.7173734999960288,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 108,
+      "query_rewrite_output_tokens": 15,
+      "query_rewrite_cost_usd": 2.52e-05,
+      "reranker_latency_seconds": 0.7112128000007942,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34726109995972365,
+      "embedding_input_tokens": 15,
+      "generation_input_tokens": 1024,
+      "generation_output_tokens": 92,
+      "cost_usd": 0.0022343,
+      "embedding_cost_usd": 3e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00020879999999999998
+    },
+    {
+      "question_id": "pg-select-limit-offset",
+      "question_type": "exact_identifier",
+      "question": "In PostgreSQL SELECT, what are LIMIT and OFFSET used for?",
+      "rewritten_query": "PostgreSQL SELECT LIMIT and OFFSET usage documentation.",
+      "gold_answer": "LIMIT sets the maximum number of rows to return, and OFFSET skips rows before returning results.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > LIMIT Clause"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "queries-limit.html",
+          "section": "7.6. LIMIT and OFFSET #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > LIMIT Clause"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Compatibility > LIMIT and OFFSET"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-values.html",
+          "section": "Compatibility"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-select.html",
+          "section": "Parameters > LIMIT Clause"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "In PostgreSQL, the `LIMIT` and `OFFSET` clauses are used to control the number of rows returned by a query. Specifically, `LIMIT` specifies the maximum number of rows to return, while `OFFSET` indicates how many rows to skip before starting to return rows. If both are used together, the query will skip the specified number of rows (OFFSET) and then return the specified number of rows (LIMIT) from the result set. This functionality allows for pagination of query results, enabling users to retrieve just a portion of the rows generated by the query [171155205ce84ea2ba79c150][7f16bd8976fd2e236fee6d06].",
+      "answer_correct": true,
+      "latency_seconds": 4.722983199986629,
+      "retrieval_latency_seconds": 0.999875699984841,
+      "generation_latency_seconds": 2.6040368999820203,
+      "query_rewrite_latency_seconds": 0.7769101000158116,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 10,
+      "query_rewrite_cost_usd": 2.205e-05,
+      "reranker_latency_seconds": 0.9820560999214649,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34216050000395626,
+      "embedding_input_tokens": 9,
+      "generation_input_tokens": 1119,
+      "generation_output_tokens": 141,
+      "cost_usd": 0.00227468,
+      "embedding_cost_usd": 1.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00025245
+    },
+    {
+      "question_id": "pg-read-committed",
+      "question_type": "paraphrased",
+      "question": "What transaction isolation level does PostgreSQL use by default?",
+      "rewritten_query": "Default transaction isolation level in PostgreSQL",
+      "gold_answer": "Read Committed is PostgreSQL's default transaction isolation level.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2.1. Read Committed Isolation Level"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.1. Read Committed Isolation Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-set-transaction.html",
+          "section": "Compatibility"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-set-transaction.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-client.html",
+          "section": "19.11. Client Connection Defaults # > 19.11.1. Statement Behavior #"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "PostgreSQL uses the \"Read Committed\" isolation level by default [f70aaefbd7c6d60b16c8acdd].",
+      "answer_correct": true,
+      "latency_seconds": 2.9832171999150887,
+      "retrieval_latency_seconds": 0.5970267000375316,
+      "generation_latency_seconds": 1.3957385999383405,
+      "query_rewrite_latency_seconds": 0.6864017000189051,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 105,
+      "query_rewrite_output_tokens": 7,
+      "query_rewrite_cost_usd": 1.995e-05,
+      "reranker_latency_seconds": 0.5931969999801368,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.30405019992031157,
+      "embedding_input_tokens": 6,
+      "generation_input_tokens": 1336,
+      "generation_output_tokens": 32,
+      "cost_usd": 0.00223967,
+      "embedding_cost_usd": 1.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002196
+    },
+    {
+      "question_id": "pg-repeatable-read",
+      "question_type": "paraphrased",
+      "question": "What snapshot does a PostgreSQL Repeatable Read transaction see?",
+      "rewritten_query": "What snapshot is visible to a PostgreSQL Repeatable Read transaction?",
+      "gold_answer": "It sees data committed before the transaction began and does not see later commits.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2.2. Repeatable Read Isolation Level"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.2. Repeatable Read Isolation Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "mvcc-caveats.html",
+          "section": "13.6. Caveats #"
+        },
+        {
+          "source": "postgresql",
+          "path": "functions-admin.html",
+          "section": "9.28. System Administration Functions # > 9.28.5. Snapshot Synchronization Functions #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-set-transaction.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "applevel-consistency.html",
+          "section": "13.4. Data Consistency Checks at the Application Level # > 13.4.2. Enforcing Consistency with Explicit Blocking Locks #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "A PostgreSQL Repeatable Read transaction sees a snapshot of the data as it existed at the start of the first non-transaction-control statement in the transaction. This means it only sees data that was committed before the transaction began and does not see any uncommitted data or changes committed by concurrent transactions during its execution. Each query within the transaction will see the same data, unaffected by changes made by other transactions that committed after the transaction started [a1a05b65068f85e9ea4ca228].",
+      "answer_correct": true,
+      "latency_seconds": 4.3333069999935105,
+      "retrieval_latency_seconds": 0.9840441000415012,
+      "generation_latency_seconds": 2.344513999996707,
+      "query_rewrite_latency_seconds": 0.6888055999297649,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.37e-05,
+      "reranker_latency_seconds": 0.9803394000045955,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3159433000255376,
+      "embedding_input_tokens": 12,
+      "generation_input_tokens": 1242,
+      "generation_output_tokens": 104,
+      "cost_usd": 0.0022726400000000003,
+      "embedding_cost_usd": 2.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002487
+    },
+    {
+      "question_id": "pg-serializable",
+      "question_type": "paraphrased",
+      "question": "Which PostgreSQL isolation level provides the strictest transaction isolation?",
+      "rewritten_query": "PostgreSQL isolation levels comparison for strictest transaction isolation.",
+      "gold_answer": "Serializable is the strictest level and emulates serial transaction execution.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2.3. Serializable Isolation Level"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.3. Serializable Isolation Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "mvcc-intro.html",
+          "section": "13.1. Introduction #"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation #"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation #"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.1. Read Committed Isolation Level #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The PostgreSQL isolation level that provides the strictest transaction isolation is the Serializable isolation level. This level ensures that concurrent transactions produce the same effect as if they were executed one after another, serially, rather than concurrently [99ea4e3ca6f92ee3f4bdf24c].",
+      "answer_correct": true,
+      "latency_seconds": 2.897037599934265,
+      "retrieval_latency_seconds": 0.6839732999214903,
+      "generation_latency_seconds": 1.0683026000624523,
+      "query_rewrite_latency_seconds": 0.6999404999660328,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 12,
+      "query_rewrite_cost_usd": 2.31e-05,
+      "reranker_latency_seconds": 0.6657635999144986,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.4448211999842897,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1313,
+      "generation_output_tokens": 62,
+      "cost_usd": 0.0022574699999999997,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00023414999999999997
+    },
+    {
+      "question_id": "pg-isolation-compare",
+      "question_type": "multi_section",
+      "question": "How does PostgreSQL's default Read Committed snapshot differ from Repeatable Read?",
+      "rewritten_query": "PostgreSQL default Read Committed snapshot vs Repeatable Read differences",
+      "gold_answer": "Read Committed is the default and each statement sees rows committed before that statement began; Repeatable Read keeps a transaction-level snapshot from its start.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2.1. Read Committed Isolation Level"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2.2. Repeatable Read Isolation Level"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-set-transaction.html",
+          "section": "Description"
+        },
+        {
+          "source": "postgresql",
+          "path": "transaction-iso.html",
+          "section": "13.2. Transaction Isolation # > 13.2.2. Repeatable Read Isolation Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "applevel-consistency.html",
+          "section": "13.4. Data Consistency Checks at the Application Level # > 13.4.2. Enforcing Consistency with Explicit Blocking Locks #"
+        },
+        {
+          "source": "postgresql",
+          "path": "applevel-consistency.html",
+          "section": "13.4. Data Consistency Checks at the Application Level #"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-set-transaction.html",
+          "section": "Compatibility"
+        }
+      ],
+      "recall_at_5": 0.5,
+      "gold_passage_in_top_5": true,
+      "answer": "PostgreSQL's default Read Committed snapshot differs from Repeatable Read in the following ways:\n\n1. **Visibility of Data**:\n   - In **Read Committed**, a statement can only see rows that were committed before that specific statement began. This means that each statement within the same transaction can see changes made by other transactions that were committed after the previous statement was executed.\n   - In **Repeatable Read**, all statements within the transaction can only see rows that were committed before the first query or data-modification statement was executed in that transaction. This creates a stable view of the data throughout the entire transaction, meaning that subsequent queries will not see any changes made by other transactions after the first query was executed [ef3fa3f35350c3982460ad1d][a1a05b65068f85e9ea4ca228].\n\n2. **Snapshot Timing**:\n   - The snapshot in **Read Committed** is taken at the start of each statement, allowing for a potentially changing view of the data as the transaction progresses.\n   - In **Repeatable Read**, the snapshot is frozen at the start of the first non-transaction-control statement, ensuring that all queries within that transaction see the same data, regardless of any concurrent transactions that may commit changes afterward [a1a05b65068f85e9ea4ca228].\n\nThese differences lead to varying levels of consistency and isolation between the two transaction isolation levels.",
+      "answer_correct": true,
+      "latency_seconds": 6.669530799961649,
+      "retrieval_latency_seconds": 1.0141295999055728,
+      "generation_latency_seconds": 4.548377100029029,
+      "query_rewrite_latency_seconds": 0.7815686999820173,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 110,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.43e-05,
+      "reranker_latency_seconds": 1.0107120999600738,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3254554000450298,
+      "embedding_input_tokens": 12,
+      "generation_input_tokens": 1315,
+      "generation_output_tokens": 295,
+      "cost_usd": 0.00239879,
+      "embedding_cost_usd": 2.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00037425
+    },
+    {
+      "question_id": "pg-index-type-compare",
+      "question_type": "multi_section",
+      "question": "Which index type is suitable for range searches, and which one is limited to equality searches?",
+      "rewritten_query": "What index type is suitable for range searches and which index type is limited to equality searches?",
+      "gold_answer": "B-tree supports equality and range queries, while hash indexes support equality comparisons only.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2.1. B-Tree"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2.2. Hash"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "bloom.html",
+          "section": "F.6. bloom — bloom filter index access method #"
+        },
+        {
+          "source": "postgresql",
+          "path": "rangetypes.html",
+          "section": "8.17. Range Types # > 8.17.9. Indexing #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types # > 11.2.1. B-Tree #"
+        },
+        {
+          "source": "postgresql",
+          "path": "indexes-types.html",
+          "section": "11.2. Index Types # > 11.2.2. Hash #"
+        },
+        {
+          "source": "postgresql",
+          "path": "hash-index.html",
+          "section": "65.6. Hash Indexes # > 65.6.1. Overview #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The index type suitable for range searches is the **B-tree index**, as it can handle both equality and range queries. In contrast, the **hash index** is limited to equality searches only, as it supports only simple equality comparisons using the equal operator [ef9d69e48ea11c1b6c5083a2][991736d1482a07d3bad711d8].",
+      "answer_correct": true,
+      "latency_seconds": 4.706797400256619,
+      "retrieval_latency_seconds": 0.7265234000515193,
+      "generation_latency_seconds": 1.8404444000916556,
+      "query_rewrite_latency_seconds": 1.787219800055027,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 112,
+      "query_rewrite_output_tokens": 18,
+      "query_rewrite_cost_usd": 2.76e-05,
+      "reranker_latency_seconds": 0.7229747000383213,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.352609800058417,
+      "embedding_input_tokens": 18,
+      "generation_input_tokens": 1247,
+      "generation_output_tokens": 83,
+      "cost_usd": 0.00226481,
+      "embedding_cost_usd": 3.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00023684999999999996
+    },
+    {
+      "question_id": "pg-create-unique-index",
+      "question_type": "exact_identifier",
+      "question": "What is an example of creating a unique B-tree index on films.title?",
+      "rewritten_query": "Example of creating a unique B-tree index on films.title",
+      "gold_answer": "CREATE UNIQUE INDEX title_idx ON films (title);",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Examples"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "sql-createindex.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createtable.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createschema.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createforeigntable.html",
+          "section": "Examples"
+        },
+        {
+          "source": "postgresql",
+          "path": "sql-createtable.html",
+          "section": "Examples"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "An example of creating a unique B-tree index on the column `title` in the table `films` is as follows:\n\n```sql\nCREATE UNIQUE INDEX title_idx ON films (title);\n```\n\nThis command creates a unique index named `title_idx` on the `title` column of the `films` table, ensuring that all values in this column are distinct [d1c4a4118edbef1ad8e7b526].",
+      "answer_correct": true,
+      "latency_seconds": 3.2053157999180257,
+      "retrieval_latency_seconds": 0.697997699957341,
+      "generation_latency_seconds": 1.4992839000187814,
+      "query_rewrite_latency_seconds": 0.6439590000081807,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 109,
+      "query_rewrite_output_tokens": 11,
+      "query_rewrite_cost_usd": 2.2949999999999995e-05,
+      "reranker_latency_seconds": 0.6933473999379203,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3640751999337226,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1333,
+      "generation_output_tokens": 91,
+      "cost_usd": 0.00227772,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00025455
+    },
+    {
+      "question_id": "pg-work-mem-units",
+      "question_type": "exact_identifier",
+      "question": "If work_mem is specified without a unit suffix, what unit does PostgreSQL assume?",
+      "rewritten_query": "What unit does PostgreSQL assume for work_mem when specified without a unit suffix?",
+      "gold_answer": "It is interpreted as kilobytes.",
+      "gold_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption > 19.4.1. Memory"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        },
+        {
+          "source": "postgresql",
+          "path": "runtime-config-resource.html",
+          "section": "19.4. Resource Consumption # > 19.4.1. Memory #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "If `work_mem` is specified without a unit suffix, PostgreSQL assumes the value is in kilobytes [66fb830e322c2f076c1de09e].",
+      "answer_correct": true,
+      "latency_seconds": 3.1248359001474455,
+      "retrieval_latency_seconds": 0.6137955000158399,
+      "generation_latency_seconds": 1.0525505000259727,
+      "query_rewrite_latency_seconds": 1.1206101001007482,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 111,
+      "query_rewrite_output_tokens": 16,
+      "query_rewrite_cost_usd": 2.625e-05,
+      "reranker_latency_seconds": 0.610319499974139,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3378798000048846,
+      "embedding_input_tokens": 15,
+      "generation_input_tokens": 1559,
+      "generation_output_tokens": 38,
+      "cost_usd": 0.0022832,
+      "embedding_cost_usd": 3e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00025665
+    },
+    {
+      "question_id": "py-asyncio-gather",
+      "question_type": "exact_identifier",
+      "question": "What does asyncio.gather do with the awaitables passed to it?",
+      "rewritten_query": "What does `asyncio.gather` do with the awaitables passed to it in Python?",
+      "gold_answer": "It runs the supplied awaitable objects concurrently.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Running tasks concurrently"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        },
+        {
+          "source": "python",
+          "path": "glossary.html",
+          "section": "Glossary ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Waiting primitives ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `asyncio.gather` function runs the awaitable objects passed to it concurrently. If any of the awaitables is a coroutine, it is automatically scheduled as a Task. When all awaitables complete successfully, `gather` returns an aggregate list of their results, maintaining the order corresponding to the input awaitables. If `return_exceptions` is set to False (the default), the first exception raised is propagated immediately, while other awaitables continue to run. If `return_exceptions` is True, exceptions are treated like successful results and included in the result list. If `gather` is cancelled, all submitted awaitables that have not completed yet are also cancelled, but cancellation of one Task or Future does not affect others that are still running [ee0c65955f1ef3cb20ba2eb9].",
+      "answer_correct": true,
+      "latency_seconds": 4.543251299997792,
+      "retrieval_latency_seconds": 0.6338507999898866,
+      "generation_latency_seconds": 2.7356965000508353,
+      "query_rewrite_latency_seconds": 0.8491191000211984,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 108,
+      "query_rewrite_output_tokens": 19,
+      "query_rewrite_cost_usd": 2.76e-05,
+      "reranker_latency_seconds": 0.6217408999800682,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.32458489993587136,
+      "embedding_input_tokens": 19,
+      "generation_input_tokens": 1514,
+      "generation_output_tokens": 170,
+      "cost_usd": 0.00235708,
+      "embedding_cost_usd": 3.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032910000000000003
+    },
+    {
+      "question_id": "py-taskgroup",
+      "question_type": "exact_identifier",
+      "question": "What guarantee does asyncio.TaskGroup provide when its context exits?",
+      "rewritten_query": "What guarantee does `asyncio.TaskGroup` provide when its context exits?",
+      "gold_answer": "It waits for all tasks in the group to finish, providing a structured way to manage related tasks.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Task groups"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Task groups ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Coroutines ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Task groups ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Creating tasks ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "When the context of an `asyncio.TaskGroup` exits, it guarantees that all tasks in the group are awaited. This means that the context manager will ensure that all tasks have completed before it exits, providing a reliable way to manage the lifecycle of concurrent tasks. Additionally, if any task raises an exception, the `TaskGroup` will cancel the remaining scheduled tasks, which is a stronger safety guarantee compared to using `asyncio.gather` [73cd639f20e4e6bc67b65ba9][da9d430e51b26b92fd74aef8].",
+      "answer_correct": true,
+      "latency_seconds": 4.714285499998368,
+      "retrieval_latency_seconds": 0.7165827000280842,
+      "generation_latency_seconds": 2.883103400003165,
+      "query_rewrite_latency_seconds": 0.7510279000271112,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 15,
+      "query_rewrite_cost_usd": 2.49e-05,
+      "reranker_latency_seconds": 0.7120068999938667,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3635714999400079,
+      "embedding_input_tokens": 15,
+      "generation_input_tokens": 1481,
+      "generation_output_tokens": 122,
+      "cost_usd": 0.00232055,
+      "embedding_cost_usd": 3e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00029535
+    },
+    {
+      "question_id": "py-gather-taskgroup-compare",
+      "question_type": "multi_section",
+      "question": "How do asyncio.gather and TaskGroup both help run related work concurrently?",
+      "rewritten_query": "What are the differences and similarities between asyncio.gather and TaskGroup in running related work concurrently?",
+      "gold_answer": "gather runs a sequence of awaitables concurrently; TaskGroup provides a task-creation context that waits for its member tasks to finish.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Running tasks concurrently"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Task groups"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-api-index.html",
+          "section": "High-level API Index ¶ > Tasks ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running tasks concurrently ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Creating tasks ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Task groups ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "Both `asyncio.gather` and `TaskGroup` are used to run related work concurrently in Python's asyncio framework, but they have different characteristics and safety guarantees.\n\n1. **asyncio.gather**: This function allows you to run multiple awaitable objects concurrently. It schedules all the provided awaitables (which can be coroutines) as tasks and waits for their completion. If any of the awaitables raise an exception, `gather` will propagate the first raised exception to the caller, but it does not cancel the other tasks that are still running. This means that if one task fails, the others will continue executing, which can lead to situations where some tasks complete successfully while others fail without the caller being aware of it until later [ee0c65955f1ef3cb20ba2eb9].\n\n2. **TaskGroup**: This is a newer construct that provides stronger safety guarantees compared to `gather`. When using `TaskGroup`, if any task (or subtask) raises an exception, it will cancel all other scheduled tasks within that group. This ensures that related tasks are treated as a cohesive unit, and if one fails, the others are not allowed to continue running. This behavior helps prevent resource leaks and ensures that the program can handle errors more gracefully [da9d430e51b26b92fd74aef8].\n\nIn summary, while both `asyncio.gather` and `TaskGroup` facilitate concurrent execution of tasks, `TaskGroup` offers better error handling and cancellation behavior, making it a safer choice for managing groups of related tasks.",
+      "answer_correct": true,
+      "latency_seconds": 7.328935800003819,
+      "retrieval_latency_seconds": 0.7478745998814702,
+      "generation_latency_seconds": 4.762500000069849,
+      "query_rewrite_latency_seconds": 1.4514431999996305,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 109,
+      "query_rewrite_output_tokens": 19,
+      "query_rewrite_cost_usd": 2.775e-05,
+      "reranker_latency_seconds": 0.7438142999308184,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3671180000528693,
+      "embedding_input_tokens": 19,
+      "generation_input_tokens": 1543,
+      "generation_output_tokens": 324,
+      "cost_usd": 0.00245398,
+      "embedding_cost_usd": 3.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00042585
+    },
+    {
+      "question_id": "py-create-task",
+      "question_type": "exact_identifier",
+      "question": "What does asyncio.create_task do to a coroutine?",
+      "rewritten_query": "What is the function of asyncio.create_task in relation to a coroutine?",
+      "gold_answer": "It wraps the coroutine in a Task and schedules it to run.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Creating tasks"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Creating tasks ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Task object ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Coroutines ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-eventloop.html",
+          "section": "Event loop ¶ > Event loop methods ¶ > Creating futures and tasks ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Awaitables ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `asyncio.create_task` function wraps a coroutine into a Task and schedules its execution. It returns the Task object, allowing the coroutine to run concurrently with other tasks. This function is used to run coroutines concurrently as asyncio Tasks, enabling cooperative scheduling within an event loop. When a coroutine is wrapped in a Task, it can be awaited, and if it awaits on a Future, the Task will suspend the coroutine's execution until the Future is completed, at which point the coroutine resumes execution [23003df895d95aff6e564699][a1370b4964f3b05489d0988f][e9f5025cb7011b3ff8b22ea3].",
+      "answer_correct": true,
+      "latency_seconds": 3.9024632999207824,
+      "retrieval_latency_seconds": 0.9999837998766452,
+      "generation_latency_seconds": 1.864796100067906,
+      "query_rewrite_latency_seconds": 0.7082700999453664,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 14,
+      "query_rewrite_cost_usd": 2.4e-05,
+      "reranker_latency_seconds": 0.9964175999630243,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3294133000308648,
+      "embedding_input_tokens": 14,
+      "generation_input_tokens": 1561,
+      "generation_output_tokens": 145,
+      "cost_usd": 0.00234543,
+      "embedding_cost_usd": 2.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032114999999999997
+    },
+    {
+      "question_id": "py-asyncio-timeout",
+      "question_type": "exact_identifier",
+      "question": "How do you use asyncio.timeout to limit how long an async operation may wait?",
+      "rewritten_query": "How to use `asyncio.timeout` to limit the duration of an asynchronous operation?",
+      "gold_answer": "Use asyncio.timeout as an asynchronous context manager around the work to be limited.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Timeouts"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Timeouts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Timeouts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Timeouts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Timeouts ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Scheduling from other threads ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "To use `asyncio.timeout` to limit how long an async operation may wait, you can create an asynchronous context manager with a specified delay. Here's how it works:\n\n1. Use `async with asyncio.timeout(delay):` where `delay` is the maximum number of seconds you want to allow for the operation. If the operation exceeds this time, it will be canceled.\n2. If the operation takes longer than the specified delay, the context manager will raise a `TimeoutError`, which you can catch and handle.\n\nHere’s an example:\n\n```python\nasync def main():\n    try:\n        async with asyncio.timeout(10):  # Set a timeout of 10 seconds\n            await long_running_task()    # Replace with your async operation\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n```\n\nIn this example, if `long_running_task()` takes more than 10 seconds to complete, it will be canceled, and a `TimeoutError` will be raised, which can be caught in the `except` block [5cd0afd38103af5c3595693b].",
+      "answer_correct": true,
+      "latency_seconds": 6.003575700102374,
+      "retrieval_latency_seconds": 0.724510700092651,
+      "generation_latency_seconds": 4.196075799991377,
+      "query_rewrite_latency_seconds": 0.734438500017859,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 110,
+      "query_rewrite_output_tokens": 17,
+      "query_rewrite_cost_usd": 2.67e-05,
+      "reranker_latency_seconds": 0.7200255000498146,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34855070000048727,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1440,
+      "generation_output_tokens": 231,
+      "cost_usd": 0.00238164,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0003546
+    },
+    {
+      "question_id": "py-asyncio-sleep",
+      "question_type": "paraphrased",
+      "question": "Does asyncio.sleep block the entire event loop while waiting?",
+      "rewritten_query": "Does `asyncio.sleep` block the entire event loop while waiting in Python?",
+      "gold_answer": "No. It suspends the current task and allows other tasks to run; sleep(0) is an optimized way to yield control.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks > Sleeping"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Sleeping ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-task.html",
+          "section": "Coroutines and tasks ¶ > Running in threads ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/a-conceptual-overview-of-asyncio.html",
+          "section": "A conceptual overview of asyncio ¶ > A conceptual overview part 2: the nuts and bolts ¶ > A homemade asyncio.sleep ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/a-conceptual-overview-of-asyncio.html",
+          "section": "A conceptual overview of asyncio ¶ > A conceptual overview part 2: the nuts and bolts ¶ > A homemade asyncio.sleep ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-dev.html",
+          "section": "Developing with asyncio ¶ > Logging ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "No, `asyncio.sleep` does not block the entire event loop while waiting. Instead, it suspends the current task, allowing other tasks to run during the sleep period. This means that while one task is sleeping, other tasks can continue to execute, preventing the event loop from being blocked for the duration of the sleep [48992378fcfc3d5403981baa].",
+      "answer_correct": true,
+      "latency_seconds": 3.9448422000277787,
+      "retrieval_latency_seconds": 0.6709180000470951,
+      "generation_latency_seconds": 2.108074599993415,
+      "query_rewrite_latency_seconds": 0.8424832000164315,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 105,
+      "query_rewrite_output_tokens": 16,
+      "query_rewrite_cost_usd": 2.5350000000000003e-05,
+      "reranker_latency_seconds": 0.6670165000250563,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.32336639997083694,
+      "embedding_input_tokens": 16,
+      "generation_input_tokens": 1353,
+      "generation_output_tokens": 78,
+      "cost_usd": 0.0022754200000000002,
+      "embedding_cost_usd": 3.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00024975
+    },
+    {
+      "question_id": "py-asyncio-semaphore",
+      "question_type": "paraphrased",
+      "question": "How can an asyncio.Semaphore help limit access to a shared resource?",
+      "rewritten_query": "\"How does asyncio.Semaphore limit access to a shared resource in Python?\"",
+      "gold_answer": "Its internal counter limits how many tasks can hold the semaphore at once; acquiring decrements the counter and releasing increments it.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-sync.html",
+          "section": "Synchronization Primitives > Semaphore"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/asyncio-sync.html",
+          "section": "Synchronization Primitives ¶ > Semaphore ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-sync.html",
+          "section": "Synchronization Primitives ¶ > Lock ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-sync.html",
+          "section": "Synchronization Primitives ¶ > Condition ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/threading.html",
+          "section": "threading — Thread-based parallelism ¶ > Reference ¶ > Semaphore example ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/asyncio-sync.html",
+          "section": "Synchronization Primitives ¶ > BoundedSemaphore ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "An `asyncio.Semaphore` helps limit access to a shared resource by managing an internal counter that tracks how many tasks can access the resource concurrently. When a task calls `acquire()`, the semaphore decrements the counter. If the counter is greater than zero, the task can proceed immediately. If the counter is zero, the task blocks and waits until another task calls `release()`, which increments the counter. This mechanism ensures that only a specified number of tasks can access the shared resource at the same time, effectively controlling concurrency and preventing resource overuse [b0fd574bfecabe7f09577877].",
+      "answer_correct": true,
+      "latency_seconds": 4.090105300187133,
+      "retrieval_latency_seconds": 0.7229201000882313,
+      "generation_latency_seconds": 2.3368545999983326,
+      "query_rewrite_latency_seconds": 0.6759450000245124,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 108,
+      "query_rewrite_output_tokens": 15,
+      "query_rewrite_cost_usd": 2.52e-05,
+      "reranker_latency_seconds": 0.718211300089024,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.354385600076057,
+      "embedding_input_tokens": 15,
+      "generation_input_tokens": 1237,
+      "generation_output_tokens": 126,
+      "cost_usd": 0.00228665,
+      "embedding_cost_usd": 3e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00026115
+    },
+    {
+      "question_id": "py-except",
+      "question_type": "paraphrased",
+      "question": "When does an except clause handle an exception in a try statement?",
+      "rewritten_query": "When does an `except` clause handle an exception in a `try` statement in Python?",
+      "gold_answer": "It handles a matching selected exception raised while executing the try suite.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions > 8.3. Handling Exceptions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.7. Defining Clean-up Actions ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/compound_stmts.html",
+          "section": "8. Compound statements ¶ > 8.4. The try statement ¶ > 8.4.1. except clause ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/appendix.html",
+          "section": "16. Appendix ¶ > 16.1. Interactive Mode ¶ > 16.1.1. Error Handling ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/compound_stmts.html",
+          "section": "8. Compound statements ¶ > 8.4. The try statement ¶ > 8.4.2. except* clause ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.3. Handling Exceptions ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "An except clause handles an exception in a try statement when an exception occurs during the execution of the try clause. The search for an exception handler begins, inspecting the except clauses in turn until one is found that matches the exception. If no except clause matches the exception, the search continues in the surrounding code and on the invocation stack [f78a1cee31c1473b87d5af7a].",
+      "answer_correct": true,
+      "latency_seconds": 3.2521681000944227,
+      "retrieval_latency_seconds": 0.5763286000583321,
+      "generation_latency_seconds": 1.6228907000040635,
+      "query_rewrite_latency_seconds": 0.7389392000623047,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 19,
+      "query_rewrite_cost_usd": 2.7450000000000003e-05,
+      "reranker_latency_seconds": 0.5728513000067323,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.31400959996972233,
+      "embedding_input_tokens": 19,
+      "generation_input_tokens": 1595,
+      "generation_output_tokens": 83,
+      "cost_usd": 0.00231688,
+      "embedding_cost_usd": 3.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00028905
+    },
+    {
+      "question_id": "py-raise",
+      "question_type": "exact_identifier",
+      "question": "What is the purpose of Python's raise statement?",
+      "rewritten_query": "Purpose of Python's `raise` statement",
+      "gold_answer": "It forces a specified exception to occur.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions > 8.4. Raising Exceptions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.4. Raising Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/simple_stmts.html",
+          "section": "7. Simple statements ¶ > 7.8. The raise statement ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.5. Exception Chaining ¶"
+        },
+        {
+          "source": "postgresql",
+          "path": "plpgsql-errors-and-messages.html",
+          "section": "41.9. Errors and Messages # > 41.9.1. Reporting Errors and Messages #"
+        },
+        {
+          "source": "python",
+          "path": "reference/executionmodel.html",
+          "section": "4. Execution model ¶ > 4.3. Exceptions ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The purpose of Python's raise statement is to force a specified exception to occur. This can be done by providing either an exception instance or an exception class (which derives from BaseException). If an exception class is provided, it is instantiated automatically. The raise statement can also be used to re-raise the currently handled exception without specifying a new one, which is useful for propagating exceptions up the call stack [75877d31d08d4f81e7dd6a6a][d52e3e851d675ecb20dd8162].",
+      "answer_correct": true,
+      "latency_seconds": 3.8018141001230106,
+      "retrieval_latency_seconds": 0.7541993000777438,
+      "generation_latency_seconds": 1.8962438000598922,
+      "query_rewrite_latency_seconds": 0.7482656000647694,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 8,
+      "query_rewrite_cost_usd": 2.0399999999999998e-05,
+      "reranker_latency_seconds": 0.7334732000017539,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.4031053999206051,
+      "embedding_input_tokens": 8,
+      "generation_input_tokens": 1580,
+      "generation_output_tokens": 115,
+      "cost_usd": 0.00232656,
+      "embedding_cost_usd": 1.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.000306
+    },
+    {
+      "question_id": "py-exception-chain",
+      "question_type": "paraphrased",
+      "question": "How can I preserve the original exception as the cause when raising a different exception?",
+      "rewritten_query": "How to preserve the original exception as the cause when raising a different exception in Python?",
+      "gold_answer": "Raise the new exception using the from clause, for example raise NewError() from original_error.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions > 8.5. Exception Chaining"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Exception context ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.0.html",
+          "section": "What’s New In Python 3.0 ¶ > Changes To Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Base classes ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/simple_stmts.html",
+          "section": "7. Simple statements ¶ > 7.8. The raise statement ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/simple_stmts.html",
+          "section": "7. Simple statements ¶ > 7.8. The raise statement ¶"
+        }
+      ],
+      "recall_at_5": 0.0,
+      "gold_passage_in_top_5": false,
+      "answer": "To preserve the original exception as the cause when raising a different exception, you can use the `from` clause in the `raise` statement. The syntax is as follows:\n\n```python\nraise new_exception from original_exception\n```\n\nIn this case, `original_exception` is the exception you want to preserve as the cause, and it will be set as the `__cause__` attribute of the new exception. This allows you to maintain the context of the original exception while raising a new one. If you want to suppress the original exception's context, you can specify `None` in the `from` clause, which will replace the old exception for display purposes but still keep it available for introspection in the `__context__` attribute [97136cb1351c8a80598feda8].",
+      "answer_correct": true,
+      "latency_seconds": 4.497420800151303,
+      "retrieval_latency_seconds": 0.6259374000364915,
+      "generation_latency_seconds": 2.8684330000542104,
+      "query_rewrite_latency_seconds": 0.6152081000618637,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 110,
+      "query_rewrite_output_tokens": 17,
+      "query_rewrite_cost_usd": 2.67e-05,
+      "reranker_latency_seconds": 0.6219947000499815,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.38784229999873787,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1518,
+      "generation_output_tokens": 165,
+      "cost_usd": 0.00235374,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032669999999999997
+    },
+    {
+      "question_id": "py-user-exceptions",
+      "question_type": "paraphrased",
+      "question": "What class should a custom application exception inherit from?",
+      "rewritten_query": "What class should a custom application exception inherit from in [specific programming language or framework]?",
+      "gold_answer": "A user-defined exception should derive directly or indirectly from Exception.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions > 8.6. User-defined Exceptions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.6. User-defined Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Inheriting from built-in exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/exceptions.html",
+          "section": "Built-in Exceptions ¶ > Base classes ¶"
+        },
+        {
+          "source": "postgresql",
+          "path": "plpython-database.html",
+          "section": "44.6. Database Access # > 44.6.2. Trapping Errors #"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "A custom application exception should typically inherit from the `Exception` class, either directly or indirectly. This is recommended to ensure proper handling of exceptions in Python [ae5277506d559050a5133915].",
+      "answer_correct": true,
+      "latency_seconds": 2.9420644998317584,
+      "retrieval_latency_seconds": 0.6458228999981657,
+      "generation_latency_seconds": 1.0378599999239668,
+      "query_rewrite_latency_seconds": 0.9125698999268934,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 17,
+      "query_rewrite_cost_usd": 2.5799999999999997e-05,
+      "reranker_latency_seconds": 0.6419375999830663,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34581169998273253,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1112,
+      "generation_output_tokens": 43,
+      "cost_usd": 0.00221874,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0001926
+    },
+    {
+      "question_id": "py-finally-cleanup",
+      "question_type": "paraphrased",
+      "question": "Which try-statement clause is intended for cleanup actions that must happen whether or not an exception occurred?",
+      "rewritten_query": "What try-statement clause is intended for cleanup actions that must happen whether or not an exception occurred?",
+      "gold_answer": "The finally clause defines cleanup actions that run regardless of whether an exception occurred.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions > 8.7. Defining Clean-up Actions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.7. Defining Clean-up Actions ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/executionmodel.html",
+          "section": "4. Execution model ¶ > 4.3. Exceptions ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/compound_stmts.html",
+          "section": "8. Compound statements ¶ > 8.4. The try statement ¶ > 8.4.4. finally clause ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Examples and Recipes ¶ > Replacing any use of try-finally and flag variables ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/errors.html",
+          "section": "8. Errors and Exceptions ¶ > 8.3. Handling Exceptions ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The try-statement clause intended for cleanup actions that must happen whether or not an exception occurred is the **finally** clause. This clause is executed as the last task before the try statement completes, regardless of whether an exception was raised or not [5fe9b6045f93b02e1fe8dce3].",
+      "answer_correct": true,
+      "latency_seconds": 3.010814600158483,
+      "retrieval_latency_seconds": 0.6163679000455886,
+      "generation_latency_seconds": 1.2135098000289872,
+      "query_rewrite_latency_seconds": 0.776994900079444,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 114,
+      "query_rewrite_output_tokens": 20,
+      "query_rewrite_cost_usd": 2.91e-05,
+      "reranker_latency_seconds": 0.6115869999630377,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.4039420000044629,
+      "embedding_input_tokens": 20,
+      "generation_input_tokens": 1589,
+      "generation_output_tokens": 67,
+      "cost_usd": 0.00230805,
+      "embedding_cost_usd": 4.0000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00027855
+    },
+    {
+      "question_id": "py-counter",
+      "question_type": "exact_identifier",
+      "question": "What problem does collections.Counter solve?",
+      "rewritten_query": "What problem does `collections.Counter` solve in Python?",
+      "gold_answer": "It provides a convenient way to tally occurrences of hashable objects.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections > Container datatypes > Counter objects"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > Counter objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.8.html",
+          "section": "What’s New In Python 3.8 ¶ > New Features ¶ > Positional-only parameters ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/2.7.html",
+          "section": "What’s New in Python 2.7 ¶ > New and Improved Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > Counter objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/stdtypes.html",
+          "section": "Built-in Types ¶ > Mapping types — dict , frozendict ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `collections.Counter` class solves the problem of counting hashable objects efficiently. It provides a convenient way to tally occurrences of elements in an iterable, allowing users to easily count and retrieve the frequency of items. For example, it can be used to count the occurrences of words in a list or to find the most common elements in a dataset. The Counter behaves like a dictionary but returns zero for missing keys instead of raising a KeyError, making it user-friendly for counting tasks [debf650ca9eed462708f5bd0][439dcfdaac49b35f9bdf0ad2].",
+      "answer_correct": true,
+      "latency_seconds": 4.2593335000565276,
+      "retrieval_latency_seconds": 0.6034441000083461,
+      "generation_latency_seconds": 2.5019740000134334,
+      "query_rewrite_latency_seconds": 0.8060899000847712,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 101,
+      "query_rewrite_output_tokens": 11,
+      "query_rewrite_cost_usd": 2.175e-05,
+      "reranker_latency_seconds": 0.5981867000227794,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3478254999499768,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1639,
+      "generation_output_tokens": 125,
+      "cost_usd": 0.0023428200000000002,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032085
+    },
+    {
+      "question_id": "py-defaultdict",
+      "question_type": "exact_identifier",
+      "question": "What happens when you access a missing key in a collections.defaultdict?",
+      "rewritten_query": "What is the behavior of accessing a missing key in a `collections.defaultdict` in Python?",
+      "gold_answer": "Its default_factory is called to provide a default value, which is inserted for the missing key.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections > Container datatypes > defaultdict objects"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "whatsnew/2.5.html",
+          "section": "What’s New in Python 2.5 ¶ > New, Improved, and Removed Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/2.5.html",
+          "section": "What’s New in Python 2.5 ¶ > Other Language Changes ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/stdtypes.html",
+          "section": "Built-in Types ¶ > Mapping types — dict , frozendict ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > defaultdict objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > defaultdict objects ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "When you access a missing key in a `collections.defaultdict`, the `default_factory` function is called to provide a default value for that key. This default value is then inserted into the dictionary for the requested key and returned. If the `default_factory` is `None`, a `KeyError` is raised instead. This behavior is implemented through the `__missing__()` method, which is invoked when a key is not found during a `__getitem__()` operation [9fe1265177dd01a921bfaefe][616b6fb5fc7d3ad870696794][6cf73b5148cfddd0cad35a68].",
+      "answer_correct": true,
+      "latency_seconds": 4.2707289000973105,
+      "retrieval_latency_seconds": 0.6363272001035511,
+      "generation_latency_seconds": 2.5278608000371605,
+      "query_rewrite_latency_seconds": 0.764044199953787,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 108,
+      "query_rewrite_output_tokens": 19,
+      "query_rewrite_cost_usd": 2.76e-05,
+      "reranker_latency_seconds": 0.6320508000208065,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34249670000281185,
+      "embedding_input_tokens": 19,
+      "generation_input_tokens": 1649,
+      "generation_output_tokens": 137,
+      "cost_usd": 0.00235753,
+      "embedding_cost_usd": 3.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032955
+    },
+    {
+      "question_id": "py-deque",
+      "question_type": "paraphrased",
+      "question": "Which Python container supports efficient appends and pops at both ends?",
+      "rewritten_query": "Python container that supports efficient appends and pops at both ends",
+      "gold_answer": "collections.deque supports fast appends and pops at either end.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections > Container datatypes > deque objects"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > deque objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/datastructures.html",
+          "section": "5. Data Structures ¶ > 5.1. More on Lists ¶ > 5.1.2. Using Lists as Queues ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶"
+        },
+        {
+          "source": "python",
+          "path": "tutorial/stdlib2.html",
+          "section": "11. Brief tour of the standard library — part II ¶ > 11.7. Tools for working with lists ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > deque objects ¶ > deque Recipes ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The Python container that supports efficient appends and pops at both ends is the `deque` (double-ended queue) from the `collections` module. Deques allow for thread-safe, memory-efficient operations with approximately O(1) performance for appends and pops from either side [87ed40b689b7e28b6cd47239].",
+      "answer_correct": true,
+      "latency_seconds": 4.883961699903011,
+      "retrieval_latency_seconds": 1.6210335999494419,
+      "generation_latency_seconds": 2.2828289999160916,
+      "query_rewrite_latency_seconds": 0.6374477000208572,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 12,
+      "query_rewrite_cost_usd": 2.325e-05,
+      "reranker_latency_seconds": 1.613450099946931,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34265140001662076,
+      "embedding_input_tokens": 12,
+      "generation_input_tokens": 1559,
+      "generation_output_tokens": 71,
+      "cost_usd": 0.0022999400000000003,
+      "embedding_cost_usd": 2.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00027644999999999997
+    },
+    {
+      "question_id": "py-chainmap",
+      "question_type": "paraphrased",
+      "question": "When a collections.ChainMap searches for a key, in what order does it search its mappings?",
+      "rewritten_query": "What is the search order for keys in a collections.ChainMap?",
+      "gold_answer": "It searches the mappings from first to last.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections > Container datatypes > ChainMap objects"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > ChainMap objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > ChainMap objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > ChainMap objects ¶ > ChainMap Examples and Recipes ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > ChainMap objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/collections.html",
+          "section": "collections — Container datatypes ¶ > ChainMap objects ¶ > ChainMap Examples and Recipes ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "When a `collections.ChainMap` searches for a key, it searches its mappings in the order they are stored in the list, which is from first to last. The lookups search the underlying mappings successively until the key is found, starting with the first mapping in the chain and proceeding to the last one if necessary [0cfdb88c16995d9cc6609136].",
+      "answer_correct": true,
+      "latency_seconds": 3.4491640999913216,
+      "retrieval_latency_seconds": 0.7370261999312788,
+      "generation_latency_seconds": 1.802719600033015,
+      "query_rewrite_latency_seconds": 0.5957870000274852,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 114,
+      "query_rewrite_output_tokens": 14,
+      "query_rewrite_cost_usd": 2.55e-05,
+      "reranker_latency_seconds": 0.7327806999674067,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.31363129999954253,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1659,
+      "generation_output_tokens": 80,
+      "cost_usd": 0.00232261,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00029685000000000003
+    },
+    {
+      "question_id": "py-contextmanager",
+      "question_type": "exact_identifier",
+      "question": "What does contextlib.contextmanager let a generator function do?",
+      "rewritten_query": "What functionality does contextlib.contextmanager provide for a generator function?",
+      "gold_answer": "It turns a generator function into a context manager usable with the with statement.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib > Utilities for with-statement contexts > Utilities"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "builtins/stdtypes.html",
+          "section": "Built-in Types ¶ > Context Manager Types ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.15.html",
+          "section": "What’s new in Python 3.15 ¶ > Improved modules ¶ > contextlib ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `contextlib.contextmanager` decorator allows a generator function to return a context manager that implements the necessary `__enter__()` and `__exit__()` methods. This means that instead of producing an iterator, the decorated generator function can be used in a `with` statement to manage resources effectively. Additionally, when the generator function is decorated, it keeps the context manager open for the duration of the iteration or await, rather than exiting immediately after the generator or coroutine object is created [80e87472f3a82b21b997902d][0b06a03b72b4764bca1f8979].",
+      "answer_correct": false,
+      "latency_seconds": 3.333926299936138,
+      "retrieval_latency_seconds": 0.6836108999559656,
+      "generation_latency_seconds": 1.5878563000587747,
+      "query_rewrite_latency_seconds": 0.7616913999663666,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.37e-05,
+      "reranker_latency_seconds": 0.6788880999665707,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3007676999550313,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1372,
+      "generation_output_tokens": 130,
+      "cost_usd": 0.00230776,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00028379999999999996
+    },
+    {
+      "question_id": "py-exitstack",
+      "question_type": "paraphrased",
+      "question": "Which contextlib utility is useful when the number of context managers is known only at runtime?",
+      "rewritten_query": "What is the contextlib utility for managing a variable number of context managers at runtime?",
+      "gold_answer": "ExitStack supports a variable number of context managers entered dynamically.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib > Utilities for with-statement contexts > Examples and Recipes > Supporting a variable number of context managers"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Examples and Recipes ¶ > Supporting a variable number of context managers ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/python.html",
+          "section": "Python Runtime Services ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/stdtypes.html",
+          "section": "Built-in Types ¶ > Context Manager Types ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/contextlib.html",
+          "section": "contextlib — Utilities for with -statement contexts ¶ > Utilities ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.3.html",
+          "section": "What’s New In Python 3.3 ¶ > Improved Modules ¶ > contextlib ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The contextlib utility that is useful when the number of context managers is known only at runtime is `ExitStack`. It supports a variable number of context managers and other cleanup operations in a single with statement, accommodating scenarios where the number of context managers may be driven by user input or where some context managers are optional [fa603585187c4b734835f531].",
+      "answer_correct": true,
+      "latency_seconds": 4.092323200078681,
+      "retrieval_latency_seconds": 1.1004629000090063,
+      "generation_latency_seconds": 1.3916324001038447,
+      "query_rewrite_latency_seconds": 1.2032034000148997,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 112,
+      "query_rewrite_output_tokens": 17,
+      "query_rewrite_cost_usd": 2.7e-05,
+      "reranker_latency_seconds": 1.0957194999791682,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3970244999509305,
+      "embedding_input_tokens": 17,
+      "generation_input_tokens": 1235,
+      "generation_output_tokens": 75,
+      "cost_usd": 0.00225759,
+      "embedding_cost_usd": 3.4000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00023025
+    },
+    {
+      "question_id": "py-path-join",
+      "question_type": "paraphrased",
+      "question": "How can pathlib combine a parent path with a child path?",
+      "rewritten_query": "How to use pathlib to combine a parent path with a child path?",
+      "gold_answer": "Use the slash operator on path objects to create a child path, similarly to os.path.join().",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib > Object-oriented filesystem paths > Pure paths > Operators"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.6.html",
+          "section": "What’s New In Python 3.6 ¶ > New Features ¶ > PEP 519: Adding a file system path protocol ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/glob.html",
+          "section": "glob — Unix style pathname pattern expansion ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶ > Corresponding tools ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Operators ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "Pathlib can combine a parent path with a child path using the slash operator (`/`). This operator allows you to create child paths in a manner similar to `os.path.join()`. For example, if you have a parent path and you want to add a child path, you can do it like this:\n\n```python\np = PurePath('/etc')\nchild_path = p / 'init.d' / 'apache2'\n```\n\nThis will result in `PurePosixPath('/etc/init.d/apache2')`. If the argument provided is an absolute path, the previous path is ignored, as shown in the example where combining with an absolute path resets the previous path [0c95ed06c654b5ea8d1f411b][f9706095c4060135dec6774b].",
+      "answer_correct": true,
+      "latency_seconds": 4.884173399885185,
+      "retrieval_latency_seconds": 0.6191787000279874,
+      "generation_latency_seconds": 3.1045793999219313,
+      "query_rewrite_latency_seconds": 0.7979510999284685,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 106,
+      "query_rewrite_output_tokens": 14,
+      "query_rewrite_cost_usd": 2.4299999999999998e-05,
+      "reranker_latency_seconds": 0.614633799996227,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3624642000067979,
+      "embedding_input_tokens": 14,
+      "generation_input_tokens": 1360,
+      "generation_output_tokens": 166,
+      "cost_usd": 0.00232818,
+      "embedding_cost_usd": 2.8e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0003036
+    },
+    {
+      "question_id": "py-path-parts",
+      "question_type": "exact_identifier",
+      "question": "For a pathlib.Path, what do the name, stem, and suffix properties describe?",
+      "rewritten_query": "What do the `name`, `stem`, and `suffix` properties of `pathlib.Path` describe?",
+      "gold_answer": "They describe the final path component, the filename without its suffix, and the final suffix, respectively.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib > Object-oriented filesystem paths > Pure paths > Methods and properties"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > Methods and properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/zipfile.html",
+          "section": "zipfile — Work with ZIP archives ¶ > Path objects ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶ > Corresponding tools ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶ > General properties ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Concrete paths ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `name`, `stem`, and `suffix` properties of a `pathlib.Path` describe different parts of a file path:\n\n- **name**: This property returns the final component of the path, which includes the file name and its extension.\n- **stem**: This property returns the final path component without its suffix (file extension). For example, if the path is `/srv/holy/grail.tar.gz`, the stem would be `grail.tar` [ba7265ce68906e6c1e0d5f34].\n- **suffix**: This property returns the last dot-separated portion of the final component, commonly referred to as the file extension. For example, in the path `/srv/holy/grail.tar.gz`, the suffix would be `.gz` [9a8cca187f9f068f536425b5].",
+      "answer_correct": true,
+      "latency_seconds": 4.258291600039229,
+      "retrieval_latency_seconds": 0.7864603999769315,
+      "generation_latency_seconds": 2.184098600060679,
+      "query_rewrite_latency_seconds": 0.943049699999392,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 111,
+      "query_rewrite_output_tokens": 22,
+      "query_rewrite_cost_usd": 2.9849999999999997e-05,
+      "reranker_latency_seconds": 0.7825812998926267,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.34468290000222623,
+      "embedding_input_tokens": 22,
+      "generation_input_tokens": 1674,
+      "generation_output_tokens": 177,
+      "cost_usd": 0.00238759,
+      "embedding_cost_usd": 4.4e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0003573
+    },
+    {
+      "question_id": "py-path-iterdir",
+      "question_type": "paraphrased",
+      "question": "How do I iterate over the immediate children of a directory with pathlib?",
+      "rewritten_query": "Iterate over immediate children of a directory using `pathlib` in Python.",
+      "gold_answer": "Call Path.iterdir(); it yields path objects for the directory entries.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib > Object-oriented filesystem paths > Concrete paths > Reading directories"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Concrete paths ¶ > Reading directories ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Basic use ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the os and os.path modules ¶ > Corresponding tools ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Concrete paths ¶ > Creating files and directories ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pure paths ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "To iterate over the immediate children of a directory using `pathlib`, you can use the `iterdir()` method of a `Path` object that points to the directory. Here is an example:\n\n```python\nfrom pathlib import Path\n\np = Path('your_directory_path')\nfor child in p.iterdir():\n    print(child)\n```\n\nThis will yield `Path` objects for each child in the directory, excluding the special entries `.` and `..` [b0fb2102567a71d1fac8e754].",
+      "answer_correct": true,
+      "latency_seconds": 3.5295945000834763,
+      "retrieval_latency_seconds": 0.9854637000244111,
+      "generation_latency_seconds": 1.4321682000299916,
+      "query_rewrite_latency_seconds": 0.7763716999907047,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 108,
+      "query_rewrite_output_tokens": 16,
+      "query_rewrite_cost_usd": 2.5799999999999997e-05,
+      "reranker_latency_seconds": 0.9716815000865608,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.335590900038369,
+      "embedding_input_tokens": 16,
+      "generation_input_tokens": 1707,
+      "generation_output_tokens": 109,
+      "cost_usd": 0.00234757,
+      "embedding_cost_usd": 3.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00032145
+    },
+    {
+      "question_id": "py-path-glob",
+      "question_type": "exact_identifier",
+      "question": "In pathlib glob patterns, what does ** match?",
+      "rewritten_query": "What does the ** pattern match in pathlib glob patterns?",
+      "gold_answer": "It matches an entire path segment, including zero or more path segments when used recursively.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib > Object-oriented filesystem paths > Pattern language"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pattern language ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Comparison to the glob module ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/pathlib.html",
+          "section": "pathlib — Object-oriented filesystem paths ¶ > Pattern language ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/glob.html",
+          "section": "glob — Unix style pathname pattern expansion ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/glob.html",
+          "section": "glob — Unix style pathname pattern expansion ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "In pathlib glob patterns, the `**` wildcard matches any number of file or directory segments, including zero. This means it enables recursive globbing, allowing it to match paths at any depth in the directory structure. For example, the pattern `**/*` matches any path with at least one segment, while `**/*.py` matches any path with a final segment ending in `.py` [4736b23debd5169d85e12ebd].",
+      "answer_correct": true,
+      "latency_seconds": 3.283429800067097,
+      "retrieval_latency_seconds": 0.5972860000329092,
+      "generation_latency_seconds": 1.7197147000115365,
+      "query_rewrite_latency_seconds": 0.6441407999955118,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 104,
+      "query_rewrite_output_tokens": 11,
+      "query_rewrite_cost_usd": 2.22e-05,
+      "reranker_latency_seconds": 0.5926216000225395,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3222883000271395,
+      "embedding_input_tokens": 11,
+      "generation_input_tokens": 1522,
+      "generation_output_tokens": 95,
+      "cost_usd": 0.00230772,
+      "embedding_cost_usd": 2.2e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00028529999999999994
+    },
+    {
+      "question_id": "py-typing-runtime",
+      "question_type": "paraphrased",
+      "question": "Does Python enforce a function's type annotations when the function runs?",
+      "rewritten_query": "Does Python enforce type annotations for functions at runtime?",
+      "gold_answer": "No. Type annotations are not enforced by the Python runtime.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing > Support for type hints"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing — Support for type hints ¶"
+        },
+        {
+          "source": "python",
+          "path": "builtins/stdtypes.html",
+          "section": "Built-in Types ¶ > Type Annotation Types — Generic Alias , Union ¶ > Generic Alias Type ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.5.html",
+          "section": "What’s New In Python 3.5 ¶ > New Features ¶ > PEP 484 - Type Hints ¶"
+        },
+        {
+          "source": "python",
+          "path": "reference/compound_stmts.html",
+          "section": "8. Compound statements ¶ > 8.11. Annotations ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.11.html",
+          "section": "What’s New In Python 3.11 ¶ > Improved Modules ¶ > typing ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "No, Python does not enforce a function's type annotations when the function runs. The Python runtime does not perform any automatic type checking based on these annotations. Instead, type annotations can be utilized by third-party tools such as type checkers, IDEs, and linters for static analysis, but they do not affect the runtime behavior of the code [63b91e24f3f694cf621aa7f6][78621d161105d67fb853e14b][d403110ad99635424d30f0ae].",
+      "answer_correct": true,
+      "latency_seconds": 3.5073819999815896,
+      "retrieval_latency_seconds": 0.7227246999973431,
+      "generation_latency_seconds": 1.763072499888949,
+      "query_rewrite_latency_seconds": 0.691861700033769,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 107,
+      "query_rewrite_output_tokens": 10,
+      "query_rewrite_cost_usd": 2.205e-05,
+      "reranker_latency_seconds": 0.7187896999530494,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3297231000615284,
+      "embedding_input_tokens": 10,
+      "generation_input_tokens": 1590,
+      "generation_output_tokens": 112,
+      "cost_usd": 0.00232795,
+      "embedding_cost_usd": 2.0000000000000002e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0003057
+    },
+    {
+      "question_id": "py-newtype",
+      "question_type": "exact_identifier",
+      "question": "What is typing.NewType intended to create?",
+      "rewritten_query": "What is the purpose of `typing.NewType` in Python?",
+      "gold_answer": "It creates a distinct type for static type checking, such as a UserId based on int.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing > Support for type hints > NewType"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "whatsnew/3.6.html",
+          "section": "What’s New In Python 3.6 ¶ > Improved Modules ¶ > typing ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing — Support for type hints ¶ > NewType ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing — Support for type hints ¶ > Module contents ¶ > Special typing primitives ¶ > Other special directives ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/typing.html",
+          "section": "typing — Support for type hints ¶ > NewType ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/3.6.html",
+          "section": "What’s New In Python 3.6 ¶ > Improved Modules ¶ > typing ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `typing.NewType` is intended to create lightweight distinct types for annotations. It allows you to define a new type that is treated as a subclass of an existing type by static type checkers, which helps in catching logical errors in your code. For example, you can create a distinct type for user IDs that is based on an integer, ensuring that only valid user IDs are used in specific contexts, while still allowing all operations of the original type at runtime [6926ac9208ea7e35ec72a0e6][c4e9a22ec115473b7cc9da38].",
+      "answer_correct": true,
+      "latency_seconds": 4.417067100177519,
+      "retrieval_latency_seconds": 0.6556755000492558,
+      "generation_latency_seconds": 2.564625700004399,
+      "query_rewrite_latency_seconds": 0.8794286000775173,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 103,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.325e-05,
+      "reranker_latency_seconds": 0.6516380000393838,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.3173373000463471,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 1404,
+      "generation_output_tokens": 125,
+      "cost_usd": 0.00230911,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.0002856
+    },
+    {
+      "question_id": "py-itertools-chain",
+      "question_type": "exact_identifier",
+      "question": "What does itertools.chain do?",
+      "rewritten_query": "What is the functionality of `itertools.chain` in Python?",
+      "gold_answer": "It returns an iterator that yields elements from each input iterable in sequence.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/itertools.html",
+          "section": "itertools > Functions creating iterators for efficient looping > Itertool Functions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "whatsnew/2.6.html",
+          "section": "What’s New in Python 2.6 ¶ > New and Improved Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "whatsnew/2.6.html",
+          "section": "What’s New in Python 2.6 ¶ > New and Improved Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/itertools.html",
+          "section": "itertools — Functions creating iterators for efficient looping ¶ > Itertool Functions ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/functional.html",
+          "section": "Functional Programming HOWTO ¶ > The itertools module ¶ > Creating new iterators ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/functional.html",
+          "section": "Functional Programming HOWTO ¶ > The itertools module ¶ > Creating new iterators ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `itertools.chain` function takes an arbitrary number of iterables as input and returns an iterator that yields elements from the first iterable until it is exhausted, then proceeds to the next iterable, and so on, until all of the iterables have been exhausted. This effectively combines multiple data sources into a single iterator. Additionally, there is an alternate constructor, `itertools.chain.from_iterable`, which takes a single iterable that yields other iterables and chains them together lazily [07bd48c8b5b6cc941827d57d][bb4aba62600a5e6ca366bc00][72a5b94c482e2d899863bfc6].",
+      "answer_correct": true,
+      "latency_seconds": 4.761445300187916,
+      "retrieval_latency_seconds": 0.8249259000876918,
+      "generation_latency_seconds": 2.8492891000350937,
+      "query_rewrite_latency_seconds": 0.7303907000459731,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 100,
+      "query_rewrite_output_tokens": 13,
+      "query_rewrite_cost_usd": 2.2800000000000002e-05,
+      "reranker_latency_seconds": 0.8209753000410274,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.35683960001915693,
+      "embedding_input_tokens": 13,
+      "generation_input_tokens": 2103,
+      "generation_output_tokens": 143,
+      "cost_usd": 0.0024243100000000003,
+      "embedding_cost_usd": 2.6e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00040125
+    },
+    {
+      "question_id": "py-itertools-groupby",
+      "question_type": "paraphrased",
+      "question": "Does itertools.groupby collect every matching key in an unsorted input, or only adjacent runs?",
+      "rewritten_query": "Does `itertools.groupby` collect every matching key in an unsorted input or only adjacent runs?",
+      "gold_answer": "It groups consecutive elements with the same key; it does not collect separated runs into one group.",
+      "gold_passages": [
+        {
+          "source": "python",
+          "path": "library/itertools.html",
+          "section": "itertools > Functions creating iterators for efficient looping > Itertool Functions"
+        }
+      ],
+      "mode": "hybrid_reranked_query_rewritten",
+      "retrieved_passages": [
+        {
+          "source": "python",
+          "path": "whatsnew/2.4.html",
+          "section": "What’s New in Python 2.4 ¶ > New, Improved, and Deprecated Modules ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/functional.html",
+          "section": "Functional Programming HOWTO ¶ > The itertools module ¶ > Grouping elements ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/itertools.html",
+          "section": "itertools — Functions creating iterators for efficient looping ¶ > Itertool Functions ¶"
+        },
+        {
+          "source": "python",
+          "path": "howto/functional.html",
+          "section": "Functional Programming HOWTO ¶ > The itertools module ¶ > Grouping elements ¶"
+        },
+        {
+          "source": "python",
+          "path": "library/itertools.html",
+          "section": "itertools — Functions creating iterators for efficient looping ¶ > Itertool Functions ¶"
+        }
+      ],
+      "recall_at_5": 1.0,
+      "gold_passage_in_top_5": true,
+      "answer": "The `itertools.groupby` function collects only adjacent runs of matching keys from the input iterable. It does not collect every matching key in an unsorted input; instead, it groups consecutive elements that have the same key value. This behavior is highlighted in the context, which states that `groupby()` collects all the consecutive elements from the underlying iterable that have the same key value [ae533ede2ac20e457aae36d2].",
+      "answer_correct": true,
+      "latency_seconds": 3.2477518999949098,
+      "retrieval_latency_seconds": 0.6452149000251666,
+      "generation_latency_seconds": 1.6169885999988765,
+      "query_rewrite_latency_seconds": 0.6618071999400854,
+      "query_rewrite_model": "openai/gpt-4o-mini",
+      "query_rewrite_input_tokens": 112,
+      "query_rewrite_output_tokens": 20,
+      "query_rewrite_cost_usd": 2.8800000000000002e-05,
+      "reranker_latency_seconds": 0.6417033000616357,
+      "reranker_model": "cohere/rerank-v3.5",
+      "embedding_latency_seconds": 0.32374120003078133,
+      "embedding_input_tokens": 20,
+      "generation_input_tokens": 1744,
+      "generation_output_tokens": 89,
+      "cost_usd": 0.0023442000000000003,
+      "embedding_cost_usd": 4.0000000000000003e-07,
+      "reranker_cost_usd": 0.002,
+      "generation_cost_usd": 0.00031499999999999996
+    }
+  ]
+}
