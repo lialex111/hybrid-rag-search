@@ -56,3 +56,51 @@ def test_chunks_round_trip_and_vector_search_respects_filters(monkeypatch):
 
     loaded_ids = {chunk.chunk_id for chunk in store.load_document_chunks()}
     assert python_chunk.chunk_id not in loaded_ids
+
+
+def test_global_daily_request_limit_and_utc_reset(monkeypatch):
+    monkeypatch.setattr(store, "get_database_url", lambda: DATABASE_URL)
+    store.initialize_database()
+
+    with psycopg.connect(DATABASE_URL) as connection:
+        original = connection.execute(
+            "SELECT quota_day, request_count FROM api_daily_usage WHERE singleton = true"
+        ).fetchone()
+        try:
+            connection.execute(
+                """
+                UPDATE api_daily_usage
+                SET quota_day = (clock_timestamp() AT TIME ZONE 'UTC')::date,
+                    request_count = %s
+                WHERE singleton = true
+                """,
+                (store.DAILY_REQUEST_LIMIT - 1,),
+            )
+            connection.commit()
+            assert store.reserve_daily_request() is True
+            assert store.reserve_daily_request() is False
+
+            connection.execute(
+                """
+                UPDATE api_daily_usage
+                SET quota_day = (clock_timestamp() AT TIME ZONE 'UTC')::date - 1,
+                    request_count = %s
+                WHERE singleton = true
+                """,
+                (store.DAILY_REQUEST_LIMIT,),
+            )
+            connection.commit()
+            assert store.reserve_daily_request() is True
+            assert connection.execute(
+                "SELECT request_count FROM api_daily_usage WHERE singleton = true"
+            ).fetchone()[0] == 1
+        finally:
+            connection.execute(
+                """
+                UPDATE api_daily_usage
+                SET quota_day = %s, request_count = %s
+                WHERE singleton = true
+                """,
+                original,
+            )
+            connection.commit()

@@ -12,6 +12,9 @@ from rag_search.ingestion.embeddings import EMBEDDING_DIMENSIONS
 from rag_search.retrieval.filters import RetrievalFilters
 
 
+DAILY_REQUEST_LIMIT = 100
+
+
 def get_database_url() -> str:
     database_url = get_settings().database_url
     if database_url is None or not database_url.get_secret_value().strip():
@@ -49,6 +52,54 @@ def initialize_database() -> None:
             WITH (m = 16, ef_construction = 64)
             """
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS api_daily_usage (
+                singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+                quota_day date,
+                request_count integer NOT NULL CHECK (request_count >= 0)
+            )
+            """
+        )
+        connection.execute(
+            """
+            INSERT INTO api_daily_usage (singleton, quota_day, request_count)
+            VALUES (true, NULL, 0)
+            ON CONFLICT (singleton) DO NOTHING
+            """
+        )
+
+
+def reserve_daily_request() -> bool:
+    with psycopg.connect(
+        get_database_url(),
+        connect_timeout=10,
+        autocommit=True,
+    ) as connection:
+        row = connection.execute(
+            """
+            INSERT INTO api_daily_usage AS usage_row (
+                singleton, quota_day, request_count
+            )
+            VALUES (
+                true,
+                (clock_timestamp() AT TIME ZONE 'UTC')::date,
+                1
+            )
+            ON CONFLICT (singleton) DO UPDATE
+            SET quota_day = EXCLUDED.quota_day,
+                request_count = CASE
+                    WHEN usage_row.quota_day IS DISTINCT FROM EXCLUDED.quota_day
+                        THEN 1
+                    ELSE usage_row.request_count + 1
+                END
+            WHERE usage_row.quota_day IS DISTINCT FROM EXCLUDED.quota_day
+               OR usage_row.request_count < %s
+            RETURNING singleton
+            """,
+            (DAILY_REQUEST_LIMIT,),
+        ).fetchone()
+    return row is not None
 
 
 def get_connection() -> Iterator[Connection]:

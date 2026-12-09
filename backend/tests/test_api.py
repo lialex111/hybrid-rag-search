@@ -1,10 +1,12 @@
 import json
 from types import SimpleNamespace
 
+import psycopg
 import pytest
 from openai import APIConnectionError
 import httpx2
 
+from rag_search import store
 from rag_search.api import app as api_module
 from rag_search.api.generation import CitationFilter
 from rag_search.retrieval.filters import RetrievalFilters
@@ -127,6 +129,33 @@ def test_search_maps_embedding_failure_to_bad_gateway(client):
     assert response.status_code == 502
 
 
+@pytest.mark.parametrize("path", ["/api/search", "/api/chat/stream"])
+def test_post_routes_reject_requests_after_global_daily_limit(client, monkeypatch, path):
+    monkeypatch.setattr(store, "reserve_daily_request", lambda: False)
+
+    response = client.post(path, json={"query": "x"})
+
+    assert response.status_code == 429
+    assert response.json() == {
+        "detail": "Daily limit reached. Try again after midnight UTC."
+    }
+
+
+def test_post_routes_fail_closed_when_global_daily_limit_is_unavailable(
+    client,
+    monkeypatch,
+):
+    def unavailable():
+        raise psycopg.OperationalError("database unavailable")
+
+    monkeypatch.setattr(store, "reserve_daily_request", unavailable)
+
+    response = client.post("/api/search", json={"query": "x"})
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Daily request limit is unavailable."}
+
+
 @pytest.mark.parametrize(
     "payload",
     [{"query": "   "}, {"query": "x", "mode": "fuzzy"}, {"query": "x", "k": 11}, {"query": "x", "extra": 1}],
@@ -236,6 +265,21 @@ def test_cors_allows_vite_dev_origin(client):
     )
 
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_allows_production_frontend_origin(client):
+    response = client.options(
+        "/api/chat/stream",
+        headers={
+            "Origin": "https://hybrid-rag-search-xi.vercel.app",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+
+    assert (
+        response.headers["access-control-allow-origin"]
+        == "https://hybrid-rag-search-xi.vercel.app"
+    )
 
 
 def test_citation_filter_holds_split_ids_and_drops_unknown_ones():

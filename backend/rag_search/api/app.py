@@ -2,6 +2,7 @@ from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import asynccontextmanager
 import json
+import logging
 import time
 
 import psycopg
@@ -39,6 +40,7 @@ NO_RESULTS_MESSAGE = (
     "No matching documentation was found for this question. Try rephrasing "
     "it or removing the source filter."
 )
+logger = logging.getLogger(__name__)
 
 
 def summarize_sources(chunks: list[DocumentChunk]) -> list[SourceSummary]:
@@ -64,7 +66,10 @@ app = FastAPI(title="Hybrid RAG Search", lifespan=lifespan)
 app.add_middleware(RequestDeadlineMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://hybrid-rag-search-xi.vercel.app",
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -83,6 +88,22 @@ def get_searcher(request: Request) -> Searcher:
     return run
 
 
+def enforce_global_daily_limit() -> None:
+    try:
+        allowed = store.reserve_daily_request()
+    except (psycopg.Error, RuntimeError) as exc:
+        logger.error("Global daily quota check failed: %s", type(exc).__name__)
+        raise HTTPException(
+            status_code=503,
+            detail="Daily request limit is unavailable.",
+        ) from exc
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Daily limit reached. Try again after midnight UTC.",
+        )
+
+
 def _sse_event(event: str, data: object) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
@@ -98,7 +119,11 @@ def sources(request: Request) -> list[SourceSummary]:
     return request.app.state.sources
 
 
-@app.post("/api/search", response_model=SearchResponse)
+@app.post(
+    "/api/search",
+    response_model=SearchResponse,
+    dependencies=[Depends(enforce_global_daily_limit)],
+)
 def search_documents(
     body: SearchRequest,
     connection: psycopg.Connection = Depends(store.get_connection),
@@ -116,7 +141,10 @@ def search_documents(
     return SearchResponse.from_result(result)
 
 
-@app.post("/api/chat/stream")
+@app.post(
+    "/api/chat/stream",
+    dependencies=[Depends(enforce_global_daily_limit)],
+)
 def chat_stream(
     body: SearchRequest,
     connection: psycopg.Connection = Depends(store.get_connection),

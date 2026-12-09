@@ -210,6 +210,12 @@ filters.
 
 If something fails, the stream sends an `error` event instead.
 
+The two `POST` endpoints share a global limit of 100 requests per UTC day.
+The counter is stored atomically in PostgreSQL, so it applies across Cloud Run
+instances. When the limit is reached, these endpoints return `429` until
+midnight UTC. Health and source-listing `GET` requests are not counted; there
+is no per-IP limit.
+
 ## Configuration
 
 Set these in the repository-root `.env` file or in the environment:

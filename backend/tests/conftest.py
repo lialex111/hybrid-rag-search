@@ -58,6 +58,7 @@ def startup_chunks():
 def client(monkeypatch, fake_llm_client, test_settings, startup_chunks):
     monkeypatch.setattr(store, "initialize_database", lambda: None)
     monkeypatch.setattr(store, "load_document_chunks", lambda: list(startup_chunks))
+    monkeypatch.setattr(store, "reserve_daily_request", lambda: True)
     for module in (api_module, generation, providers, request_context):
         monkeypatch.setattr(module, "get_settings", lambda: test_settings)
     api_module.app.dependency_overrides[api_module.get_client] = (
