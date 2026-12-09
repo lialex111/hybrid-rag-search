@@ -41,6 +41,8 @@ def test_settings():
         _env_file=None,
         openrouter_api_key="test-key",
         database_url="postgresql://test@localhost/test",
+        # Pinned so cost assertions do not depend on the configured default.
+        chat_model="openai/gpt-4o-mini",
         max_retries=0,
         request_timeout_seconds=5,
     )
