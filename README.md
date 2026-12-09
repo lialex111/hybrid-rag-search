@@ -1,0 +1,246 @@
+# hybrid-rag-search
+
+Retrieval-augmented question answering over the Python and PostgreSQL 18
+documentation. A query goes through LLM query rewriting, BM25 and vector
+search fused with reciprocal rank fusion, and Cohere reranking. Then a model
+streams an answer that cites the retrieved passages. A React demo site shows
+every stage: the rewritten query, per-stage timings, where each passage ranked
+in BM25 and vector search, its rerank score, and which passages the answer
+cited.
+
+## How it works
+
+```
+question
+  │
+  ├─ 1. Rewrite      LLM rewrites it as a standalone search query
+  │                  (exact identifiers such as work_mem are preserved)
+  ├─ 2. Embed        text-embedding-3-small, 1,536 dimensions
+  ├─ 3. Retrieve     BM25 top 50  ┐
+  │                  pgvector top 50 (HNSW, cosine)  ┘─ RRF (k = 60)
+  ├─ 4. Rerank       Cohere Rerank 3.5 reorders the 50 candidates → top 5
+  └─ 5. Answer       streamed over SSE; citations are checked against
+                     the retrieved chunk IDs while streaming
+```
+
+- **BM25** runs in memory with `bm25s`. The API rebuilds the index from
+  PostgreSQL at startup.
+- **Vector search** uses pgvector with an HNSW cosine index. When a filter is
+  set, it uses iterative scans so that enough matching rows survive.
+- **Hybrid** fuses the two ranked lists with reciprocal rank fusion. Each hit
+  keeps its BM25 rank and vector rank so the UI can show where it came from.
+- **Reranking** and **query rewriting** are on by default and can be turned
+  off for each request. If either one fails, the request falls back to the
+  retrieval order or the original query and returns a warning instead of an
+  error.
+- **Metadata filters** (source, section, version) apply only when the caller
+  sets them. The rewriter also suggests filters, but they are ignored on
+  purpose: in evaluation they did not improve recall.
+- Model calls go through OpenRouter, with deadline-aware retries for 429, 5xx,
+  timeout and connection errors. A stream is never retried after its first
+  token.
+
+## Results
+
+These numbers come from the predecessor learning project, run on the same
+retrieval code with the bundled 100-question eval set (50 tuning, 50 held
+out). Recall@5 counts a question as a hit when a labelled gold passage
+appears in the top five results.
+
+| Configuration | Recall@5 | 95% bootstrap CI | Est. cost per query |
+|---|---:|---:|---:|
+| Hybrid | 0.845 | [0.770, 0.910] | $0.00028 |
+| Hybrid + rerank | **0.950** | [0.905, 0.985] | $0.00228 |
+
+The paired gain from reranking was +0.105 Recall@5, with a 95% CI of
+[+0.045, +0.170]. Query rewriting added about 1 s and changed recall on one
+of the 50 tuning questions. It is kept because it helps with vague, wordy
+questions.
+
+To reproduce these numbers in this repository, run the eval described below.
+
+## Setup
+
+Requirements: Python 3.10+, Node.js 20+, and either Docker or PostgreSQL with
+the pgvector extension.
+
+From the repository root:
+
+```powershell
+Copy-Item .env.example .env   # then set OPENROUTER_API_KEY
+docker compose up -d db
+```
+
+Compose runs PostgreSQL 16 with pgvector, creates the `rag_search` database,
+and publishes it on `localhost:5432`. If a local PostgreSQL already uses that
+port, change the port mapping. To use your own PostgreSQL instead, create a
+database with pgvector installed and set `DATABASE_URL` in `.env`.
+
+Set up the backend:
+
+```powershell
+Set-Location backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+## Ingest the documentation
+
+From `backend/`. Ingestion makes embedding API calls and may incur charges.
+
+```powershell
+python -m rag_search.ingestion.download_corpora
+python -m rag_search.ingestion.runner --replace
+```
+
+Downloaded HTML is stored in `backend/data/corpus/`, which is gitignored. The
+runner splits each page into chunks under its headings, embeds them in
+batches, and stores each chunk's text, source, section, version, path, and
+vector in the `document_chunks` table. `--replace` clears existing chunks
+first, in the same transaction.
+
+## Run the demo
+
+Start the API from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn rag_search.api.app:app --reload
+```
+
+In a second terminal, start the site from `frontend/`:
+
+```powershell
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173/`. The Vite dev server proxies `/api` to
+`http://localhost:8000`.
+
+To run the API in Docker instead (from the repository root):
+
+```powershell
+docker compose up --build api
+```
+
+## Evaluate
+
+From `backend/`, with the corpus ingested. Each run makes live embedding,
+rewrite, and rerank calls.
+
+```powershell
+python -m rag_search.evaluation.run                       # all 100 questions, all configs
+python -m rag_search.evaluation.run --cohort held_out     # the 50 held-out questions only
+python -m rag_search.evaluation.run --config hybrid --config hybrid+rerank --limit 10
+```
+
+The configurations are `bm25`, `vector`, `hybrid`, `hybrid+rerank`, and
+`hybrid+rerank+rewrite`. The runner first checks that every gold passage
+exists in the ingested corpus. It then writes per-question results and a
+summary to `backend/results/eval_<cohort>.json`: mean Recall@5 with a 10,000-
+resample bootstrap CI, P50/P95 retrieval latency, and estimated cost per
+query.
+
+Gold passages in `backend/data/retrieval_eval.json` are labelled by source,
+page path, and section heading rather than chunk ID, so the labels still work
+after re-chunking. Keep the `seed` and `held_out` cohorts separate when
+checking whether a tuning change generalises.
+
+## Test
+
+From `backend/`:
+
+```powershell
+python -m pytest
+```
+
+The tests mock the model provider and the database, so they need no API key.
+The PostgreSQL round-trip test runs only when `TEST_DATABASE_URL` is set. To
+run the whole suite against the Compose database:
+
+```powershell
+docker compose run --build --rm api pytest
+```
+
+For the frontend, from `frontend/`:
+
+```powershell
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the backend tests against a real pgvector service, plus
+the frontend lint and build, on every push and pull request.
+
+## API
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Status and number of loaded chunks |
+| `GET` | `/api/sources` | Chunk counts per source and version |
+| `POST` | `/api/search` | Run the retrieval pipeline and return ranked hits as JSON |
+| `POST` | `/api/chat/stream` | Run retrieval, then stream a cited answer as server-sent events |
+
+Both `POST` endpoints accept:
+
+```json
+{
+  "query": "Which PostgreSQL index types support range queries?",
+  "mode": "hybrid",
+  "rerank": true,
+  "rewrite": true,
+  "k": 5,
+  "source": "postgresql",
+  "version": "18"
+}
+```
+
+Only `query` is required. `mode` is `bm25`, `vector`, or `hybrid`, and `k`
+can be 1–10. `source`, `section`, and `version` are optional exact-match
+filters.
+
+`/api/chat/stream` emits these events in order:
+
+1. `retrieval`: the same payload as `/api/search`.
+2. `token`: answer text. Citations are 24-character chunk IDs in brackets.
+3. `citations`: the cited chunks that were actually retrieved, with their
+   rank.
+4. `done`: token usage, time to first token, total time, and estimated cost.
+
+If something fails, the stream sends an `error` event instead.
+
+## Configuration
+
+Set these in the repository-root `.env` file or in the environment:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `OPENROUTER_API_KEY` | (none) | Required for chat, embeddings, rewriting, and reranking |
+| `DATABASE_URL` | (none) | Required for the API, ingestion, and eval |
+| `CHAT_MODEL` | `openai/gpt-6-luna` | Answer generation |
+| `REWRITE_MODEL` | `openai/gpt-4o-mini` | Query rewriting |
+| `RERANK_MODEL` | `cohere/rerank-v3.5` | Reranking |
+| `LLM_TIMEOUT_SECONDS` | `30` | Timeout for each provider call |
+| `REQUEST_TIMEOUT_SECONDS` | `60` | Overall deadline for each API request |
+| `MAX_RETRIES` | `2` | Retries for transient provider errors |
+
+Costs are estimates. They are calculated from the provider-reported token
+usage and the prices in `rag_search/models.py`, plus a flat estimate for each
+rerank call.
+
+## Project layout
+
+```
+backend/
+  rag_search/
+    config.py, providers.py, models.py, request_context.py, store.py
+    ingestion/    download, heading-aware chunking, batched embeddings, runner
+    retrieval/    bm25, retriever (vector + RRF), reranker, query_rewriter, pipeline
+    evaluation/   eval set + Recall@k matching, eval runner
+    api/          FastAPI app, request/response schemas, grounded generation
+  data/retrieval_eval.json
+  tests/
+frontend/         Vite + React + TypeScript demo site
+docker-compose.yml
+```

@@ -1,0 +1,16 @@
+.env
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded documentation corpora
+backend/data/corpus/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.local
