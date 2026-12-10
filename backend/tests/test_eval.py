@@ -1,8 +1,9 @@
+import argparse
 import json
 
 import pytest
 
-from rag_search.evaluation import run
+from rag_search.evaluation import compare, run
 from rag_search.evaluation.eval_set import (
     load_evaluation_set,
     recall_at_k,
@@ -112,3 +113,111 @@ def test_evaluate_scores_each_config_per_question():
     assert results["summary"]["hybrid+rerank"]["recall_at_5"] == 0.5
     assert results["summary"]["hybrid+rerank"]["any_gold_in_top_5"] == 1
     assert len(results["records"]["hybrid"]) == 2
+
+
+def _record(question_id, recall, latency_ms=100.0, cost_usd=0.001, cohort="seed"):
+    return {
+        "question_id": question_id,
+        "cohort": cohort,
+        "recall_at_5": recall,
+        "latency_ms": latency_ms,
+        "cost_usd": cost_usd,
+    }
+
+
+def test_compare_records_counts_paired_outcomes():
+    baseline = [
+        _record("a", 0.0, latency_ms=100.0),
+        _record("b", 1.0, latency_ms=100.0),
+        _record("c", 0.5, latency_ms=100.0),
+        _record("d", 1.0, latency_ms=100.0),
+    ]
+    candidate = [
+        _record("d", 1.0, latency_ms=100.0),
+        _record("c", 1.0, latency_ms=150.0),
+        _record("b", 0.5, latency_ms=50.0),
+        _record("a", 1.0, latency_ms=300.0),
+    ]
+
+    comparison = run.compare_records(baseline, candidate)
+
+    recall = comparison["recall_at_5"]
+    assert comparison["questions"] == 4
+    assert (recall["wins"], recall["losses"], recall["ties"]) == (2, 1, 1)
+    assert recall["mean_difference"] == pytest.approx(0.25)
+    low, high = recall["difference_ci_95"]
+    assert low <= 0.25 <= high
+    # Lower latency is better, so only question b is a latency win.
+    latency = comparison["latency_ms"]
+    assert (latency["wins"], latency["losses"], latency["ties"]) == (1, 2, 1)
+    assert "difference_ci_95" not in latency
+    outcomes = {row["question_id"]: row["outcome"] for row in comparison["per_question"]}
+    assert outcomes == {"a": "win", "b": "loss", "c": "win", "d": "tie"}
+
+
+def test_compare_records_rejects_unpaired_questions():
+    with pytest.raises(ValueError, match="same question IDs"):
+        run.compare_records([_record("a", 1.0)], [_record("b", 1.0)])
+    with pytest.raises(ValueError, match="cohort"):
+        run.compare_records(
+            [_record("a", 1.0, cohort="seed")],
+            [_record("a", 1.0, cohort="held_out")],
+        )
+    with pytest.raises(ValueError, match="repeat"):
+        run.compare_records([_record("a", 1.0), _record("a", 0.0)], [_record("a", 1.0)])
+
+
+def test_compare_records_reproduces_published_rerank_gain():
+    path = run.RESULTS_DIR / "reranker_all_baseline.json"
+    if not path.exists():
+        pytest.skip("Committed results are not available (the Docker image omits them).")
+    legacy =json.loads(path.read_text(encoding="utf-8"))["records"]
+
+    def records_for(mode):
+        return [
+            _record(
+                row["question_id"],
+                row["recall_at_5"],
+                latency_ms=row["latency_seconds"] * 1000,
+                cost_usd=row["cost_usd"],
+                cohort=row["cohort"],
+            )
+            for row in legacy
+            if row["mode"] == mode
+        ]
+
+    comparison = run.compare_records(records_for("hybrid"), records_for("hybrid_reranked"))
+
+    recall = comparison["recall_at_5"]
+    assert (recall["wins"], recall["losses"], recall["ties"]) == (11, 1, 88)
+    assert recall["mean_difference"] == pytest.approx(0.105)
+    assert recall["difference_ci_95"] == pytest.approx([0.045, 0.17])
+
+
+def test_compare_configs_labels_each_pair():
+    records = {
+        "hybrid": [_record("a", 0.0)],
+        "hybrid+rerank": [_record("a", 1.0)],
+    }
+
+    [comparison] = run.compare_configs(records, [("hybrid", "hybrid+rerank")])
+
+    assert comparison["baseline"] == "hybrid"
+    assert comparison["candidate"] == "hybrid+rerank"
+    assert comparison["recall_at_5"]["wins"] == 1
+
+
+def test_parse_comparison_validates_config_names():
+    assert run.parse_comparison("hybrid:hybrid+rerank") == ("hybrid", "hybrid+rerank")
+    for value in ("hybrid", "hybrid:nope", "hybrid:hybrid"):
+        with pytest.raises(argparse.ArgumentTypeError):
+            run.parse_comparison(value)
+
+
+def test_compare_cli_loads_records_by_config(tmp_path):
+    path = tmp_path / "eval.json"
+    path.write_text(json.dumps({"records": {"hybrid": [_record("a", 1.0)]}}))
+
+    assert compare.load_records(path, "hybrid") == [_record("a", 1.0)]
+    with pytest.raises(ValueError, match="no records"):
+        compare.load_records(path, "bm25")
