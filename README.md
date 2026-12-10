@@ -59,69 +59,87 @@ questions.
 
 To reproduce these numbers in this repository, run the eval described below.
 
-## Setup
+## Run locally
 
-Requirements: Python 3.10+, Node.js 20+, and either Docker or PostgreSQL with
-the pgvector extension.
+Set `OPENROUTER_API_KEY` and `DATABASE_URL` in `.env`. For the Compose
+database, use `postgresql://postgres:postgres@localhost:5432/rag_search`.
+Alternatively, point `DATABASE_URL` at a PostgreSQL database with pgvector.
+To use an already-ingested Neon database, use its connection URL and skip the
+local database and ingestion steps below.
 
-From the repository root:
+Start the local PostgreSQL database:
 
-```powershell
-Copy-Item .env.example .env   # then set OPENROUTER_API_KEY
+```
 docker compose up -d db
 ```
 
 Compose runs PostgreSQL 16 with pgvector, creates the `rag_search` database,
-and publishes it on `localhost:5432`. If a local PostgreSQL already uses that
-port, change the port mapping. To use your own PostgreSQL instead, create a
-database with pgvector installed and set `DATABASE_URL` in `.env`.
+and publishes it on `localhost:5432`. If another local PostgreSQL server uses
+that port, change the port mapping in `docker-compose.yml`.
 
-Set up the backend:
+Set up the backend from `backend/`:
 
-```powershell
-Set-Location backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```
 python -m pip install -r requirements.txt
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
 ```
 
-## Ingest the documentation
+To download and ingest the Python and PostgreSQL documentation, run these
+commands from `backend/`. Ingestion creates embeddings through OpenRouter.
+`--replace` clears the existing chunks before rebuilding them; do not use it
+against a shared or production database unless you intend to replace its
+corpus.
 
-From `backend/`. Ingestion makes embedding API calls and may incur charges.
-
-```powershell
+```
 python -m rag_search.ingestion.download_corpora
 python -m rag_search.ingestion.runner --replace
 ```
 
-Downloaded HTML is stored in `backend/data/corpus/`, which is gitignored. The
-runner splits each page into chunks under its headings, embeds them in
-batches, and stores each chunk's text, source, section, version, path, and
-vector in the `document_chunks` table. `--replace` clears existing chunks
-first, in the same transaction.
-
-## Run the demo
+Downloaded HTML is stored in `backend/data/corpus/`, which is gitignored.
 
 Start the API from `backend/`:
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn rag_search.api.app:app --reload
+```
+python -m uvicorn rag_search.api.app:app --reload
 ```
 
-In a second terminal, start the site from `frontend/`:
+In a second terminal, start the frontend from `frontend/`:
 
-```powershell
-npm install
+```
+cd frontend
+npm ci
 npm run dev
 ```
 
 Open `http://localhost:5173/`. The Vite dev server proxies `/api` to
 `http://localhost:8000`.
 
-To run the API in Docker instead (from the repository root):
+To run the API in Docker instead, first ingest the documents into the Compose
+database, then run this from the repository root:
 
-```powershell
+```
 docker compose up --build api
+```
+
+## Deploy the API to Cloud Run
+
+From `backend/`, build and deploy to the existing `hybrid-rag-search` project:
+
+```
+gcloud config set project hybrid-rag-search
+gcloud builds submit --tag=us-east5-docker.pkg.dev/hybrid-rag-search/cloud-run-source-deploy/hybrid-rag-api:latest .
+gcloud run deploy hybrid-rag-api --project=hybrid-rag-search --region=us-east5 --image=us-east5-docker.pkg.dev/hybrid-rag-search/cloud-run-source-deploy/hybrid-rag-api:latest
+```
+
+The API uses the existing Secret Manager secrets and Neon database.
+
+## Deploy the frontend to Vercel
+
+From `frontend/`, deploy with:
+
+```
+npx vercel link
+npx vercel --prod
 ```
 
 ## Evaluate
