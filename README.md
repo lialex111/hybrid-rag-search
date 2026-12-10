@@ -17,6 +17,8 @@ which passages the answer cited.
 
 **[Try the live demo here!](https://hybrid-rag-search-xi.vercel.app/)**
 
+![Hybrid RAG Search demo](assets/rag_query_demo.gif)
+
 ## Evaluation results
 
 I measured search quality on 100 questions with hand-labelled answers, half
@@ -57,7 +59,6 @@ service searches document chunks stored in Neon Postgres, reranks them, and
 streams back an answer with citations.
 
 ```mermaid
-%%{init: {"flowchart": {"subGraphTitleMargin": {"top": 1}}}}%%
 flowchart LR
 user(["User"])
 
