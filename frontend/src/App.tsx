@@ -13,6 +13,7 @@ import { AnswerPanel } from './components/AnswerPanel'
 import { Controls, type SearchSettings } from './components/Controls'
 import { SOURCE_LABELS } from './labels'
 import { PipelineStrip } from './components/PipelineStrip'
+import { QueryRewrite } from './components/QueryRewrite'
 import { SourceCard, SourceCardSkeleton } from './components/SourceCard'
 import { AlertIcon, ArrowIcon, SearchIcon, StopIcon } from './components/icons'
 import './App.css'
@@ -38,6 +39,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [settings, setSettings] = useState<SearchSettings>(DEFAULT_SETTINGS)
   const [submitted, setSubmitted] = useState<SearchSettings | null>(null)
+  const [submittedQuery, setSubmittedQuery] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const [retrieval, setRetrieval] = useState<SearchResponse | null>(null)
   const [answer, setAnswer] = useState('')
@@ -77,6 +79,7 @@ function App() {
 
     const runSettings = { ...settings }
     setSubmitted(runSettings)
+    setSubmittedQuery(trimmed)
     setStatus('busy')
     setRetrieval(null)
     setAnswer('')
@@ -144,10 +147,6 @@ function App() {
   const hasRun = submitted !== null
   const showAnswer = submitted?.answer ?? false
   const totalChunks = sources.reduce((sum, source) => sum + source.chunks, 0)
-  const rewritten =
-    retrieval && retrieval.rewrite && retrieval.retrieval_query !== retrieval.query
-      ? retrieval.retrieval_query
-      : null
 
   return (
     <div className={`app${hasRun ? ' has-run' : ''}`}>
@@ -229,11 +228,7 @@ function App() {
           <section className="results">
             <PipelineStrip settings={submitted} retrieval={retrieval} done={done} busy={busy} />
 
-            {rewritten && (
-              <p className="rewritten">
-                <span>Searched for</span> “{rewritten}”
-              </p>
-            )}
+            {submitted.rewrite && <QueryRewrite query={submittedQuery} retrieval={retrieval} busy={busy} />}
 
             {error && (
               <div className="banner banner-error" role="alert">
